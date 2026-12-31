@@ -65,7 +65,7 @@ x_u=N^3u^4,\qquad
 
 三つの素数について、各 p−1 の因子を他の素数の四乗に 1 を足した数から補えます。これで整除性が分かります。第7項と断定するために、498 との間に解がないことも別に検査しました。
 
-[定理8.1、pp. 16–18](../paper/sigma4-ja.pdf)　｜　[証明と検算手順](phi7/README.md)　｜　[計算結果](phi7/output.txt)
+[定理8.1、pp. 22–24](../paper/sigma4-ja.pdf)　｜　[証明と検算手順](phi7/README.md)　｜　[計算結果](phi7/output.txt)
 
 ### A066109 で 20 に続く例
 
@@ -78,7 +78,7 @@ n=2^4\cdot3^2\cdot173^7,\qquad
 
 この n は整数商の列 [A046871](https://oeis.org/A046871) にも入ります。対応する商 **321,890,125,642,414,371,933,129,862,358,702,881** は [A066110](https://oeis.org/A066110) の項です。三つの番号が一つの例に対応しています。
 
-[定理9.3、pp. 21–22](../paper/sigma4-ja.pdf)　｜　[商の素数性の検算](prime_ratio.py)　｜　[範囲内の全解を求める手順](ratio/README.md)
+[定理9.3、pp. 27–28](../paper/sigma4-ja.pdf)　｜　[商の素数性の検算](prime_ratio.py)　｜　[範囲内の全解を求める手順](ratio/README.md)
 
 ## 掲載された予想に答えた結果
 
@@ -93,7 +93,7 @@ n=2^4\cdot3^2\cdot173^7,\qquad
 | [A064376](https://oeis.org/A064376) | σ₃(n) > φ(n)⁴ | 38 | 420 |
 | **[A064377](https://oeis.org/A064377)** | **σ₄(n) > φ(n)⁵** | **111** | **2,310** |
 
-[定理9.1、p. 19](../paper/sigma4-ja.pdf)　｜　[検算コード](extremal.py)　リポジトリのルートで `python3 results/extremal.py` を実行すると四列の全解を表示します。
+[定理9.1、p. 25](../paper/sigma4-ja.pdf)　｜　[検算コード](extremal.py)　リポジトリのルートで `python3 results/extremal.py` を実行すると四列の全解を表示します。
 
 ### A015762 と A015770 の二つの整除予想
 
@@ -106,7 +106,7 @@ n=2^4\cdot3^2\cdot173^7,\qquad
 
 反例はどちらも平方因子をもちます。先ほどの A015762 の第7項は平方自由なので、この予想の結論を満たします。反例に使った二数については、どの指数で割り切れるかもすべて決まります。
 
-[命題9.2、p. 20 と付録、p. 24](../paper/sigma4-ja.pdf)　｜　[反例の構成と全指数の判定](examples-ja.md)　｜　[検算コード](labos.py)
+[命題9.2、p. 26 と付録、p. 30](../paper/sigma4-ja.pdf)　｜　[反例の構成と全指数の判定](examples-ja.md)　｜　[検算コード](labos.py)
 
 ---
 

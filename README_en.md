@@ -2,9 +2,9 @@
 
 [日本語](README.md) · [研究成果一覧](results/overview-ja.md) · [Results in English](results/overview-en.md) · [Paper in English](paper/sigma4-en.pdf) · [日本語の論文](paper/sigma4-ja.pdf) · [Proof](proof/forest.md) · [Lean 4](lean/README.md)
 
-The [expanded Japanese paper](paper/sigma4-ja.pdf) also treats natural density and [related OEIS questions](results/oeis-ja.md), including the seventh term of A015762. The seven-page English paper covers the main theorem and its immediate consequences.
-
 **Can you recover a positive integer from the sum of the fourth powers of all its positive divisors?** Even if the input is odd and squarefree, the answer is no.
+
+**How often is recovery possible?** The proportion of inputs uniquely determined among all positive integers tends to a limit strictly between zero and one. Section 6 of the [English paper](paper/sigma4-en.pdf) proves the density theorem, including the convergence of the reciprocal sum. The [Lean 4 build log](records/lean-density-20261231.txt) covers both non-injectivity and the density of unique inputs. The [Japanese paper](paper/sigma4-ja.pdf) also treats [related OEIS questions](results/oeis-ja.md), including the seventh term of A015762.
 
 ```math
 \sigma_4(n)=\sum_{d\mid n}d^4,\qquad
@@ -45,7 +45,7 @@ The [results overview](results/overview-en.md) separates the included proofs fro
 
 ## Verify the main result
 
-Start in the directory containing this README. Use 64-bit Linux on x86-64 with Bash, GNU coreutils, xz, a C++20 compiler (`g++`) and the GMP development headers and libraries. Use Python 3.11 or newer for the controls, the additional count and the second implementation. The first full run reconstructs the factors locally and can take several minutes. No account, remote data or search is needed.
+Start in the directory containing this README. The recorded environment was x86-64 Linux. Use little-endian 64-bit Linux (eight-byte `unsigned long`) with Bash, GNU coreutils, xz, a C++20 compiler (`g++`) and the GMP development headers and libraries. Use Python 3.11 or newer for the controls, the additional count and the second implementation. The first full run reconstructs the factors locally and can take several minutes. No account, remote data or search is needed.
 
 ```sh
 bash verify.sh smoke

@@ -14,7 +14,7 @@ U(N)=\bigl\lvert\lbrace 1\le n\le N:\ \forall m\ge1,\ F(m)=F(n)\Rightarrow m=n\r
 
 **定理**　極限 $d=\lim_{N\to\infty}U(N)/N$ が存在し、$`0<d<1`$ である。したがって、一意な整数と同じ値の相手を持つ整数は、どちらも正の自然密度を持つ。
 
-この定理の [Lean 4 による証明](../lean/S4Lean/StrictDensity.lean) と、末尾の数値評価では検証の範囲が異なる。
+[日本語論文の第7節](../paper/sigma4-ja.pdf)では、14〜15ページでこの定理を導き、16〜21ページで鍵となる式 (7.1) の逆数和の収束を証明する。[Lean 4 の検証記録](../records/lean-density.md)で、極限の存在と上下の不等式が何に依存するかを確認できる。末尾の数値評価は別の計算による。
 
 ## 一組の一致から $`d<1`$ が従う理由
 
@@ -48,7 +48,16 @@ F(ak)=F(a)F(k)=F(b)F(k)=F(bk).
 
 ## 逆数和をどう抑えるか
 
-以下は [収束の証明](../lean/S4Lean/GlobalDensity.lean) を読むための案内である。
+論文の命題7.2では、原始対の第一成分の集合を $E$ として、ある定数 $c>0$ と十分大きな $X$ に対し
+
+```math
+E(X)=\bigl\lvert\lbrace a\in E:a\le X\rbrace\bigr\rvert
+\ll X\exp\bigl(-c(\ln X)^{1/3}\bigr)
+```
+
+を示した。$`2^j\le a<2^{j+1}`$ の範囲での逆数和は $`E(2^{j+1})/2^j`$ 以下である。この上界をすべての区間で足しても有限になる。
+
+以下は [Leanでの収束の証明](../lean/S4Lean/GlobalDensity.lean) を読むための案内である。Leanでは区間ごとの逆数和を別の方法で直接抑える。命題7.2の $E(X)$ の上界は形式化の対象に含めていない。
 
 - $p\parallel n$ は $p\mid n$ かつ $p^2\nmid n$ を表す。こうした素数を取り除いた残りを $s(n)$ とすると、$`F(n)=F(s(n))\prod_{p\parallel n}(p^4+1)`$ である。約数の個数や $s(n)$ が大きい場合の[寄与を先に抑える](../lean/S4Lean/Typical.lean)。残った $n$ については $F(n)$ の約数の個数にも上界がつく。これを使い、[相手側で除いた例外](../lean/S4Lean/Fibers.lean) が元の入力に及ぼす影響も抑える。
 - 十分大きな原始対では、除外した場合を除くと、$`p\parallel a`$ なる大きな素数に対し $q\parallel b$ なる素数があり、$`p^4+1`$ と $q^4+1$ は大きな公約数を持つ。[公約数の積の平均](../lean/S4Lean/Moment.lean) を両方向に使い、[比の分子・分母を抑える](../lean/S4Lean/Concentrate.lean)。具体的には、ある区間ごとの定数 $C\ge2$ に対して $`p>C^{10}`$ かつ $`(p^4+1)/(q^4+1)=u/v`$、$`1\le u,v\le C`$ とできる。原始性から $p\ne q$ である。

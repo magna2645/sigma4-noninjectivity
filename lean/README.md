@@ -24,7 +24,7 @@ theorem not_injective :
 
 ## Reproduction
 
-Use x86-64 Linux, Lean 4.24.0 with its matching Lake and C compiler support, Git, Mathlib v4.24.0, g++ with C++20 support, GMP development libraries, Bash, GNU coreutils, xz and Python 3 with NumPy. The first setup fetches Lean dependencies. Allow several GiB for the generated proof alone, in addition to the Lean toolchain and Mathlib. Start at the repository root, using fresh build directories.
+The recorded build used x86-64 Linux, Lean 4.24.0 with its matching Lake and C compiler support, Git, Mathlib v4.24.0, g++ with C++20 support, GMP development libraries, Bash, GNU coreutils, xz and Python 3 with NumPy. The first setup fetches Lean dependencies. Allow several GiB for the generated proof alone, in addition to the Lean toolchain and Mathlib. Start at the repository root, using fresh build directories.
 
 ```sh
 bash verify.sh restore
@@ -48,8 +48,14 @@ The two binary files generated under `build-full/` should match [these SHA-256 v
 (cd build-full && sha256sum -c ../../records/lean-inputs.sha256)
 ```
 
-The [record](../records/README.md) distinguishes the earlier Lean run from the later reconstruction of its inputs.
+To check the full density theorem, run the following from `lean/` after the `full` build.
+
+```sh
+lake env bash verify-density.sh "$PWD/build-full"
+```
+
+Without the argument, the script checks summability, existence and positivity without reading any large certificate. See the [combined build log](../records/lean-density-20261231.txt) and [axiom audit](../records/lean-density.md).
 
 ## 日本語
 
-`Sigma4.not_injective` は正整数上の非単射性を述べる。検証に合格すれば非単射になるという定理を証明し、実際の入力に対する判定を `native_decide` で行う。従って Lean のコンパイラを信頼する。上記 `full` が本番の検査である。分散評価を使う $`2^{93\,098}`$ 個超という下限は[論文](../paper/sigma4-ja.pdf)と整数計算で扱う。ここには前回の Lean 実行記録を収めた。今回の配布準備では両入力を再生成してハッシュを照合した。
+`Sigma4.not_injective` は正整数上の非単射性を述べる。検証に合格すれば非単射になるという定理を証明し、実際の入力に対する判定を `native_decide` で行う。従って Lean のコンパイラを信頼する。上記 `full` が本番の検査である。分散評価を使う $`2^{93\,098}`$ 個超という下限は[論文](../paper/sigma4-ja.pdf)と整数計算で扱う。2026年12月31日に両入力を再生成し、非単射性と一意に決まる割合の自然密度を[再検証](../records/lean-density.md)した。

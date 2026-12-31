@@ -1,8 +1,10 @@
 # How often does the fourth-power divisor sum determine its input?
 
-[Overview](../README_en.md) · [日本語](density-ja.md)
+[Overview](../README_en.md) · [日本語](density-ja.md) · [English paper, Section 6](../paper/sigma4-en.pdf) · [Lean build log](../records/lean-density-20261231.txt)
 
 Two different positive integers can have the same sum of fourth powers of their divisors. How common are inputs that have such a partner?
+
+Section 6 of the paper proves convergence using a bound for the number of first entries of primitive pairs. The formal proof below bounds a reciprocal sum on each interval directly. The quantitative counting bound in Proposition 6.2 and the claims for general multiplicities are outside the formalization.
 
 Write $`F(n)=\sigma_4(n)=\sum_{e\mid n}e^4`$. Call a positive integer $n$ **unique** if it is the only positive integer with value $F(n)$. Put
 

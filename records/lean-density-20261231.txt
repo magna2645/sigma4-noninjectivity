@@ -1,0 +1,154 @@
+bases.p64: OK
+exponents.e32: OK
+selection.groups: OK
+factors.rows: OK
+
+$ bash reproduce.sh full ../work/forest
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Checking Arithmetic
+Checking Sparse
+Checking Compute
+Checking Prices
+Checking Pratt
+Checking PrimeTable
+Checking Weights
+Checking Binomial
+Checking Budget
+Checking Mask
+Checking Forest
+Checking Selection
+Checking Checker
+Checking Packed
+Checking Audit
+'Sigma4.Pratt.largest_base_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sigma4.Forest.forest_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sigma4.Witness.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sigma4.Witness.sound {n r g u : ℕ} (w : Sigma4.Witness n r g u) (h : w.check = true) :
+  ∃ m n, 0 < m ∧ 0 < n ∧ m ≠ n ∧ Sigma4.sigma4 m = Sigma4.sigma4 n
+'Sigma4.Packed.noninj_of_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sigma4.Packed.noninj_of_check (matrix primes : Array String) (h : Sigma4.Packed.checkText matrix primes = true) :
+  ¬Function.Injective fun n => ∑ d ∈ (↑n).divisors, d ^ 4
+rows 3515085 roots 1316435 selected 1004374 unselected 750006 largest 128 occurrences 35897754
+central 336145982 binomial 518836248 uniform 33572924 T0 11306606 binomial_columns 734317 uniform_columns 15689
+bytes 699079460 (packed only, not a Lean proof)
+bases 3515085 entries 6271057 refs 34796591 words 69666962 cpu_seconds 35.646
+4e3d6d700450d19d1914a1e93719ceec3b5bf32dfa0905de61afea790401d600  build-full/proof.bin
+e4bb1b010e2a942ecc9509a0f4d619588e4a90e0a717b46d4104c6f3b406c651  build-full/pratt.bin
+42 matrix chunks, 17 primality chunks
+Reading Certificate/Block000.lean
+Reading Certificate/Block001.lean
+Reading Certificate/Block002.lean
+Reading Certificate/Block003.lean
+Reading Certificate/Block004.lean
+Reading Certificate/Block005.lean
+Reading Certificate/Block006.lean
+Reading Certificate/Block007.lean
+Reading Certificate/Block008.lean
+Reading Certificate/Block009.lean
+Reading Certificate/Block010.lean
+Reading Certificate/Block011.lean
+Reading Certificate/Block012.lean
+Reading Certificate/Block013.lean
+Reading Certificate/Block014.lean
+Reading Certificate/Data.lean
+Checking actual certificate with native_decide
+'Sigma4.accepted' depends on axioms: [propext, Lean.ofReduceBool, Lean.trustCompiler]
+Checking Final
+'Sigma4.exists_collision' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Sigma4.not_injective' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+Sigma4.not_injective : ¬Function.Injective fun n => ∑ d ∈ (↑n).divisors, d ^ 4
+Checking Progression
+Checking Density
+'Sigma4.count_of_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sigma4.density_ne_one_of_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sigma4.global_uniqueness_not_density_one' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+Sigma4.global_uniqueness_bound : ∃ D, 0 < D ∧ ∀ (N : ℕ), uniqueCount N + N / D ≤ N
+Sigma4.global_uniqueness_not_density_one : ¬Tendsto (fun N => ↑(uniqueCount N) / ↑N) atTop (𝓝 1)
+
+real	5m22.137s
+user	5m5.486s
+sys	0m16.812s
+
+$ (cd build-full && sha256sum -c ../../records/lean-inputs.sha256)
+proof.bin: OK
+pratt.bin: OK
+
+$ LEAN_PATH="$PWD/build-full/objects:$PWD/build-full:$LEAN_PATH" lean -j2 Use.lean
+'Sigma4.Packed.noninj_of_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sigma4.not_injective' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Sigma4.global_uniqueness_not_density_one' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+
+$ bash verify-density.sh "$PWD/build-full"
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+New build directory build-positive.RESNdSq2
+Checking Arithmetic
+Checking Progression
+Checking Basic
+Checking Primitive
+Checking Roots
+Checking Tau
+Checking Mass
+Checking NatPeriodic
+Checking Plan
+Checking Peel
+Checking RootSums
+Checking Interactions
+Checking Natural
+Checking Shells
+Checking Spacing
+'Sigma4.shell_summable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sigma4.shell_harmonic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sigma4.positive_density_of_summable' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Concentrate
+Checking Moment
+Checking Fibers
+Checking Typical
+'Sigma4.mass_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Block
+Checking Parameters
+'Sigma4.plan_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking EndpointBound
+'Sigma4.Plan.block_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GlobalDensity
+'Sigma4.summable_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sigma4.global_uniqueness_positive_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sigma4.sigma4_density_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sigma4.sigma4_density_explicit :
+  ∃ d,
+    0 < d ∧
+      d ≤ 1 ∧
+        Tendsto
+          (fun N =>
+            ↑(#({n ∈ Icc 1 N | ∀ (m : ℕ), 0 < m → ∑ e ∈ m.divisors, e ^ 4 = ∑ e ∈ n.divisors, e ^ 4 → m = n})) / ↑N)
+          atTop (𝓝 d)
+Sigma4.summable_endpoints: [propext, Quot.sound, Classical.choice]
+Sigma4.global_uniqueness_positive_density: [propext, Classical.choice, Quot.sound]
+Sigma4.sigma4_density_explicit: [propext, Classical.choice, Quot.sound]
+Global density theorem and axiom audit passed.
+Checking StrictDensity
+'Sigma4.global_uniqueness_positive_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sigma4.global_uniqueness_density_between' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+Sigma4.global_uniqueness_density_between : ∃ d, 0 < d ∧ d < 1 ∧ Tendsto (fun N => ↑(uniqueCount N) / ↑N) atTop (𝓝 d)
+Strict upper bound passed with the separate certificate.
+
+real	0m30.499s
+user	0m57.735s
+sys	0m8.211s
+
+All commands exited with status 0.

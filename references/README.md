@@ -11,6 +11,9 @@
 7. J. L. Massey. [On the entropy of integer-valued random variables](https://www.isiweb.ee.ethz.ch/archive/massey_pub/pdf/BI527.pdf). *Beijing International Workshop on Information Theory* (1988), C-1.1–C-1.4, equation (7). Used for the variance bound in Lemma 3.1.
 8. D. Hajela and P. Seymour. [Counting points in hypercubes and convolution measure algebras](https://doi.org/10.1007/BF02579363). *Combinatorica* **5** (1985), 205–214. The two-set inequality used in Corollary 5.1.
 
+9. J. D. Vaaler. [A geometric inequality with applications to linear forms](https://doi.org/10.2140/pjm.1979.83.543). *Pacific Journal of Mathematics* **83** (1979), 543–553. The cube section theorem used by Miwa.
+10. D. R. Woodall. [A theorem on cubes](https://doi.org/10.1112/S0025579300008913). *Mathematika* **24** (1977), 60–62. See also the two-set inequality in Hajela and Seymour above.
+
 [Related examples](../results/examples-en.md) address [A015762](https://oeis.org/A015762), [A015770](https://oeis.org/A015770) and [A066109](https://oeis.org/A066109).
 
 For the mathematical question, see also the [discussion on Mathematics Stack Exchange](https://math.stackexchange.com/questions/3781258). None of these links is needed to download the main input data.

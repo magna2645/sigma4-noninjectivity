@@ -5,7 +5,7 @@
 \keywords{Divisor sums, multiplicative functions, entropy, computer-assisted proof}
 \begin{document}
 \begin{abstract}
-Let $\sigma_4(n)$ be the sum of the fourth powers of the positive divisors of $n$. We exhibit an odd squarefree integer $N$ for which more than $2^{700\,127}$ distinct integers $m$ each have more than $2^{93\,098}$ representations as $\sigma_4(n)$ with $n\mid N$. We restrict the prime divisors of $n$ by imposing central counts on a forest in the incidence graph of the factorizations of $p^4+1$, $p\mid N$. Bounds for the mean and the maximum of the logarithmic multiplicity then give the result. The finite part of the proof uses $3\,515\,085$ primes and integer arithmetic.
+Let $\sigma_4(n)$ be the sum of the fourth powers of the positive divisors of $n$. We exhibit an odd squarefree integer $N$ for which more than $2^{700\,127}$ distinct integers $m$ each have more than $2^{93\,098}$ representations as $\sigma_4(n)$ with $n\mid N$. We restrict the prime divisors of $n$ by imposing central counts on a forest in the incidence graph of the factorizations of $p^4+1$, $p\mid N$. Bounds for the mean and the maximum of the logarithmic multiplicity then give the result. The finite part of the proof uses $3\,515\,085$ primes and integer arithmetic. We also prove that the set of positive integers uniquely determined by their fourth-power divisor sum has a natural density strictly between zero and one. Both non-injectivity and the assertion on unique inputs are formalized in Lean~4.
 \end{abstract}
 \maketitle
 
@@ -38,12 +38,16 @@ By multiplicativity, $\sigma_4(n)=\prod_{p\mid n}(p^4+1)$ divides $\sigma_4(N)$ 
 \end{equation}
 For the integer $N$ of Section~\ref{sec:calculation}, $\tau(\sigma_4(N))$ has bit length $4\,786\,790$. Thus the denominator exceeds $\tau(N)=2^{3\,515\,085}$ and the estimate alone gives no collision.
 
+For primes $p$ we have $\sigma_k(p)=p^k+1$. The polynomial $x^4+1$ is the eighth cyclotomic polynomial. It is irreducible over $\mathbb Q$, whereas all irreducible factors of $x^k+1$ for $1\le k\le3$ have degree at most two.
+
 For the ordinary divisor sum, Pollack and Pomerance \cite[pp.~23--24]{pp} count products of subsets of primes $p$ for which $p+1$ is smooth. In the present problem a prime dividing many of the $p^4+1$ typically occurs in a subproduct with an exponent near the middle of its range. The denominator in \eqref{eq:basic} counts the extreme exponents on the same footing as the central ones.
 
-A preprint contributed by Miwa \cite[Theorem~1]{miwa} also establishes non-injectivity. It uses Vaaler's theorem on sections of the cube and primes up to $4.2\cdot10^{12}$ to obtain more than $2^{49\,959}$ preimages of one value. We use a larger prime range and estimate the distribution of the exponents directly. The key to \eqref{eq:main} is to bound the logarithm of the multiplicity from below on average over inputs and from above for each individual value.
+A preprint by Miwa \cite[Theorem~1]{miwa} also establishes non-injectivity. It uses Vaaler's theorem on sections of the cube \cite{vaaler} and primes up to $4.2\cdot10^{12}$ to obtain more than $2^{49\,959}$ preimages of one value. We use a larger prime range and estimate the distribution of the exponents directly. The key to \eqref{eq:main} is to bound the logarithm of the multiplicity from below on average over inputs and from above for each individual value.
+
+Theorem~\ref{thm:density} concerns a different question. For $n$ chosen uniformly from the first $X$ positive integers, how often does $\sigma_4(n)$ determine $n$ among \emph{all} positive integers? The proof of convergence and positivity is independent of the finite calculation.
 
 \section{Restricting exponents on a forest}\label{sec:forest}
-All logarithms have base $2$. Let $N$ be the product of distinct odd primes $p_1<\cdots<p_r$, and let $\Qset$ consist of the prime divisors of $\sigma_4(N)$. For $q\in\Qset$ put
+We write $\log$ for the logarithm to base $2$. Let $N$ be the product of distinct odd primes $p_1<\cdots<p_r$, and let $\Qset$ consist of the prime divisors of $\sigma_4(N)$. For $q\in\Qset$ put
 \[
  a_{iq}=v_q(p_i^4+1),\qquad d_q=\sum_{i=1}^r a_{iq},\qquad
  X_q(x)=\sum_{i=1}^r a_{iq}x_i .
@@ -216,16 +220,15 @@ We retain the remainder $19$. Using the odd degree counts in Proposition~\ref{pr
  \left(\frac{d+1}{2}\right)^{N_d}
  <\prod_{d\in\{3,5,7,9,11\}}d^{N_d}.
 \]
-Proposition~\ref{prop:upper} now yields $M(x)/|\A|<2^{-700\,152}$, so \eqref{eq:extra} implies $M(x)<2^{1\,875\,282}$. The right side of \eqref{eq:tail} with these bounds is
+Proposition~\ref{prop:upper} now yields $M(x)/|\A|<2^{-700\,152}$, so \eqref{eq:extra} implies $M(x)<2^{1\,875\,282}$. Thus \eqref{eq:tail} proves \eqref{eq:main}, since
 \[
  2^{700\,152}\frac{19}{256(1\,875\,282-93\,098)}
- > 2^{700\,152-25}=2^{700\,127}.
+ > 2^{700\,152-25}=2^{700\,127}.\qedhere
 \]
-This proves \eqref{eq:main}.
 \end{proof}
 
 \section{Coprime pairs and the spacing of preimages}\label{sec:consequences}
-Let $N$ be as in Theorem~\ref{thm:main}. For the count of coprime pairs we use the difference-set argument also used in \cite[\S6]{miwa}.
+Let $N$ be as in Theorem~\ref{thm:main}. We count coprime pairs as in \cite[\S6]{miwa}.
 \begin{corollary}\label{cor:pairs}
 There are more than $2^{147\,555}$ pairs $(a,b)$ satisfying
 \[
@@ -234,7 +237,7 @@ There are more than $2^{147\,555}$ pairs $(a,b)$ satisfying
 At least one such pair satisfies $(b-a)/a<10^{-28\,029}$.
 \end{corollary}
 \begin{proof}
-Fix $m$ with $K=R_N(m)>2^{93\,098}$. Let $\F$ consist of the corresponding divisors and let $S\subseteq\{0,1\}^r$ be their incidence vectors. Apply the two-set sumset inequality of \cite{hs}, also stated in \cite[Theorem~1.4, (1.13)]{becker}, to $S$ and $\boldsymbol{1}-S$ in $\Z^r$. This gives
+Fix $m$ with $K=R_N(m)>2^{93\,098}$. Let $\F$ consist of the corresponding divisors and let $S\subseteq\{0,1\}^r$ be their incidence vectors. Apply the sumset inequality for subsets of the cube \cite{woodall,hs}, also stated in \cite[Theorem~1.4, (1.13)]{becker}, to $S$ and $\boldsymbol{1}-S$ in $\Z^r$. This gives
 \[
  |S-S|=|S+(\boldsymbol{1}-S)|\ge K^{\log 3}>3^{93\,098}.
 \]
@@ -261,11 +264,203 @@ Retain the notation of the preceding proof. Every member of $\F$ has $v_2(m)$ pr
 \[
  j(u)=\floor{u/10^{\ell-h}} .
 \]
-If $j(u)<10^h$, then $u$ has length $\ell$ and prefix $j(u)$. Otherwise it has length $\ell+1$ and prefix $\lfloor j(u)/10\rfloor$. Since $B-A<A/28\,000$, the number of possible $j(u)$ is at most $\lfloor10^h/28\,000\rfloor+2$. Coprimality to $10$ leaves at most $4\cdot10^{h-1}$ suffixes. Now
+If $j(u)<10^h$, then $u$ has length $\ell$ and prefix $j(u)$. Otherwise it has length $\ell+1$ and prefix $\lfloor j(u)/10\rfloor$. Since $B-A<A/28\,000$, the number of possible $j(u)$ is at most $\lfloor10^h/28\,000\rfloor+2$. Coprimality to $10$ leaves at most $4\cdot10^{h-1}$ suffixes. The pigeonhole principle applies since
 \[
- 2^{100}\bigl(\floor{10^h/28\,000}+2\bigr)\cdot 4\cdot10^{h-1}<2^{93\,098}<K,
+ 2^{100}\bigl(\floor{10^h/28\,000}+2\bigr)\cdot 4\cdot10^{h-1}<2^{93\,098}<K.\qedhere
 \]
-so the assertion follows by the pigeonhole principle.
+\end{proof}
+
+\section{Natural densities of multiplicities}\label{sec:density}
+
+We now allow all positive integers as inputs. Write $F(n)=\sigma_4(n)$ and
+\[
+ r(n)=\#\{m\ge1:F(m)=F(n)\}.
+\]
+This count includes $n$ itself. When sampling $n\le X$, we still count partners $m>X$. Since $n^4\le F(n)\le\zeta(4)n^4<2n^4$, every partner satisfies $m<2n$.
+
+\begin{theorem}\label{thm:density}
+For each positive integer $j$, the set $\{n:r(n)=j\}$ has a natural density, which is positive whenever the set is nonempty. In particular,
+\[
+ 0<\lim_{X\to\infty}\frac{\#\{n\le X:r(n)=1\}}{X}<1.
+\]
+The set of $n$ with $r(n)>2^{93\,098}$ also has positive natural density.
+\end{theorem}
+
+\subsection{Primitive pairs and periodic approximation}
+Call an ordered pair $(a,b)$ \emph{primitive} if $a\ne b$, $F(a)=F(b)$ and no prime occurs in both integers with the same positive exponent. A common prime may occur with different exponents. Let $E$ be the set of first entries of primitive pairs, counting each integer once. We will prove the following estimate, with $\ln$ denoting the natural logarithm.
+
+\begin{proposition}\label{pr:scarce}
+For some absolute $c>0$ and all sufficiently large $X$,
+\[
+ E(X):=\#\{a\le X:a\in E\}\ll X\exp\bigl(-c(\ln X)^{1/3}\bigr).
+\]
+In particular,
+\begin{equation}\label{eq:series}
+ \sum_{a\in E}1/a<\infty.
+\end{equation}
+\end{proposition}
+
+\begin{proof}[Proof of Theorem~\ref{thm:density} assuming \eqref{eq:series}]
+For fixed $n$, the partners $m\ne n$ correspond bijectively to primitive pairs $(a,b)$ satisfying
+\[
+ a\mid n,\qquad \gcd(n/a,ab)=1.
+\]
+Indeed, remove from $n,m$ all prime powers occurring with equal positive exponents. This gives a unique pair $(a,b)$ by multiplicativity, and conversely $m=b(n/a)$.
+
+For each pair the two conditions have period $a^2b$ in $n$. Let $r_Y(n)$ count the pairs with $a\le Y$, plus one. As $b<2a$, only finitely many pairs occur and $r_Y$ is periodic. An omitted pair requires $n$ to be a multiple of some $a\in E$ with $a>Y$. Hence
+\[
+ X^{-1}\#\{n\le X:r(n)\ne r_Y(n)\}
+ \le\varepsilon_Y:=\sum_{\substack{a\in E\\a>Y}}1/a\longrightarrow0.
+\]
+The upper and lower densities for $r(n)=j$ differ by at most $2\varepsilon_Y$, so the density exists.
+
+Suppose $r(n_0)=j$. Choose $Y\ge n_0$ with $n_0\varepsilon_Y<1/2$ and let $D$ be a period of $r_Y$. On $n=n_0+Dt$, $t\ge0$, we have $r_Y(n)=j$. For $a\in E$ with $Y<a\le W$, the congruence $a\mid n_0+Dt$ requires $\gcd(a,D)\mid n_0$. If soluble, it holds for a proportion $\gcd(a,D)/a\le n_0/a$ of the indices $t$. Thus the finite union of these exceptions has relative density below $1/2$. For $a>W$ the global bound gives relative upper density at most $D\varepsilon_W$. Letting $W\to\infty$ with $D$ fixed gives density at least $1/(2D)$ for $r(n)=j$.
+
+Now $r(1)=1$ and Theorem~\ref{thm:main} supplies some $u$ with $r(u)>2^{93\,098}$. Both multiplicities therefore occur with positive density. The set $\{n:r(n)>2^{93\,098}\}$ has a density since its complement is a finite union of disjoint level sets.
+\end{proof}
+
+For the strict upper bound on the density of unique inputs, a single equality $F(a)=F(b)$ with $a<b$ suffices. Every $k=1+abt$ gives $F(ak)=F(bk)$, so the density is at most $1-1/(a^2b)$.
+
+\subsection{Controlling the number of prime factors}
+We turn to Proposition~\ref{pr:scarce}. Throughout the proof $p,q$ denote primes. We shall show that, with few exceptions, a primitive pair forces a large prime $p\parallel a$ and a prime $q\parallel b$ for which $(p^4+1)/(q^4+1)$ has a small numerator and denominator. The spacing of the reduced fractions $p/q$ will then limit the possible primes $p$.
+
+Put $L=\ln X$, $T=\lceil L^{1/3}\rceil$ and $Z=2T^2$. Below $c,C$ denote positive absolute constants that may change. Let $\Omega$ count prime factors with multiplicity and $\omega$ count distinct prime factors. Set
+\[
+ s(n)=\prod_{\substack{p^e\parallel n\\e\ge2}}p^e,\qquad
+ F(n)=F(s(n))\prod_{p\parallel n}(p^4+1).
+\]
+We claim that all but $O(Xe^{-cT})$ integers $n\le X$ satisfy
+\begin{equation}\label{eq:typical}
+ s(n)\le e^T,\qquad \omega(n)\le T,\qquad \Omega(F(n))\le Z.
+\end{equation}
+Since $\lfloor e/2\rfloor\ge e/3$ for $e\ge2$, if $s(n)>Y$ then $d^2\mid n$ for some $d>Y^{1/3}$. Hence
+\begin{equation}\label{eq:squarepart}
+ \#\{n\le2X:s(n)>Y\}\le2X\sum_{d>Y^{1/3}}d^{-2}\ll XY^{-1/3}
+ \quad(Y\ge1).
+\end{equation}
+Take $Y=e^T$. For the second condition we use
+\[
+ \sum_{n\le X}2^{\omega(n)}\le\sum_{n\le X}\tau(n)
+ =\sum_{d\le X}\lfloor X/d\rfloor\le X(1+L).
+\]
+Thus at most $2^{-T}X(1+L)$ inputs have $\omega(n)>T$.
+
+For the third condition, consider a prime $p$ with $k=\Omega(p^4+1)>T$. Let $d$ be the product of the $\lfloor k/6\rfloor$ smallest prime factors of $p^4+1$, counted with multiplicity. Then
+\[
+ d\le(p^4+1)^{1/6}\le p,\qquad \Omega(d)>T/6-1
+\]
+by comparison of geometric means. The congruence $x^4+1\equiv0\pmod d$ has at most $4^{\omega(d)}$ roots. Roots modulo odd primes are simple and lift uniquely to prime powers. There is one root modulo $2$ and none modulo $4$. Apply the Chinese remainder theorem.
+
+In any residue class modulo $d$, the $i$th integer $j\ge d$ is at least $id$. The sum of $1/j$ over $d\le j\le X$ in this class is therefore at most $(1+L)/d$. Thus, for $z=3/2$,
+\begin{align*}
+ \sum_{\substack{p\le X\\\Omega(p^4+1)>T}}\frac1p
+ &\le(1+L)\sum_{\substack{d\le X\\\Omega(d)>T/6-1}}\frac{4^{\omega(d)}}d\\
+ &\le(1+L)z^{1-T/6}\prod_{q\le X}\left(1+\frac{4z}{q-z}\right)
+ \ll e^{-cT}.
+\end{align*}
+For the second inequality multiply each summand by $z^{\Omega(d)+1-T/6}\ge1$ and sum the geometric series at each prime $q$. For the last, use $4z/(q-z)\le24/q$ and
+\[
+ \sum_{q\le X}1/q\le e\sum_q q^{-1-1/L}
+ \le e\ln\zeta(1+1/L)\le e\ln(1+L)=o(T).
+\]
+Discard the multiples of these exceptional primes, at most $O(Xe^{-cT})$ integers. The first two conditions now give
+\[
+ \Omega(F(n))\le 1+4T/\ln 2+T^2\le Z
+\]
+for large $X$, proving \eqref{eq:typical}.
+
+If $\Omega(y)\le Z$, there are at most $X^{o(1)}$ inputs $n\le2X$ with $F(n)=y$, uniformly in $y$. Indeed $\omega(n)\le\Omega(y)$ since each factor $F(p^e)$ exceeds one. Assign each prime factor of $y$, with occurrences distinguished, to one of $Z$ boxes. Each nonempty box must have product $F(p^e)$ for some $e=O(L)$. Given $e$, the product determines $p$ by strict monotonicity. This gives at most $Z^Z(CL)^Z=X^{o(1)}$ choices, since $Z\ln L=o(L)$.
+
+\subsection{Simultaneous congruences}
+Fix $\eta=10^{-4}$.
+
+\begin{lemma}\label{lem:simultaneous}
+For all but $X^{1-\eta+o(1)}$ integers $t\le2X$, the following holds simultaneously for all $w\le2X$ with $\Omega(F(w))\le Z$. If $q_1,\ldots,q_k$ are distinct prime divisors of $t$, $0\le k\le Z$, and positive integers $d_i$ satisfy $d_i\mid q_i^4+1$ and $\prod_i d_i\mid F(w)$, then
+\begin{equation}\label{eq:simultaneous}
+ \prod_i\min(q_i,d_i)\le wX^\eta.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fix $w,k$. By assigning each prime factor of $F(w)$ to a $d_i$ or leaving it unused, we get at most $(k+1)^Z$ tuples $(d_i)$. Choose powers of two $Q_i$ with $Q_i\le q_i<2Q_i$, in at most $(CL)^k$ ways. Both counts are $X^{o(1)}$. A violation requires $\prod_i\min(Q_i,d_i)>2^{-k}wX^\eta$.
+
+For distinct $q_i$ the number of multiples $t$ is at most $2X/\prod_i q_i$. In summing this bound we may drop distinctness. The root count above gives
+\[
+ \sum_{\substack{Q_i\le q<2Q_i\\d_i\mid q^4+1}}\frac1q
+ \le 4^{\omega(d_i)}(Q_i^{-1}+d_i^{-1})
+ \le\frac{2\cdot4^{\omega(d_i)}}{\min(Q_i,d_i)} .
+\]
+Since $\sum_i\omega(d_i)\le\Omega(F(w))\le Z$, for fixed intervals and divisors the count is at most $2X\,2^k4^Z/\prod_i\min(Q_i,d_i)\le X^{1-\eta+o(1)}/w$. Sum over the choices above, $k\le Z$ and $w\le2X$, using $\sum_{w\le2X}1/w=O(L)$.
+\end{proof}
+
+Discard $a\in E$ with $a<X^{9/10}$ or failing \eqref{eq:typical}. For each remaining $a\le X$, every primitive partner $b$ satisfies $b<2X$ and $\Omega(F(b))\le Z$. Discard $a$ if either $t=a$ or any such $t=b$ violates Lemma~\ref{lem:simultaneous} or has $s(t)>X^\eta$. By \eqref{eq:squarepart} and the uniform bound on the number of inputs for each $F(t)$, this costs at most
+\[
+ \bigl(O(X^{1-\eta/3})+X^{1-\eta+o(1)}\bigr)X^{o(1)}
+ \ll Xe^{-cT}.
+\]
+
+\subsection{Concentration in rows and columns}
+Fix a remaining pair. Factor $a$ into $s(a)$ and the primes $p\parallel a$, calling these factors $A_i$. Likewise write $b=\prod_j B_j$. Retain $s(a)$ and $s(b)$ even when equal to one. In $\prod_i F(A_i)=\prod_j F(B_j)$ match each occurrence of each prime on the left with one on the right. Let $d_{ij}$ be the product of primes matched from row $i$ to column $j$, with multiplicity. Then
+\[
+ \prod_j d_{ij}=F(A_i),\qquad \prod_i d_{ij}=F(B_j).
+\]
+Put $h_{ij}=\ln d_{ij}$. Index prime rows and columns by the primes themselves, with sums $T_p=\ln(p^4+1)$ and $T_q=\ln(q^4+1)$.
+
+For any set $I$ of rows put $w=\prod_{i\in I} A_i$ and $U_q=\sum_{i\in I}h_{iq}$. The row factors are pairwise coprime, so $F(w)\mid F(a)$. Each $e^{U_q}$ divides $q^4+1$, and their product divides $F(w)$. There are at most $\omega(b)\le Z$ prime columns. Apply \eqref{eq:simultaneous} with $t=b$. Since the column for $s(b)$ has sum at most $4\eta L+\ln 2$, we obtain
+\[
+ \sum_{q\parallel b}\min(\ln q,U_q)\le\ln w+\eta L,\qquad
+ \sum_{q\parallel b} U_q\ge4\ln w-4\eta L-\ln2.
+\]
+For $0\le U\le V$ we have $\min(U,V-U)\le4\min(V/4,U)-U$. Since $\sum_{q\parallel b}(T_q-4\ln q)\le\sum_q\ln(1+q^{-4})=O(1)$, it follows that
+\[
+ \sum_{q\parallel b}\min(U_q,T_q-U_q)\le8\eta L+O(1).
+\]
+Choose each row independently with probability $1/2$. Each ordered pair of distinct rows has probability $1/4$ of having just its first row chosen. Hence
+\[
+ \E\min(U_q,T_q-U_q)\ge\frac{\E[U_q(T_q-U_q)]}{T_q}
+ =\frac{T_q^2-\sum_i h_{iq}^2}{4T_q}
+ \ge\frac{T_q-\max_i h_{iq}}4.
+\]
+Averaging and adding the symmetric estimate gives
+\begin{equation}\label{eq:concentrated}
+ \sum_{q\parallel b}(T_q-\max_i h_{iq})+
+ \sum_{p\parallel a}(T_p-\max_j h_{pj})\le64\eta L+O(1).
+\end{equation}
+
+\subsection{Extracting a pair of primes}
+Select the cells $(p,q)$ with $p\parallel a$, $q\parallel b$ and $h_{pq}>\tfrac9{10}\max(T_p,T_q)$. They share no row or column. In a row of sum $V$ and maximum $H$, terms at most $9V/10$ contribute at most $10(V-H)$. Indeed, if $H>9V/10$ their sum is $V-H$, and otherwise $V\le10(V-H)$. Apply this to prime rows and columns. The remaining row and column for $s(a),s(b)$ contribute at most $8\eta L+O(1)$ together. Thus \eqref{eq:concentrated} bounds the total of unselected cells by $648\eta L+O(1)$.
+
+The whole array has sum $\ln F(a)\ge3.6L$. Summing over selected cells gives
+\[
+ 4\sum\ln p+O(1)=\sum T_p\ge\sum h_{pq}
+ \ge(3.6-648\eta)L-O(1),
+\]
+so $\sum\ln p\ge4L/5$. Set $u=(p^4+1)/d_{pq}$ and $v=(q^4+1)/d_{pq}$ in each selected cell. It is maximal in both its row and its column, so \eqref{eq:concentrated} yields $\sum\ln(uv)\le65\eta L$ for large $X$. The pairs with $uv>p^{1/10}$ account for at most $650\eta L$ of $\sum\ln p$, and those with $p\le e^T$ contribute at most $\omega(a)T\le T^2=o(L)$. Since $650\eta<4/5$, some pair satisfies
+\begin{equation}\label{eq:onepair}
+ p>e^T,\qquad \frac{p^4+1}{q^4+1}=\frac uv,\qquad uv\le p^{1/10}.
+\end{equation}
+Primitivity ensures $p\ne q$, so $p/q$ is reduced. We need no coprimality assumption on $u,v$.
+
+\subsection{Spacing of reduced fractions}
+\begin{proof}[Completion of the proof of Proposition~\ref{pr:scarce}]
+Fix $u,v$ and powers of two $P,Q$ with $P\le p<2P$ and $Q\le q<2Q$. By \eqref{eq:onepair} and the mean value theorem,
+\[
+ \left|\frac pq-\left(\frac uv\right)^{1/4}\right|
+ =\frac pq\left|1-\left(\frac{1+p^{-4}}{1+q^{-4}}\right)^{1/4}\right|
+ \ll\frac PQ(P^{-4}+Q^{-4}).
+\]
+Distinct pairs give fractions separated by more than $1/(4Q^2)$. Since $p^{-1/10}\le v/u\le p^{1/10}$ and $q^4=(p^4+1)v/u-1$, we have $P^{39/40}\ll Q\ll P^{41/40}$. Thus there are $O(1+Q/P^3+P/Q^3)=O(1)$ such pairs.
+
+For each $P$ there are $O(\ln P)$ choices for $Q$ and at most $(2P)^{1/10}$ choices each for $u,v$. Each candidate $p$ divides at most $X/P$ integers $a\le X$. Restoring the discarded inputs gives
+\[
+ E(X)\ll Xe^{-cT}+X\sum_{\substack{P=2^i\\P>e^T/2}}P^{-4/5}\ln P
+ \ll Xe^{-c'T}.
+\]
+Finally,
+\[
+ \sum_{a\in E}\frac1a\le\sum_{i\ge0}2^{-i}E(2^{i+1})
+ \ll 1+\sum_{i\ge1}\exp(-c''i^{1/3})<\infty,
+\]
+where the last series converges by grouping $k^3\le i<(k+1)^3$.
 \end{proof}
 
 \section{Reproducibility and scope of the formal proof}\label{sec:audit}
@@ -282,7 +477,9 @@ python3 results/check.py
 \end{quote}
 The first two programs share the reconstruction of the factor table and perform separate counts. The C++ program uses Lucas's criterion to certify the input primes. The Python program uses the first twelve prime bases within the range proved by Sorenson and Webster \cite[Theorem~1.1]{sw}. The third program checks all factor labels against a prime sieve, verifies the counts in Proposition~\ref{prop:upper} and tests the integer inequalities for \eqref{eq:tail}. The fourth checks the numerical inequalities in Section~\ref{sec:consequences}.
 
-Even without the variance estimate, Table~\ref{tab:cost} gives $256r-888\,555\,154=11\,306\,606>0$, sufficient for non-injectivity. The Lean~4 formalization uses a weighted counting argument corresponding to this weaker inequality. Its conclusion is \texttt{Sigma4.not\_injective}. The finite calculation uses \texttt{native\_decide} and trusts the Lean compiler. Both quantitative bounds in Theorem~\ref{thm:main} rely on the computer-assisted proof above.
+Even without the variance estimate, Table~\ref{tab:cost} gives $256r-888\,555\,154=11\,306\,606>0$, sufficient for non-injectivity. The Lean~4 formalization uses a weighted counting argument corresponding to this weaker inequality. Its conclusion is \texttt{Sigma4.not\_injective}. The finite calculation uses \texttt{native\_decide} and trusts the Lean compiler. Both quantitative bounds in Theorem~\ref{thm:main} rely on the computer-assisted proof above. The \href{https://github.com/magna2645/sigma4-noninjectivity/blob/main/records/lean-density.md}{verification record} lists the axioms used for non-injectivity and for the density result.
+
+The proof of Proposition~\ref{pr:scarce} uses no finite certificate. The Lean~4 development in \href{https://github.com/magna2645/sigma4-noninjectivity/blob/main/lean/S4Lean/GlobalDensity.lean}{\texttt{GlobalDensity.lean}} proves \eqref{eq:series} by a different estimate and establishes the existence and positivity of the density of unique inputs. The strict upper bound in \href{https://github.com/magna2645/sigma4-noninjectivity/blob/main/lean/S4Lean/StrictDensity.lean}{\texttt{StrictDensity.lean}} also uses the non-injectivity certificate. The quantitative bound for $E(X)$ and the assertions on general multiplicities are proved here on paper.
 
 \subsection*{Contributions and use of AI}
 The author directed the research. The proof of the non-injectivity of $\sigma_4$ presented here was found using \mbox{GPT-6.3 Astra} in \mbox{Persistent mode}. The author also used generative AI to perform computations, write and test the verification code, formalize the argument in Lean~4 and prepare the manuscript.

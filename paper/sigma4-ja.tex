@@ -6,7 +6,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-正整数の約数を四乗して足した値から，もとの整数は一意には決まらない．本稿では，平方自由な奇数に限っても，$2^{93\,098}$ 個を超える整数が同じ値をとり，そのような値が $2^{700\,127}$ 種類を超えることを示す．証明には，二部グラフ上の数え上げとエントロピーの評価を用いる．さらに，四乗和がオイラー関数の倍数となる正整数の第 $7$ 項を決定し，約数のべき和の整除性に関する二つの予想に反例を与える．
+約数の四乗和は，平方自由な奇数に制限しても単射でない．さらに，$2^{93\,098}$ 個を超える原像をもつ値が $2^{700\,127}$ 種類を超えることを，二部グラフとエントロピーの評価により示す．一方，四乗和から一意に決まる正整数の自然密度 $d$ は存在し，$0<d<1$ である．非単射性とこの密度定理には Lean~4 による形式証明も与えた．また，四乗和がオイラー関数の倍数となる正整数の第 $7$ 項を決定し，二つの整除予想に反例を与える．
 \end{abstract}
 
 \section{序論}
@@ -14,7 +14,7 @@
 \[
   \sigma_k(n)=\sum_{d\mid n}d^k\qquad(k=0,1,2,\ldots).
 \]
-例えば $\sigma_2(6)=\sigma_2(7)=50$ である．三乗和についても $184\,926$ と $194\,315$ が同じ値をとる．では，四乗和が一致する相異なる正整数は存在するか．さらに，そのような整数を一つの値に対して何個までとれるか．
+例えば $\sigma_2(6)=\sigma_2(7)=50$ である．三乗和についても $184\,926$ と $194\,315$ が同じ値をとる．では，四乗和が一致する相異なる正整数は存在するか．また，四乗和から一意に決まる整数は全体のどれほどを占めるか．
 
 平方自由な奇数 $N$ を一つ固定し，その正の約数のうち四乗和が $m$ であるものの個数を
 \[
@@ -32,7 +32,7 @@ $11$ 以上 $39\,999\,865\,705\,853$ 以下の相異なる $3\,515\,085$ 個の�
 
 従って $\sigma_4$ は平方自由な奇数に制限しても単射でない．Noe \cite{noe} の数列 \oeis{158915} で，指数 $k=4$ に対応する項
 \[
- a(4)=\min\{u\ge1:\text{ある整数 }v>u\text{ に対し }\sigma_4(u)=\sigma_4(v)\}
+ a(4)=\min\bigl\{u\in\mathbb Z_{>0}:\exists\,v\in\mathbb Z_{>0},\quad v>u,\quad\sigma_4(v)=\sigma_4(u)\bigr\}
 \]
 は存在する．本証明は個数を評価するものであり，具体的な一組や $a(4)$ の値はまだ得られていない．
 
@@ -71,9 +71,11 @@ $k=4,12$ のそれぞれについて，$\varphi(n)$ が $\sigma_k(n)$ を割る�
 数列の定義，掲載項およびコメントは，2026 年 12 月 30 日の OEIS データ \cite{oeis} による．本稿では発見の先後について主張しない．
 \newpage
 \subsection{先行研究と証明の方針}
-Miwa のプレプリント \cite[定理~1]{miwa} にも $\sigma_4$ の非単射性の証明がある．そこでは立方体の切断に関する Vaaler の定理を用い，$4.2\cdot10^{12}$ 以下の素数から一つの値に対する $2^{49\,959}$ 個を超える原像を得ている．本稿では，より広い範囲から素数を選び，原像の大きさの分布を評価する．
+Miwa のプレプリント \cite[定理~1]{miwa} にも $\sigma_4$ の非単射性の証明がある．そこでは立方体の切断に関する Vaaler の定理 \cite{vaaler} を用い，$4.2\cdot10^{12}$ 以下の素数から一つの値に対する $2^{49\,959}$ 個を超える原像を得ている．本稿では，より広い範囲から素数を選び，原像の大きさの分布を評価する．
 
-まず，乗法性を使った数え上げを考える．通常の約数和については，$p+1$ の素因子が小さいような素数 $p$ を選んで部分積を数える議論が Pollack と Pomerance \cite[pp.~23--24]{pp} にある．ここでは $N$ が平方自由なので，$n\mid N$ ならば
+素数 $p$ では $\sigma_k(p)=p^k+1$ である．$k=1,2,3$ のとき，$x^k+1$ の有理数体上の既約因子の次数は高々 $2$ だが，$x^4+1$ は第 $8$ 円分多項式であり，次数 $4$ の既約式である．
+
+通常の約数和については，$p+1$ の素因子が小さいような素数 $p$ を選んで部分積を数える議論が Pollack と Pomerance \cite[pp.~23--24]{pp} にある．ここでは $N$ が平方自由なので，$n\mid N$ ならば
 \[
  \sigma_4(n)=\prod_{p\mid n}(p^4+1)\ \mid\ \prod_{p\mid N}(p^4+1)=\sigma_4(N).
 \]
@@ -98,7 +100,7 @@ $\tau=\sigma_0$ を約数の個数とする．$\tau(N)$ 個の入力から得ら
 
 この偏りを二段階で利用する．まず一部の素因子について指数を中央に制限し，その条件を満たす入力を二部グラフにより数える（第\ref{sec:forest}節）．次いで残りの指数のエントロピーを抑え，原像の大きさの対数を入力にわたって平均した量に下界を与える．
 
-平均が大きいだけでは，大きな原像がいくつあるかは分からない．そこで一つの値が占め得る割合にも上界を与える（第\ref{sec:bounds}節）．これらを合わせて第\ref{sec:calculation}節で定理~\ref{thm:main} を導く．
+大きな原像をもつ値の種類数を評価するため，一つの値が占め得る割合にも上界を与える（第\ref{sec:bounds}節）．これらを合わせて第\ref{sec:calculation}節で定理~\ref{thm:main} を導く．
 
 \heading{記法}
 以下，$\log$ は底を $2$ とする対数，$v_p(n)$ は $n$ の素因数分解での $p$ の指数，$\omega(n)$ は相異なる素因数の個数とする．$p^e\parallel n$ は $v_p(n)=e$ を表す．
@@ -364,7 +366,7 @@ $C_U$ または $\min(C_U,C_V)$ & $15\,689$ & $33\,572\,924$ & $21\,046\,423$\\
 そのうち少なくとも一組は $(b-a)/a<10^{-28\,029}$ を満たす．
 \end{corollary}
 \begin{proof}
-$K=R_N(m)>2^{93\,098}$ となる $m$ を一つ固定し，対応する約数全体を $\F$，その選択ベクトル全体を $S\subseteq\{0,1\}^r$ とする．二集合の和に対する不等式 \cite{hs}（\cite[定理~1.4，式 (1.13)]{becker} も参照）を $S$ と $\boldsymbol{1}-S$ に適用すると，$\Z^r$ において
+$K=R_N(m)>2^{93\,098}$ となる $m$ を一つ固定し，対応する約数全体を $\F$，その選択ベクトル全体を $S\subseteq\{0,1\}^r$ とする．立方体の部分集合の和に対する不等式 \cite{woodall,hs}（\cite[定理~1.4，式 (1.13)]{becker} も参照）を $S$ と $\boldsymbol{1}-S$ に適用すると，$\Z^r$ において
 \[
  |S-S|=|S+(\boldsymbol{1}-S)|\ge K^{\log 3}>3^{93\,098}.
 \]
@@ -516,9 +518,13 @@ $n=Ra$，$R=\operatorname{rad}(n)$ と書くと，$\operatorname{rad}(a)\mid R$ 
 \[
  r(n)=\#\{m\ge1:F(m)=F(n)\}
 \]
-と定める．$F(m)\ge m^4$ より，この値は有限である．$r(n)$ は $n$ 自身も数える．例えば $n\le X$ について $r(n)=1$ と判定するには，$X$ より大きい相手も考える必要がある．
+と定める．ここでは $n$ 自身も数える．$n\le X$ のときも相手 $m$ は $X$ を超えてよい．ただし
+\[
+ n^4\le F(n)=n^4\sum_{d\mid n}d^{-4}\le\zeta(4)n^4<2n^4
+\]
+より $F(m)=F(n)$ なら $m<2n$ であるから，$r(n)$ は有限である．
 
-\begin{theorem}
+\begin{theorem}[重複度の自然密度]\label{thm:density}
 任意の正整数 $j$ について $r(n)=j$ となる整数の自然密度が存在し，この集合が空でなければ密度は正である．特に
 \[
  0<\lim_{X\to\infty}\frac{\#\{n\le X:r(n)=1\}}{X}<1.
@@ -531,7 +537,7 @@ $F(u)=F(v)$，$u\ne v$ となる順序対から，両方に等しい正の指数
 \begin{equation}\label{eq:series}
  \sum_{a\in E}\frac1a<\infty .
 \end{equation}
-この補助定理の証明は別添の Lean~4 原稿 \filelink{lean/S4Lean/GlobalDensity.lean}{GlobalDensity.lean} の \texttt{summable\_endpoints} による．ここでは \eqref{eq:series} からの推論を与える．
+この収束は \S\ref{sec:reciprocal} 以降で証明する（命題~\ref{pr:scarce}）．まず \eqref{eq:series} から定理を導く．
 
 $F(n)$ と同じ値をとる $n$ 以外の整数は，原始対 $(a,b)$ のうち
 \[
@@ -578,6 +584,231 @@ $r(1)=1$ であり，定理~\ref{thm:main} より $R_N(m)>2^{93\,098}$ となる
 例えば $(r(n),r(n+1))$ について，周期近似が少なくとも一か所で外れる割合は，上極限で $2\varepsilon_Y$ 以下である．また $n=n_0+Lt$ 上の二か所で，$Y<a\le Z$ による例外の割合は，合わせて $(2n_0+1)\varepsilon_Y$ 以下である．従って一度でも現れる隣り合う重複度の組は，正の自然密度で現れる．
 
 任意の固定した長さ $h$ でも同様に，それぞれ $h\varepsilon_Y$ と $\sum_{i=0}^{h-1}(n_0+i)\varepsilon_Y$ を用いればよい．さらに相手との比も指定する場合は \filelink{results/patterns-ja.md}{patterns-ja.md} を参照されたい．
+
+\newpage
+\subsection{原始対の第一成分の逆数和}\label{sec:reciprocal}
+ここから \eqref{eq:series} を証明する．$E(X)=\#\{a\in E:a\le X\}$ と書き，相手が複数あっても $a$ を一度だけ数える．ここで原始性とは，両方に同じ正の指数で現れる素数がないことをいう．従って $p\parallel a$ かつ $p\parallel b$ となる素数はないが，$\gcd(a,b)=1$ は仮定できない．以下，$\ln$ は自然対数，$p,q$ は素数を表す．
+
+\begin{proposition}\label{pr:scarce}
+ある定数 $c>0$ に対し，十分大きい $X$ で
+\[
+ E(X)\ll X\exp\bigl(-c(\ln X)^{1/3}\bigr).
+\]
+従って $\sum_{a\in E}1/a$ は収束する．
+\end{proposition}
+
+証明の要点は，$F(a)=F(b)$ を素因数ごとに分けると，少数の例外を除き，$p\parallel a$，$q\parallel b$ で $p^4+1$ と $q^4+1$ の比が分母も分子も小さな分数で表せる組が見つかることである．原始対では $p\ne q$ なので，最後に既約分数 $p/q$ の間隔を利用できる．
+
+まず $F(a)$ に含まれる素因数の個数を抑え，それらを $F(b)$ の各因子に配分する方法が多すぎないことを示す．次に，この配分を行列で表すと，各行と各列では大部分が一つの成分に集中することを示す．この集中から上の素数対を取り出す．
+
+\heading{出力の素因数の個数}
+$L=\ln X$，$T=\lceil L^{1/3}\rceil$，$Z=2T^2$ とする．$\Omega(n)$ は重複を込めた素因数の個数，$\omega(n)$ は異なる素因数の個数とし，
+\[
+ s(n)=\prod_{p^e\parallel n,\,e\ge2}p^e,\qquad
+ F(n)=F(s(n))\prod_{p\parallel n}(p^4+1)
+\]
+とおく．まず $n\le X$ のうち $O(Xe^{-cT})$ 個を除き，
+\begin{equation}\label{eq:typical}
+ s(n)\le e^T,\qquad \omega(n)\le T,\qquad \Omega(F(n))\le Z
+\end{equation}
+となることを示す．ここで，また以下で $c$ は必要に応じて小さくする正の絶対定数である．
+
+$e\ge2$ なら $\lfloor e/2\rfloor\ge e/3$ なので，$s(n)>Y$ ならば $d>Y^{1/3}$ かつ $d^2\mid n$ となる $d$ がある．従って $Y\ge1$ について
+\begin{equation}\label{eq:squarepart}
+ \#\{n\le2X:s(n)>Y\}\le 2X\sum_{d>Y^{1/3}}d^{-2}\ll XY^{-1/3}.
+\end{equation}
+$Y=e^T$ とすれば第一の条件を得る．第二の条件には
+\[
+ \sum_{n\le X}2^{\omega(n)}\le\sum_{n\le X}\tau(n)
+ =\sum_{d\le X}\lfloor X/d\rfloor\le X(1+L)
+\]
+を用いる．$\omega(n)>T$ となる整数は高々 $2^{-T}X(1+L)$ 個である．
+
+\newpage
+\heading{$p^4+1$ の小さい約数}
+第三の条件を示すため，$\Omega(p^4+1)>T$ を満たす素数 $p$ の倍数を除く．$r=\Omega(p^4+1)$ とし，$p^4+1$ の素因数を小さい順に重複を込めて $\lfloor r/6\rfloor$ 個とり，その積を $d$ とする．小さい方の幾何平均は全体の幾何平均以下だから
+\[
+ d\le(p^4+1)^{1/6}\le p,\qquad \Omega(d)>T/6-1 .
+\]
+
+法 $d$ で $x^4+1\equiv0$ となる剰余類は高々 $4^{\omega(d)}$ 個である．実際，奇素数を法とする根はすべて単根で，その素数の冪を法とする根へ一意に持ち上がる．また法 $2$ では一つ，法 $4$ では根がない．あとは中国剰余定理を使えばよい．
+
+一つの剰余類に属する $d\le j\le X$ を並べると，第 $k$ 項は $kd$ 以上である．従って $1/j$ の和は $(1+L)/d$ 以下である．$z=3/2$ とおけば，
+\begin{align*}
+ \sum_{\substack{p\le X\\\Omega(p^4+1)>T}}\frac1p
+ &\le(1+L)\!\!\sum_{\substack{d\le X\\\Omega(d)>T/6-1}}\frac{4^{\omega(d)}}d\\
+ &\le (1+L)z^{1-T/6}\prod_{q\le X}
+  \left(1+\frac{4z}{q-z}\right)
+ \ll e^{-cT}.
+\end{align*}
+二行目では各項に $z^{\Omega(d)+1-T/6}\ge1$ を掛け，素数冪ごとに等比級数を足した．また $4z/(q-z)\le24/q$ であり，
+\[
+ \sum_{q\le X}\frac1q\le e\sum_q q^{-1-1/L}
+ \le e\ln\zeta(1+1/L)\le e\ln(1+L)
+\]
+だから，積は $1+L$ の定数乗で抑えられる．ここでは $\zeta$ のオイラー積と積分比較を用いた．$\ln(1+L)=o(T)$ より最後の評価を得る．
+
+従って除くべき倍数は合計 $O(Xe^{-cT})$ 個である．残った $n$ について，$F(s(n))<2s(n)^4$ より
+\[
+ \Omega(F(n))\le\frac{\ln 2+4T}{\ln 2}
+       +\sum_{p\parallel n}\Omega(p^4+1)
+ \le \frac{\ln 2+4T}{\ln 2}+T^2\le Z
+\]
+となる．これで \eqref{eq:typical} が示された．
+
+\heading{一つの値に対する候補数}
+$\Omega(y)\le Z$ ならば $F(n)=y$ を満たす $n\le2X$ は高々 $X^{o(1)}$ 個である．実際，$n$ の各素数冪 $p^e\parallel n$ に対して $F(p^e)>1$ なので $\omega(n)\le\Omega(y)$．$y$ の各素因数を $Z$ 個の箱の一つに入れ，各箱の積を $F(p^e)$ とする．空の箱は無視し，残りで $e=O(L)$ を指定すれば $p$ は単調性から一意に決まる．従って個数は高々 $Z^Z(CL)^Z=X^{o(1)}$ である．以下 $C$ は正の絶対定数を表す．
+
+\newpage
+\subsection{複数の素因数に対する合同条件}
+$\eta=10^{-4}$ と固定する．次の補題では一つの $t$ に対し，すべての $w$ および約数の選び方を同時に扱う．
+
+\begin{lemma}\label{lem:simultaneous}
+$t\le2X$ のうち高々 $X^{1-\eta+o(1)}$ 個を除き，次が成立する．$w\le2X$，$\Omega(F(w))\le Z$ とし，$q_1,\dots,q_r$ を $t$ の相異なる素因数とする．$0\le r\le Z$，$d_i\mid q_i^4+1$，$\prod_i d_i\mid F(w)$ ならば，
+\begin{equation}\label{eq:simultaneous}
+ \prod_{i=1}^r\min(q_i,d_i)\le wX^\eta .
+\end{equation}
+\end{lemma}
+\begin{proof}
+$r=0$ なら空積は $1$ である．$r\ge1$ とし，$w$ と $r$ を固定する．$F(w)$ の各素因数をいずれかの $d_i$ に割り当てるか，残すかを選ぶ．重複する素因数も区別すれば，$(d_1,\ldots,d_r)$ の候補は高々 $(r+1)^Z$ 通りである．さらに $Q_i\le q_i<2Q_i$ となる $2$ の冪 $Q_i$ を固定する．その選び方は高々 $(CL)^r$ 通りである．いずれの個数も $Z\ln L=o(L)$ より $X^{o(1)}$ である．
+
+\eqref{eq:simultaneous} が破れるならば $\prod_i\min(Q_i,d_i)>2^{-r}wX^\eta$ である．相異なる $q_i$ を指定したとき，それらすべてで割り切れる $t$ の個数は $2X/\prod_i q_i$ 以下である．この上界を足す段階で相異なるという条件を外し，各区間で独立に和をとる．前節の根の個数の評価から
+\[
+ \sum_{\substack{Q_i\le q<2Q_i\\ d_i\mid q^4+1}}\frac1q
+ \le 4^{\omega(d_i)}\left(\frac1{Q_i}+\frac1{d_i}\right)
+ \le \frac{2\cdot4^{\omega(d_i)}}{\min(Q_i,d_i)} .
+\]
+$\sum_i\omega(d_i)\le\Omega(F(w))\le Z$ より，区間と約数を固定したとき，\eqref{eq:simultaneous} を満たさない $t$ は高々
+\[
+ 2X\frac{2^r4^Z}{\prod_i\min(Q_i,d_i)}
+ \le \frac{X^{1-\eta+o(1)}}{w}
+\]
+個である．区間，約数，$r$ の選び方を足し，最後に $\sum_{w\le2X}1/w=O(L)$ を用いて結論を得る．
+\end{proof}
+
+\heading{相手側の例外}
+$a\in E$，$a\le X$ について $a<X^{9/10}$ または \eqref{eq:typical} を満たさないものを除く．原始対 $(a,b)$ では $b<2X$ かつ $\Omega(F(b))=\Omega(F(a))\le Z$ である．$t=a,b$ のいずれかで $s(t)>X^\eta$ となるか，補題~\ref{lem:simultaneous} の条件に違反するものも除く．\eqref{eq:squarepart} と前節末の候補数の評価により，該当する $a$ の個数は
+\[
+ \left(O(X^{1-\eta/3})+X^{1-\eta+o(1)}\right)X^{o(1)}\ll Xe^{-cT}.
+\]
+ここで $b$ に $s(b)\le e^T$ を課す必要はない．
+
+\newpage
+\subsection{素因数の配分と行・列の集中}
+残った原始対 $(a,b)$ を一つ固定する．$a$ を $s(a)$ と各 $p\parallel a$ に分け，これらを $A_i$ と書く．$b$ についても $s(b)$ と各 $q\parallel b$ を $B_j$ と書く．$s(a)=1$ であってもその行を残す．列についても同様である．
+
+$\prod_i F(A_i)=\prod_j F(B_j)$ より，左右の素因数を重複込みで一対一に対応させる．$i$ 行から $j$ 列に割り当てた素因数の積を $d_{ij}$ とすれば
+\[
+ \prod_jd_{ij}=F(A_i),\qquad \prod_id_{ij}=F(B_j).
+\]
+$h_{ij}=\ln d_{ij}$ とし，素数に対応する行と列はその素数で添字を付ける．素数 $q$ の列和は $T_q=\ln(q^4+1)$ である．行和 $T_p$ も同様に定める．
+
+\heading{任意の行の集合での評価}
+行の集合 $I$ を選んで $w=\prod_{i\in I}A_i$，$U_q=\sum_{i\in I}h_{iq}$ とする．行の因子は互いに素なので $F(w)\mid F(a)$ である．各 $e^{U_q}$ は $q^4+1$ の約数で，その積は $F(w)$ を割る．素数に対応する列は高々 $\omega(b)$ 本であり，$\omega(b)\le\Omega(F(b))\le Z$ である．そこで $t=b$ として \eqref{eq:simultaneous} を適用すると
+\[
+ \sum_{q\parallel b}\min(\ln q,U_q)\le\ln w+\eta L .
+\]
+また，$s(b)$ の列に入る総和は $\ln F(s(b))\le4\eta L+\ln 2$ であり，
+\[
+ \sum_{q\parallel b} U_q\ge\ln F(w)-4\eta L-\ln 2\ge4\ln w-4\eta L-\ln2.
+\]
+$0\le U\le V$ で $\min(U,V-U)\le4\min(V/4,U)-U$ である．これを $U=U_q$， $V=T_q$ に適用する．$\min(T_q/4,U_q)$ を $\min(\ln q,U_q)$ で置き換えたときの誤差は，$4$ 倍して全列で足しても $\sum_{q\parallel b}(T_q-4\ln q)\le\sum_{q\text{ 素数}}\ln(1+q^{-4})<\infty$ である．従って
+\begin{equation}\label{eq:cut}
+ \sum_{q\parallel b}\min(U_q,T_q-U_q)\le8\eta L+O(1).
+\end{equation}
+
+\heading{行の選択に関する平均}
+各行を独立に確率 $1/2$ で選ぶ．異なる二行のうち一方を選び他方を選ばない確率は，向きを指定すると $1/4$ である．従って
+\[
+ \E\min(U_q,T_q-U_q)
+ \ge\frac{\E[U_q(T_q-U_q)]}{T_q}
+ =\frac{T_q^2-\sum_i h_{iq}^2}{4T_q}
+ \ge\frac{T_q-\max_i h_{iq}}4.
+\]
+\eqref{eq:cut} を平均し，左右を交換した評価も加えると
+\begin{equation}\label{eq:concentrated}
+ \sum_{q\parallel b}(T_q-\max_i h_{iq})
+ +\sum_{p\parallel a}(T_p-\max_j h_{pj})\le64\eta L+O(1).
+\end{equation}
+
+\newpage
+\subsection{小さな整数比をもつ素数対}
+行の最大項が，それを含む列でも最大項になっているとは限らない．そこで，素数に対応する行と列の交点で，行和と列和のいずれと比べてもその $9$ 割を超える成分を選ぶ．すなわち
+\[
+ \mathcal M=\{(p,q):p\parallel a,\ q\parallel b,\quad
+                 h_{pq}>\tfrac9{10}\max(T_p,T_q)\}
+\]
+とおく．選んだ成分は行も列も共有しない．
+
+一つの行で，行和を $V$，最大項を $H$ とし，行和の $9$ 割以下の項をすべて捨てる．$H\le 9V/10$ なら捨てる総和は $V\le10(V-H)$，そうでなければ $V-H$ である．列にも同じ評価を用いる．$s(a)$ の行と $s(b)$ の列は合わせて高々 $8\eta L+O(1)$ なので，\eqref{eq:concentrated} より，選ばれなかった全成分の和は高々
+\[
+ 10\cdot64\eta L+8\eta L+O(1)=648\eta L+O(1).
+\]
+一方，表全体の和は $\ln F(a)\ge4\ln a\ge3.6L$ である．従って
+\[
+ 4\sum_{(p,q)\in\mathcal M}\ln p+O(1)
+ =\sum_{(p,q)\in\mathcal M}T_p
+ \ \ge\sum_{(p,q)\in\mathcal M}h_{pq}
+ \ \ge (3.6-648\eta)L-O(1).
+\]
+特に $\sum_{\mathcal M}\ln p\ge(4/5)L$ となる．
+
+\heading{共通因子を除く}
+各 $(p,q)\in\mathcal M$ について
+\[
+ u=\frac{p^4+1}{d_{pq}},\qquad v=\frac{q^4+1}{d_{pq}}
+\]
+とおく．選んだ成分はその行と列でともに最大なので，$\ln(uv)$ は各々の最大項を除いた二つの和の合計である．行と列が重複しないことと \eqref{eq:concentrated} から
+\[
+ \sum_{\mathcal M}\ln(uv)\le64\eta L+O(1)\le65\eta L .
+\]
+
+ここで $uv>p^{1/10}$ となる組に限ると，$\ln p$ の和は $650\eta L$ 以下である．また $p\le e^T$ となる組については \eqref{eq:typical} により，その和は高々 $\omega(a)T\le T^2=o(L)$ である．$650\eta<4/5$ だから少なくとも一組で
+\begin{equation}\label{eq:onepair}
+ p>e^T,\qquad \frac{p^4+1}{q^4+1}=\frac uv,\qquad uv\le p^{1/10}
+\end{equation}
+が成り立つ．$u,v$ は正整数であり，互いに素である必要はない．これに対し，$p\parallel a$，$q\parallel b$ と原始性から $p\ne q$ であり，$p/q$ は既約分数である．
+
+\newpage
+\subsection{既約分数の間隔と収束}
+\begin{proof}[命題~\ref{pr:scarce} の証明の結び]
+\eqref{eq:onepair} を満たす組があるとき，その $p$ の倍数を数えれば十分である．$P\le p<2P$，$Q\le q<2Q$ となる $2$ の冪 $P,Q$ と正整数 $u,v$ を固定する．比の等式から
+\begin{align*}
+ \left|\frac pq-\left(\frac uv\right)^{1/4}\right|
+ &=\frac pq\left|1-\left(\frac{1+p^{-4}}{1+q^{-4}}\right)^{1/4}\right|\\
+ &\ll \frac PQ(P^{-4}+Q^{-4}).
+\end{align*}
+最後の不等式は，$x^{1/4}$ の導関数が $1/2\le x\le2$ で有界なことによる．一方，二つの異なる組 $(p,q),(p',q')$ から得られる既約分数は
+\[
+ \left|\frac pq-\frac{p'}{q'}\right|
+ =\frac{|pq'-p'q|}{qq'}>\frac1{4Q^2}
+\]
+だけ離れる．従って組の個数は $O(1+PQ(P^{-4}+Q^{-4}))$ である．
+
+$uv\le p^{1/10}$ なので $p^{-1/10}\le v/u\le p^{1/10}$．従って
+\[
+ \tfrac12 p^{\,4-1/10}\le q^4=(p^4+1)v/u-1
+      \le 2p^{\,4+1/10}
+\]
+であり，$P^{39/40}\ll Q\ll P^{41/40}$ となる．ゆえに $Q/P^3+P/Q^3=O(1)$ であり，固定した $P,Q,u,v$ に対する組は高々定数個である．
+
+$P$ を固定すれば，$Q$ は $O(\ln P)$ 通り，$u,v$ はそれぞれ高々 $(2P)^{1/10}$ 通りである．$p\mid a$ より $a$ は各組につき $X/P$ 個以下であるから，除外した入力も戻すと
+\[
+ E(X)\ll Xe^{-cT}+
+ X\sum_{\substack{P=2^j\\P>e^T/2}}P^{-4/5}\ln P
+ \ll Xe^{-c'T}
+\]
+を得る．最後は等比級数の評価で，$c'>0$ は定数である．従って
+\[
+ \sum_{a\in E}\frac1a
+ \le\sum_{j\ge0}\frac{E(2^{j+1})}{2^j}
+ \ll 1+\sum_{j\ge1}\exp(-c''j^{1/3})<\infty .
+\]
+最後の級数は $k^3\le j<(k+1)^3$ ごとにまとめれば収束する．
+\end{proof}
+
+\heading{形式証明との関係}
+以上の証明には主定理の有限計算を使わない．Lean~4 原稿の \filelink{lean/S4Lean/GlobalDensity.lean}{GlobalDensity.lean} は，区間ごとの別の評価から \eqref{eq:series} を導く．形式化した結論は逆数和の収束であり，本節の $E(X)$ の上界はここでの証明による．
 
 \newpage
 \section{四乗和がオイラー関数の倍数となる整数}\label{sec:phi}
@@ -892,7 +1123,7 @@ python3 results/check.py
 \bottomrule
 \end{tabular*}
 \end{center}
-これらの計算には主定理の素数表を必要としない．第\ref{sec:density}節で用いた収束定理の形式化と，これらの有限計算の検証は別々に行える．
+表中の計算は主定理の素数表を用いない．自然密度の存在と $0<d\le1$ の証明も同様である．$d<1$ には非単射性を用いる．検証した命題と依存公理は \filelink{records/lean-density.md}{lean-density.md} にまとめた．
 
 \newpage
 \section*{付録\quad 整除予想の反例に用いた素数}

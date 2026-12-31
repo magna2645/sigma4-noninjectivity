@@ -61,7 +61,7 @@ python3 proof/examples.py
 
 [リポジトリ一式（ZIP）](https://github.com/magna2645/sigma4-noninjectivity/archive/refs/heads/main.zip)を展開するか、Gitで取得します。以下はすべて `verify.sh` のあるディレクトリで実行します。実行せずに数値を確認する場合は、[検算記録](records/README.md)に進んでください。
 
-**実行環境**　全件検算には64ビットのLinux（x86-64）、Bash、GNU coreutils、xz、g++（C++20対応）、GMP開発用ライブラリ、Python 3.11以降を使用します。主定理の検算に必要な入力データはすべて同梱しています。
+**実行環境**　公開記録の環境は x86-64 Linux です。全件検算にはリトルエンディアンの64ビットLinux（`unsigned long` が8バイト）、Bash、GNU coreutils、xz、g++（C++20対応）、GMP開発用ライブラリ、Python 3.11以降を使用します。主定理の検算に必要な入力データはすべて同梱しています。
 
 ### 1. 小規模テストと全件検算
 
@@ -102,7 +102,7 @@ python3 verification/many_values.py
 [形式証明の再現手順](lean/README.md)には、必要なLeanとMathlibのバージョンや実行方法があります。
 
 - [非単射性](lean/S4Lean/Final.lean)には、分散評価を使わない弱い方の不等式で十分です。有限計算に `native_decide` を用いるため、Leanのコンパイラを信頼します。[最終定理の実行記録](records/lean-final.txt)で依存する公理を確認できます。
-- [自然密度の定理](lean/S4Lean/StrictDensity.lean)は、元の数が一意に決まる割合が収束し、その極限が0と1の間にあることを扱います。[日本語の証明](results/density-ja.md)もあります。
+- [自然密度の定理](lean/S4Lean/StrictDensity.lean)は、元の数が一意に決まる割合が収束し、その極限が0と1の間にあることを扱います。[日本語論文の14〜21ページ](paper/sigma4-ja.pdf)で証明を読めます。[Leanの再検証ログと依存公理](records/lean-density.md)には、素数表を使う部分と使わない部分を分けて示しました。
 
 主定理の $`2^{93\,098}`$ と $`2^{700\,127}`$ という二つの数値には、論文の証明と上記の全件検算・追加検算を用います。
 
