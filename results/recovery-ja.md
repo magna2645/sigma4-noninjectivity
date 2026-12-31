@@ -1,6 +1,6 @@
 # 値から元の数の何が分かるか
 
-[目次](../README_ja.md) · [English](recovery-en.md) · [他の帰結](consequences-ja.md)
+[目次](../README.md) · [English](recovery-en.md) · [他の帰結](consequences-ja.md)
 
 **平方自由な正整数 $n$ について、$\sigma_4(n)$ を知れば、2、3、5 のどれが $n$ を割るか復元できる。** しかも、与えられた値の最大の平方因子を除いてからでも分かる。この結果には有限表も入力の大きさの制限も必要ない。
 

@@ -1,85 +1,91 @@
-# The sum of fourth powers of divisors is not injective
+# 約数の4乗和関数 σ₄ は単射でない
 
-[日本語](README_ja.md) · [研究成果一覧](results/overview-ja.md) · [All results](results/overview-en.md) · [Paper in English](paper/sigma4-en.pdf) · [日本語の論文](paper/sigma4-ja.pdf) · [Proof](proof/forest.md) · [Lean 4](lean/README.md)
+**[日本語の論文を読む（PDF・全7ページ）](paper/sigma4-ja.pdf)**　｜　[PDFをダウンロード](https://github.com/magna2645/sigma4-noninjectivity/raw/refs/heads/main/paper/sigma4-ja.pdf)　｜　[研究成果一覧](results/overview-ja.md)　｜　[English](README_en.md)
 
-**Can you recover a positive integer from the sum of the fourth powers of all its positive divisors?** Even if the input is odd and squarefree, the answer is no.
-
-$$
-\sigma_4(n)=\sum_{d\mid n}d^4,\qquad
-\exists\,a,b\in\mathbb Z_{>0},\quad a<b,\quad \sigma_4(a)=\sigma_4(b).
-$$
-
-[Theorem 1.1](paper/sigma4-en.pdf) gives a quantitative result. Among the divisors of a single odd squarefree integer $N$, **more than $2^{700\,127}$ distinct values each have more than $2^{93\,098}$ preimages.**
+正整数の約数をすべて4乗して足します。例えば、6の約数は1、2、3、6なので、
 
 $$
-R_N(m)=\#\{n\mid N:\ \sigma_4(n)=m\},\qquad
-\#\{m\ge1:R_N(m)>2^{93\,098}\}>2^{700\,127}.
+\sigma_4(6)=1^4+2^4+3^4+6^4=1394.
 $$
 
-The proof counts possibilities. It does not exhibit a pair or determine the smallest input in [OEIS A158915](https://oeis.org/A158915).
+**どんな正整数でも、約数の4乗和から元の数を一意に復元できるでしょうか。**
 
-To see the small examples before running the full check, try [examples.py](proof/examples.py) with `python3 proof/examples.py`. It uses only the Python standard library.
+答えは「いいえ」です。異なる正整数 $a,b$ で $\sigma_4(a)=\sigma_4(b)$ となるものが存在します。しかも、元の整数の先頭と末尾をそれぞれ14,000桁ずつ教えてもらい、総桁数と約数の個数まで分かっていても、[候補が $2^{100}$ 個を超える場合があります](results/consequences-ja.md)。
 
-## How much extra information would identify the input?
+## どこから読むか
 
-**Even the first and last 14,000 decimal digits, the total length, the divisor count and the sum of fourth powers together can leave more than $2^{100}$ possibilities.** The [short counting proof](results/consequences-en.md) starts from the theorem above.
-
-| Topic | Result |
+| 読みたいこと | おすすめの資料 |
 |---|---|
-| [Coprime pairs](results/consequences-en.md) | Over $2^{147\,555}$ pairs, including a pair with relative gap below $10^{-28\,029}$. |
-| [Information preserved](results/recovery-en.md) | For squarefree inputs the output determines divisibility by 2, 3 and 5. |
-| [Globally unique inputs](results/density-en.md) | Their natural density $d$ exists and $0<d<1$. |
-| [Patterns](results/patterns-en.md) | Every observed finite pattern of multiplicities and ratios occurs with positive density. |
-| [Three explicit examples](results/examples-en.md) | Counterexamples to two divisibility conjectures in OEIS and an 18-digit input with prime $\sigma_4(n)/\sigma_2(n)$. |
+| まず結論を知りたい | [論文の1ページ目](paper/sigma4-ja.pdf)に主定理があります。周辺の成果も含めて眺めるなら[研究成果一覧](results/overview-ja.md)へ。 |
+| 具体的な二数を見つけずに、なぜ存在を証明できるのか | [証明の考え方](README_ja.md)では、32個の入力に対して和の候補が高々31通りになる例から始めます。 |
+| 証明を順に追いたい | [日本語論文の読み方](#日本語論文の読み方)で、各節の役割とページを確認できます。 |
+| 非単射性から何が分かるのか | [関連する研究](#関連する研究)から、十進表示、等差数列、自然密度など、問いごとの解説に進めます。 |
+| 自分で計算を確かめたい | [検算の手順](README_ja.md#検算する)と[実行記録](records/README.md)があります。[データとコードをまとめて取得（ZIP）](https://github.com/magna2645/sigma4-noninjectivity/archive/refs/heads/main.zip)できます。 |
 
-The [results overview](results/overview-en.md) separates the included proofs from reports on the least input, numerical density bounds and eleven consecutive inputs, which use additional computations.
+## 主定理
 
-[Miwa's paper](https://hexagonmath.org/pdf/2612.11545v1) also establishes non-injectivity, using cube sections to obtain more than $2^{49\,959}$ preimages. Here we use a different set of primes, a forest of overlapping supports and the distribution of factor counts. We make no priority claim.
+ある一つの平方自由な奇数 $N$ を固定し、その正の約数だけを考えます。「平方自由」とは、同じ素数を2回以上掛けていないという意味です。
 
-## Verify the main result
-
-Start in the directory containing this README. Use 64-bit Linux on x86-64 with Bash, GNU coreutils, xz, a C++20 compiler (`g++`) and the GMP development headers and libraries. Use Python 3.11 or newer for the controls, the additional count and the second implementation. The first full run reconstructs the factors locally and can take several minutes. No account, remote data or search is needed.
-
-```sh
-bash verify.sh smoke
-bash verify.sh full
-python3 verification/many_values.py
-```
-
-The first command runs small controls. The second proves the bound on a single multiplicity. It should end with
-
-```text
-PROVED one value has more than 2^93098 preimages
-```
-
-The last command uses the full check and verifies the additional counts and inequalities for the $2^{700\,127}$ bound on the number of distinct values. All three commands should exit with status zero.
-
-The [verification record](records/README.md) explains the intermediate integers. For a second calculation, run `bash verify.sh python`. The two implementations share the data and the row reconstruction. They check the row identities and count the allowed choices separately.
-
-The following smaller checks use only Python's standard library. They verify supporting counts and the explicit examples independently of the main multiplicity check.
-
-```sh
-python3 results/check.py
-python3 results/labos.py
-python3 results/prime_ratio.py
-```
-
-## How the proof works
-
-Take a product $N$ of distinct odd primes. For each divisor $n$ of $N$,
+$N$ の約数のうち、4乗和が $m$ になるものの個数を $R_N(m)$ と書きます。
 
 $$
-\sigma_4(n)=\prod_{p\mid n}(p^4+1)\mid\sigma_4(N).
+R_N(m)=\#\{n\mid N:\ \sigma_4(n)=m\}.
 $$
 
-If $N$ has more divisors than $\sigma_4(N)$, two inputs must give the same output. [A separate proof](proof/divisors.md) does precisely this. The main proof uses fewer primes. It restricts which subsets can be chosen and weights the factor counts by how often they occur. This gives two different bounds from one table.
+[定理1.1](paper/sigma4-ja.pdf)では、3,515,085個の異なる奇素数を適切に選び、その積を $N$ とすると、次の不等式が成り立つことを示しました。
 
-| Method | Primes | What is verified | Material supplied |
-|---|---:|---|---|
-| [Weighted counting on a forest](proof/forest.md) | 3,515,085 | Non-injectivity and the multiplicity bound | Complete compressed data, C++ and Python |
-| [Lean 4](lean/README.md) | 3,515,085 | Non-injectivity using the bound without the variance estimate | Same input, formal proof and build instructions |
-| [Counting divisors](proof/divisors.md) | 8,060,573 | More than $2^{6902}$ preimages in a separate computation | Generator, checkers and earlier results. The second table must be regenerated |
+$$
+\#\{m\ge 1:R_N(m)>2^{93\,098}\}>2^{700\,127}.
+$$
 
-The [Lean theorem](lean/S4Lean/Final.lean) uses `native_decide` for the large finite calculation and trusts the Lean compiler. The formal statement covers existence. The numerical multiplicity bound is proved in [Sections 2–4 of the paper](paper/sigma4-en.pdf).
+- **一つの和に何個集まるか。** 同じ和を与える整数が $2^{93\,098}$ 個を超える場合があります。
+- **そのような和が何種類あるか。** 同じ $N$ の約数だけで、そうした和が $2^{700\,127}$ 種類を超えます。
 
-[Paper sources](paper/README.md) · [Data format](data/README.md) · [Regeneration](generation/README.md) · [References](references/README.md) · [Contributions and AI use](ACKNOWLEDGEMENTS.md) · [Citation](CITATION.cff)
+証明では、選べる整数の個数と、各値に何個ずつ集まり得るかを評価します。**実際に同じ和を与える具体的な二数は、まだ特定していません。** [OEIS A158915](https://oeis.org/A158915) の $a(4)$ が存在することは従いますが、その最小値の決定は残っています。
+
+## 日本語論文の読み方
+
+**magna『約数の四乗和関数の非単射性と原像の個数』**　2026年12月31日改訂
+
+[日本語版 PDF](paper/sigma4-ja.pdf)　｜　[英語版 PDF](paper/sigma4-en.pdf)　｜　[LaTeX 原稿と組版手順](paper/README.md)
+
+| 日本語版 | 節 | 内容 |
+|---|---|---|
+| 1–2ページ | 第1節　序論 | 問題の由来と定理1.1。約数の個数を単純に比べるだけでは、今回の素数表で何が足りないのか。 |
+| 2–3ページ | 第2節　指数の制限と二部グラフ | 素数3、331、19の例から、素因子の出現回数を制限して選び方を数える方法へ。 |
+| 3–4ページ | 第3節　指数のエントロピーと各原像の上界 | 同じ値を取る整数の個数を平均で調べ、さらに一つの値に集中できる割合を抑えます。 |
+| 4–6ページ | 第4節　有限計算と主定理の証明 | 5ページの表1に検算値を集め、5–6ページで二つの下界を導きます。 |
+| 6–7ページ | 第5節　互いに素な解と入力の間隔 | 互いに素な組の個数、二数の近さ、先頭・末尾の各14,000桁がそろう理由。 |
+| 7ページ | 第6節・参考文献 | 計算を再現するコマンド、Lean 4 で確認した範囲、研究分担と文献。 |
+
+## 関連する研究
+
+各リンク先に日本語の解説と証明があります。「元の数について何が分かるか」と「ほかの予想に具体的な反例はあるか」は、主定理を使わずに読めます。
+
+| 問い | 分かったこと |
+|---|---|
+| [同じ値を取る二数は、どれほど近くなれるか](results/consequences-ja.md) | 互いに素な組が $2^{147\,555}$ 組を超え、少なくとも一組は相対差 $(b-a)/a$ が $10^{-28\,029}$ 未満です。 |
+| [最大公約数や余りを指定できるか](results/consequences-ja.md) | 40万桁以下の任意の正整数を最大公約数に指定できます。法が $10^{25\,000}$ 以下なら、どの剰余類にも同じ値を取る組があります。 |
+| [元の数について何が分かるか](results/recovery-ja.md) | 元の数が平方自由なら、2、3、5のどれで割り切れるかを和から判定できます。 |
+| [元の数が一つに決まる割合はどれくらいか](results/density-ja.md) | 自然密度 $d$ が存在し、$0<d<1$ です。一つに決まる整数も、同じ値を取る相手がいる整数も、正の割合で現れます。 |
+| [同じ値を取る相手の個数に規則性はあるか](results/patterns-ja.md) | 一度現れた有限区間での個数の並びは、相手との比も含めて正の割合で繰り返します。 |
+| [ほかの予想に具体的な反例はあるか](results/examples-ja.md) | OEISの整除に関する二つの予想への反例と、$\sigma_4(n)/\sigma_2(n)$ が素数になる18桁の例を掲載しています。 |
+
+[別の計算を使った研究報告](results/overview-ja.md#別の計算を使った研究報告)には、最小の例があり得る範囲、自然密度の数値評価、同じ平方数・立方数を取る例の個数、連続する11整数の結果をまとめました。これらには、ここに収録したデータだけでは再検算できないものがあります。
+
+## 証明と検算の資料
+
+| 資料 | 収録内容 |
+|---|---|
+| [証明と検算の日本語ガイド](README_ja.md) | 小さな例、実行環境、コマンド、検算結果の読み方を順に説明します。 |
+| [有限データ](data/README.md)・[検算コード](verification/)・[実行記録](records/README.md) | 主定理の素数表と因数表の復元方法、C++・Pythonでの検算、値の種類数の追加検査です。 |
+| [Lean 4 の形式証明](lean/README.md) | [非単射性](lean/S4Lean/Final.lean)と[自然密度の定理](lean/S4Lean/StrictDensity.lean)を扱います。主定理の二つの個数の下界は、論文の証明と有限計算によります。 |
+| [別証明](proof/divisors.md)・[素数表の生成方法](generation/README.md) | 8,060,573個の素数を使い、約数の個数を比較する方法です。この別表は再生成が必要です。 |
+
+## 関連文献と引用
+
+Yuuki Miwa 氏が投稿した [*Equal sums of fourth powers of divisors*](https://hexagonmath.org/2612.11545v1) にも、立方体の切断を用いた非単射性の証明があります。本稿では別の素数表を用い、二部グラフと指数の分布を調べます。発見の先後については主張しません。
+
+本稿は外部査読を受けていません。研究の方針は magna が定め、証明の発見、計算、形式化、執筆に生成AIを使用しました。
+
+[参考文献](references/README.md)　｜　[研究分担と生成AIの利用](ACKNOWLEDGEMENTS.md)　｜　[引用情報](CITATION.cff)　｜　[未解決の問い](results/overview-ja.md#残る問い)

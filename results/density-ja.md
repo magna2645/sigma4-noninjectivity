@@ -1,6 +1,6 @@
 # 約数の4乗和から元の整数が一意に決まる割合
 
-[日本語の目次](../README_ja.md) · [English](density-en.md)
+[日本語の目次](../README.md) · [English](density-en.md)
 
 同じ値を取る二つの整数が存在するとして、そうした整数は全体のどのくらいを占めるのだろうか。
 

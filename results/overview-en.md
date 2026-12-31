@@ -1,6 +1,6 @@
 # Results on the sum of fourth powers of divisors
 
-[Home](../README.md) · [日本語](overview-ja.md) · [Paper](../paper/sigma4-en.pdf)
+[Home](../README_en.md) · [日本語](overview-ja.md) · [Paper](../paper/sigma4-en.pdf)
 
 How many inputs can give one value? How common are such inputs? The first question concerns multiplicity, the second concerns density. We write
 

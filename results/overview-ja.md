@@ -1,6 +1,6 @@
 # σ₄ の非単射性とその周辺
 
-[日本語の目次](../README_ja.md) · [English](overview-en.md) · [主論文 PDF](../paper/sigma4-ja.pdf)
+[日本語の目次](../README.md) · [English](overview-en.md) · [主論文 PDF](../paper/sigma4-ja.pdf)
 
 いくつの整数が同じ値を取れるのか。そうした整数は、全体のどのくらいの割合を占めるのか。この二つの問いには違う数え方が必要になる。
 

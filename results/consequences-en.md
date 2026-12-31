@@ -1,6 +1,6 @@
 # Even the first and last 14,000 digits do not determine the input
 
-[Overview](../README.md) · [日本語](consequences-ja.md) · [Main proof](../proof/forest.md) · [Numerical checks](check.py)
+[Overview](../README_en.md) · [日本語](consequences-ja.md) · [Main proof](../proof/forest.md) · [Numerical checks](check.py)
 
 Suppose we know the decimal length of an integer, its first and last 14,000 digits, and its number of divisors. Does the sum of the fourth powers of its divisors then identify the integer?
 

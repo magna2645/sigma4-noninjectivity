@@ -1,6 +1,6 @@
 # Reconstructing the prime sets from a search
 
-For the main result, [verification](../README.md) starts directly from [the distributed data](../data/README.md). These additional searches are optional. Both are much larger computations than checking a given table. Run commands from the repository root on little-endian x86-64 Linux with GNU g++, GMP, Bash and Python 3.11 or later. Keep default Python assertions enabled.
+For the main result, [verification](../README_en.md) starts directly from [the distributed data](../data/README.md). These additional searches are optional. Both are much larger computations than checking a given table. Run commands from the repository root on little-endian x86-64 Linux with GNU g++, GMP, Bash and Python 3.11 or later. Keep default Python assertions enabled.
 
 ## Controls
 

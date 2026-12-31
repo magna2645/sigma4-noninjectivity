@@ -1,6 +1,6 @@
 # Three explicit examples involving divisor sums
 
-[Overview](../README.md) · [日本語](examples-ja.md) · [Divisibility checker](labos.py) · [Prime quotient checker](prime_ratio.py)
+[Overview](../README_en.md) · [日本語](examples-ja.md) · [Divisibility checker](labos.py) · [Prime quotient checker](prime_ratio.py)
 
 The main counting argument does not identify a pair with equal fourth-power sums. For three related questions we can give explicit examples. They use the same product formula for divisor sums and are logically independent of non-injectivity.
 

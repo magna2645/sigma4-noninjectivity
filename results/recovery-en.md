@@ -1,6 +1,6 @@
 # What can the value tell us about the input?
 
-[Overview](../README.md) · [日本語](recovery-ja.md) · [Other consequences](consequences-en.md)
+[Overview](../README_en.md) · [日本語](recovery-ja.md) · [Other consequences](consequences-en.md)
 
 **For squarefree positive integers, the sum of fourth powers of divisors reveals exactly which of 2, 3 and 5 divide the input.** Even removing the largest square factor of the output preserves this information. The argument uses no numerical table.
 

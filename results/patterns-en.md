@@ -1,6 +1,6 @@
 # Every observed finite pattern recurs with positive density
 
-[Overview](../README.md) · [日本語](patterns-ja.md) · [Density argument](density-en.md)
+[Overview](../README_en.md) · [日本語](patterns-ja.md) · [Density argument](density-en.md)
 
 Collect all positive integers giving the same fourth-power divisor sum as $n$, and divide each by $n$.
 

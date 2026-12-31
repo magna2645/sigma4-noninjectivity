@@ -1,6 +1,6 @@
 # 先頭と末尾の各14,000桁を知っていても、一意に決まらない
 
-[研究の概要](../README_ja.md) · [English](consequences-en.md) · [主定理の証明](../proof/forest.md) · [数値の検算](check.py)
+[研究の概要](../README.md) · [English](consequences-en.md) · [主定理の証明](../proof/forest.md) · [数値の検算](check.py)
 
 正整数の総桁数、先頭14,000桁、末尾14,000桁、約数の個数が分かっている。さらに約数の4乗和が分かれば、元の整数を特定できるだろうか。
 

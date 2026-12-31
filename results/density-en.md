@@ -1,6 +1,6 @@
 # How often does the fourth-power divisor sum determine its input?
 
-[Overview](../README.md) · [日本語](density-ja.md)
+[Overview](../README_en.md) · [日本語](density-ja.md)
 
 Two different positive integers can have the same sum of fourth powers of their divisors. How common are inputs that have such a partner?
 

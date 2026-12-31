@@ -1,6 +1,6 @@
 # 一度現れた並びは、正の割合で繰り返す
 
-[目次](../README_ja.md) · [English](patterns-en.md) · [自然密度の証明](density-ja.md)
+[目次](../README.md) · [English](patterns-en.md) · [自然密度の証明](density-ja.md)
 
 入力 $n$ に対して、同じ約数の4乗和を持つ正整数を全部集め、それぞれを $n$ で割る。
 

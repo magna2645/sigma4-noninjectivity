@@ -1,6 +1,6 @@
 # 約数のべき和に関する三つの具体例
 
-[日本語の目次](../README_ja.md) · [English](examples-en.md) · [指数の検算](labos.py) · [素数商の検算](prime_ratio.py)
+[日本語の目次](../README.md) · [English](examples-en.md) · [指数の検算](labos.py) · [素数商の検算](prime_ratio.py)
 
 主定理では、同じ値を取る二入力を挙げずにその存在を示した。ここでは同じ素数冪ごとの計算法を使って、別の三つの問いに数値で答える。いずれの証明にも非単射性の定理は必要ない。
 
