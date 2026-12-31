@@ -31,9 +31,9 @@ To see the small examples before running the full check, try [examples.py](proof
 |---|---|
 | [Coprime pairs](results/consequences-en.md) | Over $`2^{147\,555}`$ pairs, including a pair with relative gap below $`10^{-28\,029}`$. |
 | [Information preserved](results/recovery-en.md) | For squarefree inputs the output determines divisibility by 2, 3 and 5. |
-| [Globally unique inputs](results/density-en.md) | Their natural density $d$ exists and $0<d<1$. |
+| [Globally unique inputs](results/density-en.md) | Their natural density $d$ exists and $`0<d<1`$. |
 | [Patterns](results/patterns-en.md) | Every observed finite pattern of multiplicities and ratios occurs with positive density. |
-| [Three explicit examples](results/examples-en.md) | Counterexamples to two divisibility conjectures in OEIS and an 18-digit input with prime $\sigma_4(n)/\sigma_2(n)$. |
+| [Three explicit examples](results/examples-en.md) | Counterexamples to two divisibility conjectures in OEIS and an 18-digit input with prime $`\sigma_4(n)/\sigma_2(n)`$. |
 
 The [results overview](results/overview-en.md) separates the included proofs from reports on the least input, numerical density bounds and eleven consecutive inputs, which use additional computations.
 

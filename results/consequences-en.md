@@ -8,7 +8,7 @@ Suppose we know the decimal length of an integer, its first and last 14,000 digi
 
 ## 1. Matching both ends of the decimal expansion
 
-Write $\sigma_j(n)=\sum_{d\mid n}d^j$, let $\tau(n)$ count the positive divisors of $n$, and let $\omega(n)$ count its distinct prime factors. The [main proof](../proof/forest.md) gives a set $U$ of $`K>2^{93\,098}`$ distinct integers with one common value of $\sigma_4$. Each member is a product of a subset of the $`r=3\,515\,085`$ distinct odd primes in the table.
+Write $`\sigma_j(n)=\sum_{d\mid n}d^j`$, let $\tau(n)$ count the positive divisors of $n$, and let $\omega(n)$ count its distinct prime factors. The [main proof](../proof/forest.md) gives a set $U$ of $`K>2^{93\,098}`$ distinct integers with one common value of $\sigma_4$. Each member is a product of a subset of the $`r=3\,515\,085`$ distinct odd primes in the table.
 
 Every odd prime $p$ satisfies $p^4+1\equiv 2\pmod {16}$. Thus, for every $u\in U$,
 
@@ -33,15 +33,15 @@ Pairing each divisor with its complement gives
 <1+\frac1{7000}<\left(1+\frac1{28\,000}\right)^4.
 ```
 
-Since $B^4\le\sigma_4(B)=\sigma_4(A)$, this gives $`B-A<A/28\,000`$.
+Since $`B^4\le\sigma_4(B)=\sigma_4(A)`$, this gives $`B-A<A/28\,000`$.
 
-**Counting the possible digits.** Let $`h=14\,000`$ and let $\ell$ be the number of decimal digits of $A$. We have $2A>B\ge K>2\cdot10^{2h}$, so the two blocks of $h$ digits are disjoint. For each $u\in U$ record
+**Counting the possible digits.** Let $`h=14\,000`$ and let $\ell$ be the number of decimal digits of $A$. We have $`2A>B\ge K>2\cdot10^{2h}`$, so the two blocks of $h$ digits are disjoint. For each $u\in U$ record
 
 ```math
 \left\lfloor \frac{u}{10^{\ell-h}}\right\rfloor.
 ```
 
-This one integer determines both the length and the first $h$ digits of $u$. If it has $h$ digits, then $u$ has $\ell$ digits and the record is the prefix. If it has $h+1$ digits, then $u$ has $\ell+1$ digits and dropping the last digit of the record gives the prefix. These are the only possibilities since $B<2A$.
+This one integer determines both the length and the first $h$ digits of $u$. If it has $h$ digits, then $u$ has $\ell$ digits and the record is the prefix. If it has $h+1$ digits, then $u$ has $\ell+1$ digits and dropping the last digit of the record gives the prefix. These are the only possibilities since $`B<2A`$.
 
 Before rounding, the interval has length $`(B-A)/10^{\ell-h}<10^h/28\,000`$. Thus there are at most $`\lfloor10^h/28\,000\rfloor+2`$ records. Since $\gcd(u,10)=1$, the last digit is one of $1,3,7,9$, leaving at most $4\cdot10^{h-1}$ suffixes of length $h$. Now
 
@@ -77,7 +77,7 @@ The absolute difference $b-a$ can still be large.
 |A-A|=|A+(\mathbf 1-A)|\ge |A|^{\log_2 3}>3^{93\,098}.
 ```
 
-Take differences in the integer lattice. The products of primes at coordinates with entries $+1$ and $-1$ give precisely the two inputs after cancellation. Unique factorization recovers the difference vector from the ordered pair. Remove the zero vector and identify each vector with its negative. The number of coprime pairs $a<b$ is at least
+Take differences in the integer lattice. The products of primes at coordinates with entries $+1$ and $-1$ give precisely the two inputs after cancellation. Unique factorization recovers the difference vector from the ordered pair. Remove the zero vector and identify each vector with its negative. The number of coprime pairs $`a<b`$ is at least
 
 ```math
 \frac{|A-A|-1}{2}>\frac{3^{93\,098}-1}{2}>2^{147\,555}.
@@ -122,7 +122,7 @@ Every prime factor of each remaining input $n$ exceeds $B$. [Each row of the tab
 \le (1+B^{-4})^r\le\frac1{1-r/B^4}<1+10^{-26}.
 ```
 
-The final inequality uses $r(10^{26}+1)<B^4$. For any two members $a<b$ of this group, $(b/a)^4<1+10^{-26}$ and hence $b/a-1<10^{-26}$.
+The final inequality uses $`r(10^{26}+1)<B^4`$. For any two members $`a<b`$ of this group, $`(b/a)^4<1+10^{-26}`$ and hence $`b/a-1<10^{-26}`$.
 
 ## 6. Sums of divisors and sums of their squares
 
@@ -144,11 +144,11 @@ Comparing the local factors for squarefree $u$ also gives
 =\sigma^*(u^4).
 ```
 
-Here $J_j(n)=n^j\prod_{p\mid n}(1-p^{-j})$ is Jordan's totient function and $`\sigma^*(n)=\sum_{d\mid n,\ \gcd(d,n/d)=1}d`$ is the sum of unitary divisors. Equality of ratios alone does not imply equality of numerators.
+Here $`J_j(n)=n^j\prod_{p\mid n}(1-p^{-j})`$ is Jordan's totient function and $`\sigma^*(n)=\sum_{d\mid n,\ \gcd(d,n/d)=1}d`$ is the sum of unitary divisors. Equality of ratios alone does not imply equality of numerators.
 
 ## 7. Inputs giving perfect squares or cubes
 
-This part uses all subset products from the table and is independent of the multiplicity estimate in Section 1. **At least $`2^{1\,760\,705}-1`$ inputs $n>1$ give a square, and at least $2^{6325}-1$ give a cube.** These bounds count inputs. The squares or cubes may differ.
+This part uses all subset products from the table and is independent of the multiplicity estimate in Section 1. **At least $`2^{1\,760\,705}-1`$ inputs $`n>1`$ give a square, and at least $2^{6325}-1$ give a cube.** These bounds count inputs. The squares or cubes may differ.
 
 Among the factors used in the decompositions of $p_i^4+1$ there are 1,754,379 distinct odd labels. Including 2 gives $`s=1\,754\,380`$ labels. Let $a_{qi}$ count the occurrences of label $q$ in row $i$. For $`x_i\in\{0,1\}`$ we have
 
@@ -167,7 +167,7 @@ P(x)=\prod_q(1-L_q(x)^2)
 
 equals 1 when every $L_q(x)$ is divisible by 3, and 0 otherwise. We have $P(0)=1$. On the binary cube every positive power of a variable can be replaced by that variable, giving a multilinear polynomial of degree at most $2s$ with the same values.
 
-A nonzero multilinear polynomial of degree $d$ in $r$ variables takes nonzero values on at least $2^{r-d}$ points of $`\{0,1\}^r`$. This is immediate for constants. If $d>0$, choose a variable in a highest-degree term and write the polynomial as $x_i Q+T$. The polynomial $Q$ in the remaining variables has degree $d-1$. By induction $Q$ is nonzero on at least $2^{(r-1)-(d-1)}$ assignments. For each such assignment at least one of $T$ and $Q+T$ is nonzero.
+A nonzero multilinear polynomial of degree $d$ in $r$ variables takes nonzero values on at least $2^{r-d}$ points of $`\{0,1\}^r`$. This is immediate for constants. If $`d>0`$, choose a variable in a highest-degree term and write the polynomial as $x_i Q+T$. The polynomial $Q$ in the remaining variables has degree $d-1$. By induction $Q$ is nonzero on at least $2^{(r-1)-(d-1)}$ assignments. For each such assignment at least one of $T$ and $Q+T$ is nonzero.
 
 Applying this to $P$ and removing the empty product gives at least $2^{r-2s}-1=2^{6325}-1$ inputs.
 

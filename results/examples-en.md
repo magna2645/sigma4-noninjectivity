@@ -6,13 +6,13 @@ The main counting argument does not identify a pair with equal fourth-power sums
 
 ## 1. Tripling an exponent can break divisibility
 
-Write $\varphi$ for Euler's totient function and $\sigma_s(n)=\sum_{d\mid n}d^s$. On 27 May 2004, Labos Elemer proposed the following implication for $k=4$ in [A015762](https://oeis.org/A015762) and $k=12$ in [A015770](https://oeis.org/A015770), for all integers $t\ge 0$.
+Write $\varphi$ for Euler's totient function and $`\sigma_s(n)=\sum_{d\mid n}d^s`$. On 27 May 2004, Labos Elemer proposed the following implication for $k=4$ in [A015762](https://oeis.org/A015762) and $k=12$ in [A015770](https://oeis.org/A015770), for all integers $t\ge 0$.
 
 ```math
 \varphi(n)\mid\sigma_k(n)\quad\Longrightarrow\quad\varphi(n)\mid\sigma_{k(2t+1)}(n).
 ```
 
-**Both implications fail at $t=1$.** The two integers are given by their complete factorizations in [the Python source](labos.py) and [the lists in the Japanese note](examples-ja.md). The last two columns give the reduced denominators of $\sigma_s(N_k)/\varphi(N_k)$.
+**Both implications fail at $t=1$.** The two integers are given by their complete factorizations in [the Python source](labos.py) and [the lists in the Japanese note](examples-ja.md). The last two columns give the reduced denominators of $`\sigma_s(N_k)/\varphi(N_k)`$.
 
 | $k$ | Integer $N_k$ | Decimal digits | $s=k$ | $s=3k$ |
 |---:|---|---:|---:|---:|
@@ -29,7 +29,7 @@ For either of these two examples and every positive integer $s$,
 \varphi(N_k)\mid\sigma_s(N_k)\quad\Longleftrightarrow\quad s=ku\text{ for an integer }u\text{ with }\gcd(u,6)=1.
 ```
 
-Indeed, put $H_b(X)=1+X+\cdots+X^{b-1}$. Each factor $\sigma_s(p^e)$ is $H_{e+1}(p^s)$, with $e+1$ among $2,3,16,32$. When $\gcd(u,6)=1$, raising a nontrivial $b$th root of unity to the power $u$ gives another nontrivial $b$th root for each such $b$. As $H_b$ is monic with simple roots, $H_b(X)$ divides $H_b(X^u)$ over the integers. The check at $s=k$ proves sufficiency.
+Indeed, put $H_b(X)=1+X+\cdots+X^{b-1}$. Each factor $\sigma_s(p^e)$ is $H_{e+1}(p^s)$, with $e+1$ among $2,3,16,32$. When $\gcd(u,6)=1$, raising a nontrivial $`b`$th root of unity to the power $u$ gives another nontrivial $`b`$th root for each such $b$. As $H_b$ is monic with simple roots, $H_b(X)$ divides $H_b(X^u)$ over the integers. The check at $s=k$ proves sufficiency.
 
 For necessity, each of the following moduli is a prime divisor of the corresponding $\varphi(N_k)$. Modulo a prime $q$ the local factor is 1 when $p=q$, and otherwise repeats with period $q-1$ in $s$. The [checker](labos.py) tests a full period of each restriction.
 
@@ -43,7 +43,7 @@ Together these give precisely the claimed criterion. Hence both conjectures fail
 
 ## 2. A prime quotient beyond 20
 
-[OEIS A066109](https://oeis.org/A066109) asks if there is an input besides 20 for which $\sigma_4(n)/\sigma_2(n)$ is prime although $n$ is not an even power of a prime. Here is one.
+[OEIS A066109](https://oeis.org/A066109) asks if there is an input besides 20 for which $`\sigma_4(n)/\sigma_2(n)`$ is prime although $n$ is not an even power of a prime. Here is one.
 
 ```math
 n=2^4\cdot3^2\cdot173^7=667859663009001168.

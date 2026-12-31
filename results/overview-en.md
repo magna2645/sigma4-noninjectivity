@@ -21,7 +21,7 @@ The count includes $n$ itself and places no upper limit on $m$.
 | Can we prescribe the gcd? | Yes for any positive integer with at most 400,000 decimal digits. | [Cancellation](consequences-en.md) |
 | How about arithmetic progressions? | In every residue class for every modulus at most $`10^{25\,000}`$, infinitely many values have over $2^{1764}$ preimages in that class. | [Chinese remainder theorem](consequences-en.md) |
 | What information survives? | For squarefree $n$, the squarefree part of the output determines $\gcd(n,30)$. | [Three signs](recovery-en.md) |
-| Does the fraction of inputs with $r(n)=1$ converge? | The natural density $d$ exists and $0<d<1$. | [Proof and Lean 4](density-en.md) |
+| Does the fraction of inputs with $r(n)=1$ converge? | The natural density $d$ exists and $`0<d<1`$. | [Proof and Lean 4](density-en.md) |
 | How frequent are large multiplicities? | The inputs with $`r(n)>2^{93\,098}`$ have positive natural density. Every observed finite pattern of multiplicities also recurs with positive density. | [Recurrence](patterns-en.md) |
 
 A positive limiting proportion may be extremely small. The proof does not make the repeated values easy to observe in a direct search.
@@ -45,7 +45,7 @@ In [OEIS A158915](https://oeis.org/A158915), $a(4)$ is the least smaller member 
 
 ### Density of unique inputs
 
-The separate estimates give $`0.77139<d<1-10^{-872\,037}`$. The lower bound uses the one-sided computation above and some double-precision estimates. See the [outline and limitations](density-en.md). The upper bound uses the short pair and an estimate for the proportion of multipliers avoiding the primes in the separate table. This work leaves $d>0.90$ unsettled.
+The separate estimates give $`0.77139<d<1-10^{-872\,037}`$. The lower bound uses the one-sided computation above and some double-precision estimates. See the [outline and limitations](density-en.md). The upper bound uses the short pair and an estimate for the proportion of multipliers avoiding the primes in the separate table. This work leaves $`d>0.90`$ unsettled.
 
 ### Perfect powers and consecutive inputs
 
