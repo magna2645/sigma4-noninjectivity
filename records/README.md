@@ -1,0 +1,46 @@
+# What was checked
+
+The [paper](../paper/sigma4-en.pdf) and [proof](../proof/forest.md) give the mathematics. These records separate the full verification using the supplied data, the earlier Lean execution and the earlier calculation for a different set of primes. Timings are incidental.
+
+## Release checks on 31 December 2026
+
+The C++ and Python implementations both confirmed the integer margins 11,306,606 and 23,833,107. The Python result matches the earlier JSON after excluding CPU time. To distribute the selection table, we split its text into two equal line counts and compressed them separately. We compared the joined text byte for byte with the original and repeated the C++ check from the four distributed files. Both explicit divisibility examples, the prime quotient and the numerical comparisons for the corollaries passed. This release check did not rebuild Lean, repeat the one-sided search up to $10^{17}$ or regenerate the separate large tables in the [research overview](../results/overview-en.md).
+
+2026年12月31日に主定理を C++ と Python で再検算した。行の選択表を前後に分け、結合したデータが元の表とバイト単位で一致することを確認し、配布用の4ファイルからも C++ の全件検査を実行した。関連する三つの具体例と系の整数比較も検算した。Lean の再ビルド、片側10京までの探索、追加報告の大規模な別表の再生成はこの検算に含まれない。
+
+## Main data, checked on 30 December 2026
+
+We decompressed the three inputs and reconstructed all 3,515,085 rows. Their [digest](../data/ROWS.sha256) matched. Both implementations ran on x86-64 Linux with the same reconstructed rows. The test environment used GCC 14.2.0, GMP 6.3.0 and CPython 3.12.16.
+
+| From the repository root | Check | Recorded output |
+|---|---|---|
+| `bash verify.sh smoke` | Small enumerations, changes that must be rejected, cross-checks of the two counts, packing tests | [smoke.txt](smoke.txt) |
+| `bash verify.sh full` | Exact row products, full supports, acyclicity, integer bounds and primality by sieve and Lucas's criterion | [recount.txt](recount.txt) |
+| `bash verify.sh python` | Row and exponent audit, deterministic twelve-base test in range, components and independent integer bounds | [variance.json](variance.json) |
+| `bash generation/run.sh control` | Small tests of the row and search tools | [generation-control.txt](generation-control.txt) |
+
+The incidence graph has 1,004,374 selected labels, 3,203,024 edges and 1,316,435 components. No component contains more than 128 rows. The label 2 is included below. The entries in the last two columns are subtracted from $256r$.
+
+| Kind | Number of labels | Basic | With variance |
+|---|---:|---:|---:|
+| Restricted to central counts | 1,004,374 | 336,145,982 | 336,145,982 |
+| Binomial test | 734,317 | 518,836,248 | 518,836,248 |
+| Other | 15,689 | 33,572,924 | 21,046,423 |
+| **Sum** | **1,754,380** | **888,555,154** | **876,028,653** |
+| **Margin** | | **11,306,606** | **23,833,107** |
+
+With $r=3\,515\,085$, the second margin is greater than $256\cdot93\,098=23\,833\,088$. In [the Python output](variance.json), `forest.collision_proved` is false for the preliminary unweighted count alone. Both weighted tests succeed. Use `variance.without_variance` and `variance.T` for the two margins and `variance.collision_proved` for the final conclusion. The optional `bash verify.sh trial` repeats the C++ check with slower primality testing by trial division.
+
+## Lean 4
+
+[The recorded final build](lean-final.txt) ran on **29 December 2026**. It established `Sigma4.not_injective` using `native_decide`. [The Lean instructions](../lean/README.md) give the trust assumptions and commands. On 30 December the [matrix](pack.txt) and [primality](pratt.txt) binaries were regenerated from the main data, with lengths 699,079,460 and 278,667,848 bytes. Both [digests](lean-inputs.sha256) agreed with the earlier run. The 42 matrix chunks and 17 primality chunks were checked by decoding them back to the original bytes. Lean itself was not rerun in this packaging step.
+
+## Divisor-count proof
+
+The [C++ product test](direct.txt) and [FLINT calculation](direct-flint.json) are earlier records for the 8,060,573-prime example. Their input hashes are in [divisor.json](../generation/families/divisor.json). Only the small generation controls were rerun for this route. The larger table requires [regeneration](../generation/README.md).
+
+## 検算の範囲
+
+2026年12月30日の配布準備では、351万5,085行すべてを復元し、C++ と Python の両方で検算した。Python の `forest.collision_proved` は重みを付ける前の評価に対応する。この段階の評価だけでは足りない。重みを付けると、分散評価を使わなくても差は 11,306,606 で正になり、使うと 23,833,107 になる。
+
+Lean 4 の記録は12月29日のものである。今回は入力2本の再生成と照合までを行った。806万573個の素数による別証明には過去の検算記録を載せた。この別表は同梱していない。

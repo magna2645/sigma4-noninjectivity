@@ -1,0 +1,12 @@
+name = "sigma4"
+version = "1.0.0"
+defaultTargets = ["S4Lean"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.24.0"
+
+[[lean_lib]]
+name = "S4Lean"
+globs = ["S4Lean.Packed"]

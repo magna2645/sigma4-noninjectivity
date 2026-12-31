@@ -1,0 +1,10 @@
+/work/
+/build/
+**/__pycache__/
+*.pyc
+*.log
+*.aux
+*.out
+*.xdv
+*.synctex.gz
+.DS_Store

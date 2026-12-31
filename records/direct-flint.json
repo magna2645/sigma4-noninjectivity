@@ -1,0 +1,13 @@
+{
+  "B": 200000000,
+  "r": 8060573,
+  "min_p": 11,
+  "max_p": 79999911089209,
+  "odd_labels": 2769023,
+  "odd_used": 2476865,
+  "product_bits": 1334750569,
+  "divisor_bits": 8053671,
+  "surplus": 6902,
+  "collision_proved": true,
+  "cpu_seconds": 250.4396
+}

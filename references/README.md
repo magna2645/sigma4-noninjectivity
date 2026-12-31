@@ -1,0 +1,15 @@
+# References and scope
+
+1. T. D. Noe. [OEIS A158915](https://oeis.org/A158915) (2009). The sequence concerns the least input admitting a repeated value for a given power. Existence of a pair for the fourth power ensures a least input exists by well-ordering. This work leaves its value undetermined.
+2. P. Pollack and C. Pomerance. [Some problems of Erdős on the sum-of-divisors function](https://doi.org/10.1090/btran/10). *Transactions of the American Mathematical Society, Series B* **3** (2016), 1–26, especially pp. 23–24. See the counting of products on subsets of primes for the ordinary sum of divisors.
+3. H. Fu. [On the noninjectivity of Jordan's totient functions](https://arxiv.org/abs/2609.23901), arXiv:2609.23901 (2026). The multiplicative function in that paper is different from the fourth-power sum considered here.
+4. J. Sorenson and J. Webster. [Strong pseudoprimes to twelve prime bases](https://arxiv.org/abs/1509.00864), arXiv:1509.00864, Theorem 1.1. The Python primality check on odd bases above 37 uses the first twelve prime bases below the strict threshold $318\,665\,857\,834\,031\,151\,167\,461$. The primary C++ run uses a sieve and Lucas's criterion.
+
+5. Y. Miwa. [Equal sums of fourth powers of divisors](https://hexagonmath.org/pdf/2612.11545v1), Hexagon 2612.11545v1 (2026), Theorem 1. A related proof by cube sections for primes at most $4.2\cdot10^{12}$, giving over $2^{49\,959}$ odd squarefree preimages. The forest computation uses primes up to $39\,999\,865\,705\,853$.
+6. L. Becker, P. Ivanisvili, D. Krachun and J. Madrid. [Discrete Brunn–Minkowski Inequality for subsets of the cube](https://arxiv.org/abs/2404.04486v2), Theorem 1.4, equation (1.13). The two-set case gives the [coprime-pair count](../results/consequences-en.md). The paper credits Landau, Logan and Shepp and, independently, Brown, Keane, Moran and Pierce for the inequality.
+
+[Related examples](../results/examples-en.md) address [A015762](https://oeis.org/A015762), [A015770](https://oeis.org/A015770) and [A066109](https://oeis.org/A066109).
+
+For the mathematical question, see also the [discussion on Mathematics Stack Exchange](https://math.stackexchange.com/questions/3781258). None of these links is needed to download the main input data.
+
+[English paper](../paper/sigma4-en.pdf) · [日本語の論文](../paper/sigma4-ja.pdf) · [Contributions](../ACKNOWLEDGEMENTS.md)

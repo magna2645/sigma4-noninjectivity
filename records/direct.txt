@@ -1,0 +1,2 @@
+B 200000000 r 8060573 smallest 11 largest 79999911089209 odd_labels 2769023 odd_used 2476865 product_bits 1334750569 divisor_bits 8053671 gap 6902 cpu 492.607
+PASS more inputs than divisors, sigma_4 is not injective

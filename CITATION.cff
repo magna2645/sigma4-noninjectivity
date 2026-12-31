@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "Please cite this research note and the exact revision of the verification code and data you used."
+title: "On the Non-injectivity of the Sum of Fourth Powers of Divisors"
+authors:
+  - name: "magna"
+type: software
+version: "1.0.0"
+repository-code: "https://github.com/magna2645/sigma4-noninjectivity"
+keywords:
+  - number theory
+  - sum of divisors
+  - computer-assisted proof
+  - Lean 4

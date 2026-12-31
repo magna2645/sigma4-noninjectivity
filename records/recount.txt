@@ -1,0 +1,6 @@
+ROWS 3515085 first 11 last 39999865705853 words 32382669 cpu 12.4159
+FOREST selected 1004374 components 1316435 labels 1754379 repeated 10971 binomial 734317 gaussian 15685 mass 202589049
+CHARGES central 336145982 binomial 518836248 uniform 33572924 remaining 21046423
+BOUNDS scale 256 T0 11306606 T 23833107 cpu 19.8079
+PRIMES method Lucas count 3515085 cpu 113.642
+PROVED one value has more than 2^93098 preimages

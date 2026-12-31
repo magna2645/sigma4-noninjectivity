@@ -1,0 +1,119 @@
+\def\papername{On the Non-injectivity of the Sum of Fourth Powers of Divisors}
+\def\shortname{The sum of fourth powers of divisors}
+\def\dateline{Revised 31 December 2026}
+\input{layout.tex}
+\starttitle{On the Non-injectivity of the Sum\\of Fourth Powers of Divisors}
+Can one recover a positive integer from the sum of the fourth powers of its divisors? Write
+\[
+ \sigma_k(n)=\sum_{d\mid n}d^k,\qquad \tau(n)=\sum_{d\mid n}1,
+\]
+where the sums run over the positive divisors of $n$, including $n$ itself. For squares,
+$\sigma_2(6)=1+4+9+36=50=\sigma_2(7)$. For cubes, $\sigma_3(184926)=\sigma_3(194315)$ [1]. For fourth powers we prove the following result without identifying a single pair of inputs.
+
+\lead{Theorem}For some positive integer $M$, more than $2^{93\,098}$ odd squarefree positive integers $n$ satisfy $\sigma_4(n)=M$. In particular, $\sigma_4$ is not injective on the positive integers.
+
+\lead{Corollary}There are coprime, distinct, odd squarefree integers $a,b>1$ with $\sigma_4(a)=\sigma_4(b)$. Indeed, divide two of the inputs by their greatest common divisor. Squarefreeness and multiplicativity allow the common factor in the outputs to be cancelled. Neither remaining input can be 1 since $\sigma_4(n)>1$ for $n>1$. Taking $t=1+kab$ for $k=0,1,\ldots$ now gives infinitely many pairs $(at,bt)$ with equal outputs.
+
+\heading{1}{Counting divisors}
+Let $N$ be the product of $r$ distinct odd primes $p_1,\ldots,p_r$. For every divisor $n$ of $N$, squarefreeness gives
+\[
+ \sigma_4(n)=\prod_{p_i\mid n}(p_i^4+1)\quad\Bigm|\quad
+ \prod_{i=1}^{r}(p_i^4+1)=\sigma_4(N).
+\]
+There are $2^r$ inputs, and every output is a divisor of $\sigma_4(N)$. If $K$ denotes the largest number of these inputs sharing a single output, the pigeonhole principle gives
+\[
+ K\ge\frac{\tau(N)}{\tau(\sigma_4(N))}=\frac{2^r}{\tau(\sigma_4(N))}.
+\]
+\lead{A small example for the ordinary divisor sum}Take $N=3\cdot7\cdot31\cdot127\cdot8191$. Each prime is one less than a power of 2. The 32 divisors of $N$ have ordinary divisor sums among the 31 powers $2^0,\ldots,2^{30}$, since $\sigma_1(N)=2^{2+3+5+7+13}$. A repetition is forced. In fact $\sigma_1(3\cdot7)=\sigma_1(31)=32$.
+
+For fourth powers a single $N$ satisfying $\tau(\sigma_4(N))<2^r$ suffices. A separate computation with $r=8\,060\,573$ gave $\tau(\sigma_4(N))<2^{8\,053\,671}$, hence $K>2^{6\,902}$. Reproducing that computation requires generating a second table of primes (Section 4).
+
+We prove the theorem using the supplied table of $3\,515\,085$ primes. We restrict the inputs so that certain factors occur in the chosen rows close to half as often as they occur in the entire table. We then exploit the unequal frequencies of the remaining counts.
+
+\newpage
+\heading{2}{Counting inputs and weighting outputs}
+Write $p_i^4+1$ as a product of integers greater than 1 and list the factors in row $i$, with repetitions. Set $x_i=1$ if row $i$ is chosen and $x_i=0$ otherwise. Write $d_q$ for the total number of occurrences of a label $q$ and $X_q$ for its count in the chosen rows. Then
+\[
+ n=\prod_i p_i^{x_i},\qquad \sigma_4(n)=\prod_q q^{X_q}.
+\]
+Distinct bit strings give distinct inputs. Equal count vectors give equal outputs. This implication holds even if some labels are composite.
+
+\lead{Restricting the choices}Fix a set $J$ of labels. For every $q\in J$ require that its $d=d_q$ occurrences lie in distinct rows. Form a bipartite graph on the rows and the labels in $J$, with an edge for each such occurrence. Choose $J$ so that the graph is a forest. For each $q\in J$ impose the restriction on the left and use the notation on the right.
+\[
+ X_q\in\{\lfloor d/2\rfloor,\lceil d/2\rceil\},\qquad
+ b_d=1+(d\bmod 2),\qquad m_d=\binom d{\lfloor d/2\rfloor}.
+\]
+\lead{Example}Consider just three rows, with $J=\{17,41\}$.
+\[
+ 3^4+1=2\cdot41,\qquad 331^4+1=2\cdot17\cdot41\cdot8\,610\,913,\qquad
+ 19^4+1=2\cdot17\cdot3\,833.
+\]
+Each selected label must occur once. Choosing the middle row excludes both outer rows. Omitting it forces both of them. Thus only $(0,1,0)$ and $(1,0,1)$ are allowed. Other labels still distinguish these two outputs.
+
+\lead{Counting}Root each tree at a row. When a label is reached from its parent row, exactly one incident bit has been fixed. Complementation pairs the $b_dm_d$ patterns, leaving half of them compatible with the parent bit. The forest has $r-\sum_{q\in J}(d_q-1)$ roots, including isolated rows. Thus the set $\mathcal A$ of admissible inputs has size
+\[
+ |\mathcal A|=2^r\prod_{q\in J}\frac{b_{d_q}m_{d_q}}{2^{d_q}}.
+\]
+
+\lead{A weighted pigeonhole argument}Choose uniformly from $\mathcal A$. For each label let $w_q$ be a probability distribution giving positive weight to every count that occurs. The weights $W(X)=\prod_q w_q(X_q)$ sum to one over the product space of counts. At most $K$ inputs yield any one vector. The arithmetic--geometric mean inequality gives
+\[
+ K\ge\sum_{x\in\mathcal A} W(X(x))
+ \ge |\mathcal A|\,2^{-\sum_q L_q},\qquad L_q=\E[-\lgx w_q(X_q)].
+\]
+No independence between different labels is assumed. For $q\in J$ use uniform weights on the $b_d$ allowed counts. The factors $b_d$ cancel, giving
+\[
+ \lgx K\ge r-\sum_{q\in J}(d_q-\lgx m_{d_q})-\sum_{q\notin J}L_q. \tag{1}
+\]
+
+\newpage
+\heading{3}{Upper bounds and integer arithmetic}
+For $q\notin J$ write $d=d_q$. Uniform weights on $0,\ldots,d$ give $L_q=\lgx(d+1)$. Under the uniform distribution on $\mathcal A$ the choices on distinct trees are independent. Complementing all the bits of any tree shows that each row is chosen with probability $1/2$. If the $d$ occurrences lie in distinct trees, $X_q$ is binomial. Taking its law for $w_q$ and writing $a_j=\binom dj$ gives
+\[
+ L_q=d-2^{-d}\sum_{j=0}^d a_j\lgx a_j.
+\]
+\lead{Repeated occurrences in a tree}Let $u_c$ count occurrences in tree $c$ and put $Q=\sum_c u_c^2$. The contribution of tree $c$ lies in $[0,u_c]$. Bounding its variance by the mean squared deviation from the midpoint and summing gives $\Var(X_q)\le Q/4$. With the law of $X_q$ as the weight, $L_q$ is its entropy. If $U$ is independent uniform noise on $[-1/2,1/2]$, the density of $X_q+U$ equals the corresponding point probability on each unit interval. Its differential entropy thus equals $L_q$, so
+\[
+ L_q\le \tfrac12\lgx\!\left(2\pi\mathrm e\,(\Var(X_q)+1/12)\right)
+ \le \tfrac12\lgx\frac{57(3Q+1)}{40}.
+\]
+Indeed, let $f$ be this density and $g$ the Gaussian density with the same mean and variance. Concavity gives $\int f\lgx(g/f)\le0$. Evaluating $-\int f\lgx g$ gives the first bound, and $2\pi\mathrm e<17.1$ gives the second.
+
+\lead{Integer upper bounds}Set $s=256$. Multiply each subtracted term in (1) by $s$. For $q\in J$ bound it above by $sd-\lfloor\lgx(m_d^s)\rfloor$. For the other labels put
+\begin{gather*}
+ C_U=\lceil\lgx (d+1)^s\rceil,\quad
+ C_B=sd-\left\lfloor 2^{-d}\sum_{j=0}^d a_j\lfloor\lgx(a_j^s)\rfloor\right\rfloor,\\[-1pt]
+ C_V=\min\{k\ge0:2^{2k}40^s\ge[57(3Q+1)]^s,\ k\in\mathbb Z\}.
+\end{gather*}
+Use $\min(C_U,C_B)$ if $2\le d\le192$ and $Q=d$, and $\min(C_U,C_V)$ otherwise. Integer bit lengths suffice for the floors and ceilings. The basic column uses $C_U$ in place of $\min(C_U,C_V)$.
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}\toprule
+Class & Labels & Basic & With variance\\\midrule
+Central counts & 1,004,374 & 336,145,982 & 336,145,982\\
+Binomial & 734,317 & 518,836,248 & 518,836,248\\
+Other (including 2) & 15,689 & 33,572,924 & 21,046,423\\\midrule
+Total & 1,754,380 & 888,555,154 & 876,028,653\\\bottomrule
+\end{tabular}
+\end{center}
+Hence $256\lgx K\ge256\cdot3\,515\,085-876\,028\,653=23\,833\,107>256\cdot93\,098$. The basic column alone leaves a margin of $11\,306\,606>0$, already proving non-injectivity.\hfill$\square$
+
+\newpage
+\heading{4}{Verification and scope}
+\lead{Data}The supplied bases are distinct odd primes ranging from $11$ to $39\,999\,865\,705\,853$. The data consist of the bases, an exponent table for odd factors and the row indices for each selected label. After reconstruction we check the product of each row against $p_i^4+1$. There are $32\,382\,669$ occurrences of odd factors and one additional factor of 2 in every row.
+
+\lead{Reproduction}Run the following commands from the root of the accompanying repository. The first command verifies both columns of the table in Section 3. The second provides a separate implementation.
+\begin{quote}\ttfamily
+bash verify.sh full\\
+bash verify.sh python
+\end{quote}
+The C++ implementation checks all row products, the entire support of each selected label, acyclicity, and the counts in each connected component. It then certifies the primality of all bases by the Lucas criterion. The Python implementation aggregates rows by component and uses a twelve-base test deterministic in the required range [4]. The proof does not require the search to find every eligible prime.
+
+\lead{Formal proof}The Lean 4.24.0 formalization with mathlib v4.24.0 establishes non-injectivity using the basic column. The final statement is \texttt{Sigma4.not\_injective}. Acceptance of the data uses \texttt{native\_decide}, which requires trust in the Lean compiler. The numerical multiplicity bound $2^{93\,098}$ follows from the computer-assisted argument of Section 3.
+
+\lead{Separate computation for Section 1}The directory \texttt{generation/} gives a recipe to regenerate the second table. After checking primality and the exact identity $\prod_i(p_i^4+1)=2^r\prod_q q^{e_q}$, the computation found that $\tau(\sigma_4(N))=(r+1)\prod_q(e_q+1)$ has bit length $8\,053\,671$. Here $q$ ranges over primes congruent to $1\bmod8$ up to $2\cdot10^8$. This second table is not bundled. Sections 2 and 3 are independent of it.
+
+\lead{Context}Pollack and Pomerance [2] count products of subsets of primes for the ordinary divisor sum. Fu [3] studies non-injectivity for Jordan's totient functions. Miwa [5] also proves existence of $a(4)$ in [1] via cube sections, with more than $2^{49\,959}$ preimages. Our forest argument leaves the pair and the minimum unspecified. Generative AI assisted the research and writing.
+
+\vspace{4pt}
+\par{\sffamily\bfseries\color{ocean}References}
+\input{references.tex}
+\end{document}

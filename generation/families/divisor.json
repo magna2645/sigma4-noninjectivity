@@ -1,0 +1,47 @@
+{
+  "intervals": [
+    [
+      0,
+      20,
+      210,
+      24,
+      24
+    ],
+    [
+      20,
+      40,
+      210,
+      24,
+      24
+    ],
+    [
+      40,
+      80,
+      30030,
+      48,
+      18
+    ]
+  ],
+  "raw_count": 8611369,
+  "batch_size": 3,
+  "sieve": 200000000,
+  "bound": 200000000,
+  "max_prime": 80000000000000,
+  "filtered_count": 8611369,
+  "filtered": {
+    ".p64": "95b1da53b5d7a589353feda9ee5e9e71db6194e40aff5b52f71a776d9e88d76a",
+    ".e32": "87cb467cf2b09dc12e687e762107ad3f43a65f364f7012f131368c3ef6800f26",
+    ".rows": "f58830ebc1f79f0a75e3177e39451c8d42be25bacd7ef5bc170030d83b45bdf5"
+  },
+  "trim": [
+    200000001,
+    1000,
+    10
+  ],
+  "centers": null,
+  "count": 8060573,
+  "final": {
+    "bases.p64": "6e082238b951179e3d0b9ce805296b3ea30b94c4090d67a126c7c0e14499eb78",
+    "exponents.e32": "70b7a3f4d01d712f5464a28343e0f0c303c559f421e63c501b8947a353ce8cc1"
+  }
+}

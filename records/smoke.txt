@@ -1,0 +1,28 @@
+{
+  "forests": 628,
+  "accepted": 4014,
+  "marginals": 5417,
+  "cyclic": 17520,
+  "large_forests": 3,
+  "large_accepted": 324,
+  "large_marginals": 59
+}
+{
+  "ceilings": 430,
+  "forests": 69,
+  "marginals": 5352,
+  "recurrent": 4960,
+  "cyclic": 180
+}
+{"positive_controls": 3, "rejections": 28}
+rows 6 roots 2 selected 2 unselected 6 largest 5 occurrences 18
+central 619 binomial 384 uniform 1743 T0 -1210 binomial_columns 1 uniform_columns 5
+bytes 616 (packed only, not a Lean proof)
+rows 3 roots 2 selected 1 unselected 4 largest 2 occurrences 10
+central 256 binomial 0 uniform 1536 T0 -1024 binomial_columns 0 uniform_columns 4
+bytes 356 (packed only, not a Lean proof)
+rows 1 roots 1 selected 0 unselected 2 largest 1 occurrences 2
+central 0 binomial 0 uniform 512 T0 -256 binomial_columns 0 uniform_columns 2
+bytes 116 (packed only, not a Lean proof)
+pack fixtures passed
+Small controls passed. Run full to verify the theorem.

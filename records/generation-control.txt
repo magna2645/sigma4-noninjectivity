@@ -1,0 +1,2 @@
+{"primes": 53, "words": 196, "repeated": 9, "rejected": 33}
+PASS 15 accepted 9 rejected

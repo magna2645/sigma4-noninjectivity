@@ -1,0 +1,73 @@
+{
+  "B": 200000000,
+  "r": 3515085,
+  "smallest": 11,
+  "largest": 39999865705853,
+  "arithmetic": {
+    "rows": 3515085,
+    "words": 32382669,
+    "repeated_entries": 209490,
+    "rows_dividing_lcm": 3515081,
+    "widths": {
+      "1": 10,
+      "2": 68,
+      "3": 504,
+      "4": 3010,
+      "5": 14699,
+      "6": 62556,
+      "7": 230765,
+      "8": 670219,
+      "9": 1088640,
+      "10": 902611,
+      "11": 409304,
+      "12": 110961,
+      "13": 19267,
+      "14": 2262,
+      "15": 198,
+      "16": 10,
+      "18": 1
+    }
+  },
+  "forest": {
+    "labels": 1004374,
+    "incidences": 3203024,
+    "sizes": {
+      "2": 334413,
+      "3": 320750,
+      "4": 247785,
+      "5": 44582,
+      "6": 47203,
+      "7": 5190,
+      "8": 2831,
+      "9": 894,
+      "10": 436,
+      "11": 184,
+      "12": 106
+    },
+    "components": 1316435,
+    "largest": 128,
+    "choice_bits": 2575434,
+    "space_bits": 3133687,
+    "strict_power": -558254,
+    "collision_proved": false
+  },
+  "variance": {
+    "scale": 256,
+    "limit": 192,
+    "binomial": 734317,
+    "gaussian": 15685,
+    "uniform": 4,
+    "selected": 1004374,
+    "square_sum_for_two": 202589049,
+    "other_recurrent": 10971,
+    "central_charge": 336145982,
+    "binomial_charge": 518836248,
+    "remaining_charge": 21046423,
+    "without_variance": 11306606,
+    "gain": 12526501,
+    "T": 23833107,
+    "strict_power": 93098,
+    "collision_proved": true
+  },
+  "cpu_seconds": 576.7013
+}
