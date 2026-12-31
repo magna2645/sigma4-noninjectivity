@@ -9,7 +9,7 @@ The four compressed files in this directory suffice for the proof with 3,515,085
 | `selection.groups.1.xz` + `selection.groups.2.xz` | 34,295,040 | 1,004,374 lines of text giving the selected supports |
 | `factors.rows` (reconstructed) | 129,530,676 | 32,382,669 odd factors, with multiplicity |
 
-- Binary files are headerless, little-endian, unsigned. `p64` contains 64-bit primes. `e32` uses 32-bit counts indexed by the ascending list of primes $q\le 200\,000\,000$ with $q\equiv1\pmod8$. Counts refer to the entire table.
+- Binary files are headerless, little-endian, unsigned. `p64` contains 64-bit primes. `e32` uses 32-bit counts indexed by the ascending list of primes $`q\le 200\,000\,000`$ with $q\equiv1\pmod8$. Counts refer to the entire table.
 - Each ASCII line of `selection.groups` is a label $q$ followed by space-separated **zero-based** row indices. They must represent its complete support with multiplicity one per listed row. The bipartite graph on the rows and these labels must be acyclic.
 - Each 32-bit word in `factors.rows` gives an odd factor in its low 31 bits. The highest bit marks the last factor in the row. Include one additional factor 2 in every row.
 

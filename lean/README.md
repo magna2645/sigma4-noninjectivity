@@ -10,7 +10,7 @@ theorem not_injective :
   Packed.noninj_of_check Certificate.matrix Certificate.primes accepted
 ```
 
-`Sigma4.exists_collision` gives the existential version. [Progression](S4Lean/Progression.lean) and [Density](S4Lean/Density.lean) also provide a consequence for the count of integers with a globally unique image. The formal proof uses the positive **basic** margin. The bound of more than $2^{93\,098}$ preimages comes from the separate integer computation and the variance estimate in the paper.
+`Sigma4.exists_collision` gives the existential version. [Progression](S4Lean/Progression.lean) and [Density](S4Lean/Density.lean) also provide a consequence for the count of integers with a globally unique image. The formal proof uses the positive **basic** margin. The bound of more than $`2^{93\,098}`$ preimages comes from the separate integer computation and the variance estimate in the paper.
 
 ## Density theorem
 
@@ -50,4 +50,4 @@ The [record](../records/README.md) distinguishes the earlier Lean run from the l
 
 ## 日本語
 
-`Sigma4.not_injective` は正整数上の非単射性を述べる。検証に合格すれば非単射になるという定理を証明し、実際の入力に対する判定を `native_decide` で行う。従って Lean のコンパイラを信頼する。上記 `full` が本番の検査である。分散評価を使う $2^{93\,098}$ 個超という下限は[論文](../paper/sigma4-ja.pdf)と整数計算で扱う。ここには前回の Lean 実行記録を収めた。今回の配布準備では両入力を再生成してハッシュを照合した。
+`Sigma4.not_injective` は正整数上の非単射性を述べる。検証に合格すれば非単射になるという定理を証明し、実際の入力に対する判定を `native_decide` で行う。従って Lean のコンパイラを信頼する。上記 `full` が本番の検査である。分散評価を使う $`2^{93\,098}`$ 個超という下限は[論文](../paper/sigma4-ja.pdf)と整数計算で扱う。ここには前回の Lean 実行記録を収めた。今回の配布準備では両入力を再生成してハッシュを照合した。

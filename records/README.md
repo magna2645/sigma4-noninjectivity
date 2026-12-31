@@ -6,9 +6,9 @@ The [paper](../paper/sigma4-en.pdf) and [proof](../proof/forest.md) give the mat
 
 The reruns of both main checkers agreed with the original integer results. The Python JSON differed only in CPU time. After running `bash verify.sh full`, run `python3 verification/many_values.py`. This [additional program](../verification/many_values.py) uses the full forest verification. It separately checks the prime labels by a sieve, then counts the degree classes and the isolated rows that introduce an odd prime for the first time among isolated rows. See the [recorded output](many-values.txt). The new count requires distinct exponent vectors to give distinct values, so primality of the labels matters here.
 
-[Propositions 2.2 and 3.2](../paper/sigma4-en.pdf) bound the mean logarithmic multiplicity from below and the mass of a single value from above. The integer comparison $19\cdot 2^{25}>256(1\,875\,282-93\,098)$ puts more than $2^{-25}$ of the admissible inputs in fibers larger than $2^{93\,098}$. Each value has mass below $2^{-700\,152}$, giving more than $2^{700\,127}$ such values. The [checks for Section 5](../results/check.py) use exact integer and rational arithmetic.
+[Propositions 2.2 and 3.2](../paper/sigma4-en.pdf) bound the mean logarithmic multiplicity from below and the mass of a single value from above. The integer comparison $`19\cdot 2^{25}>256(1\,875\,282-93\,098)`$ puts more than $2^{-25}$ of the admissible inputs in fibers larger than $`2^{93\,098}`$. Each value has mass below $`2^{-700\,152}`$, giving more than $`2^{700\,127}`$ such values. The [checks for Section 5](../results/check.py) use exact integer and rational arithmetic.
 
-改訂稿では C++・Python の全件検算を改めて実施した。新しい[追加検算](many-values.txt)では、異なる指数ベクトルが異なる値を与えることを保証するため、全因子の素数性を確認する。さらに次数別の頂点数と、孤立行の中で新しい奇素因子が現れる行の数を調べる。第4節の計算により、固定した $N$ の約数の範囲で、$2^{93\,098}$ 個超の原像を持つ値が $2^{700\,127}$ 種類を超える。追加検算だけでは定理の検証は完結しない。Lean 4 の検証範囲は従来どおり非単射性である。
+改訂稿では C++・Python の全件検算を改めて実施した。新しい[追加検算](many-values.txt)では、異なる指数ベクトルが異なる値を与えることを保証するため、全因子の素数性を確認する。さらに次数別の頂点数と、孤立行の中で新しい奇素因子が現れる行の数を調べる。第4節の計算により、固定した $N$ の約数の範囲で、$`2^{93\,098}`$ 個超の原像を持つ値が $`2^{700\,127}`$ 種類を超える。追加検算だけでは定理の検証は完結しない。Lean 4 の検証範囲は従来どおり非単射性である。
 
 ## Release checks on 31 December 2026
 
@@ -37,7 +37,7 @@ The incidence graph has 1,004,374 selected labels, 3,203,024 edges and 1,316,435
 | **Sum** | **1,754,380** | **888,555,154** | **876,028,653** |
 | **Margin** | | **11,306,606** | **23,833,107** |
 
-With $r=3\,515\,085$, the second margin is greater than $256\cdot93\,098=23\,833\,088$. In [the Python output](variance.json), `forest.collision_proved` is false for the preliminary unweighted count alone. Both weighted tests succeed. Use `variance.without_variance` and `variance.T` for the two margins and `variance.collision_proved` for the final conclusion. The optional `bash verify.sh trial` repeats the C++ check with slower primality testing by trial division.
+With $`r=3\,515\,085`$, the second margin is greater than $`256\cdot93\,098=23\,833\,088`$. In [the Python output](variance.json), `forest.collision_proved` is false for the preliminary unweighted count alone. Both weighted tests succeed. Use `variance.without_variance` and `variance.T` for the two margins and `variance.collision_proved` for the final conclusion. The optional `bash verify.sh trial` repeats the C++ check with slower primality testing by trial division.
 
 ## Lean 4
 
