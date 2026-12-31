@@ -58,7 +58,7 @@ For every remaining label put $d=d_q$, let $u_c$ count its occurrences in tree $
 
 - Uniform weights on $0,\ldots,d$ give $`L_q=\log_2(d+1)`$.
 - If $Q=d$, all occurrences are in different trees. Use the binomial probabilities $a_j/2^d$ where $a_j=\binom dj$. Then $`L_q=d-2^{-d}\sum_j a_j\log_2 a_j`$.
-- In all cases $\operatorname{Var}(X_q)\le Q/4$. Each tree contributes a variable in $[0,u_c]$, whose variance is at most its mean squared deviation from $u_c/2$. Use the actual probabilities for $w_q$. For independent uniform $U$ on $[-1/2,1/2]$, the differential entropy in bits of $X_q+U$ is $L_q$, as its density is constant on each unit interval. A Gaussian of equal mean and variance has at least this entropy. Indeed, for the two densities $f,g$, Jensen's inequality gives $\int f\log_2(g/f)\le0$ and the quadratic $\log_2 g$ has equal expectations under both. Thus $`L_q\le \tfrac12\log_2(2\pi e(Q/4+1/12))\le\tfrac12\log_2(57(3Q+1)/40)`$, using $`2\pi e<17.1`$.
+- In all cases $\mathrm{Var}(X_q)\le Q/4$. Each tree contributes a variable in $[0,u_c]$, whose variance is at most its mean squared deviation from $u_c/2$. Use the actual probabilities for $w_q$. For independent uniform $U$ on $[-1/2,1/2]$, the differential entropy in bits of $X_q+U$ is $L_q$, as its density is constant on each unit interval. A Gaussian of equal mean and variance has at least this entropy. Indeed, for the two densities $f,g$, Jensen's inequality gives $\int f\log_2(g/f)\le0$ and the quadratic $\log_2 g$ has equal expectations under both. Thus $`L_q\le \tfrac12\log_2(2\pi e(Q/4+1/12))\le\tfrac12\log_2(57(3Q+1)/40)`$, using $`2\pi e<17.1`$.
 
 ## 4. Replacing the estimates by integer tests
 
