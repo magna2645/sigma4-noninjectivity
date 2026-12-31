@@ -284,8 +284,8 @@ The first two programs share the reconstruction of the factor table and perform 
 
 Even without the variance estimate, Table~\ref{tab:cost} gives $256r-888\,555\,154=11\,306\,606>0$, sufficient for non-injectivity. The Lean~4 formalization uses a weighted counting argument corresponding to this weaker inequality. Its conclusion is \texttt{Sigma4.not\_injective}. The finite calculation uses \texttt{native\_decide} and trusts the Lean compiler. Both quantitative bounds in Theorem~\ref{thm:main} rely on the computer-assisted proof above.
 
-\subsection*{Contributions}
-The author directed the project. Generative AI contributed to finding the proofs, performing the computations, writing and testing the code, formalizing the argument and preparing the manuscript.
+\subsection*{Contributions and use of AI}
+The author directed the research. The proof of the non-injectivity of $\sigma_4$ presented here was found using \mbox{GPT-6.3 Astra} in \mbox{Persistent mode}. The author also used generative AI to perform computations, write and test the verification code, formalize the argument in Lean~4 and prepare the manuscript.
 
 \input{references.tex}
 \end{document}

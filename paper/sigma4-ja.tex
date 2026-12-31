@@ -285,8 +285,8 @@ python3 results/check.py
 
 表~\ref{tab:cost} で分散評価を省いても $256r-888\,555\,154=11\,306\,606>0$ となり，非単射性を得る．この弱い不等式に対応する重み付きの数え上げを Lean~4 で形式化した．最終定理は \texttt{Sigma4.not\_injective} であり，有限計算に \texttt{native\_decide} を使うため Lean コンパイラを信頼する．定理~\ref{thm:main} の二つの個数の下界は本稿の計算機援用証明による．
 
-\subsection*{研究分担}
-magna が研究方針を定めた．証明の発見，計算，プログラムの実装，形式化，検証および執筆に生成 AI を使用した．
+\subsection*{研究分担と生成 AI の利用}
+magna が研究方針を定めた．本稿における $\sigma_4$ の非単射性の証明は，\mbox{GPT-6.3 Astra} を \mbox{Persistent モード} で用いた探索により得られた．計算，検算プログラムの実装とテスト，Lean~4 による形式化および本稿の執筆にも生成 AI を使用した．
 
 \input{references.tex}
 \end{document}

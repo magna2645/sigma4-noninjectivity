@@ -9,6 +9,8 @@
 \exists\,a,b\in\mathbb Z_{>0},\quad a<b,\quad \sigma_4(a)=\sigma_4(b).
 ```
 
+**Use of AI.** The author, magna, used **GPT-6.3 Astra** in **Persistent mode** to find the proof that σ₄ is not injective. Generative AI also assisted with computations, verification code, formalization in Lean 4 and writing the paper. [Contributions and scope of verification](ACKNOWLEDGEMENTS.md#contributions-and-use-of-ai)
+
 [Theorem 1.1](paper/sigma4-en.pdf) gives a quantitative result. Among the divisors of a single odd squarefree integer $N$, **more than $`2^{700\,127}`$ distinct values each have more than $`2^{93\,098}`$ preimages.**
 
 ```math
@@ -85,4 +87,4 @@ If $N$ has more divisors than $\sigma_4(N)$, two inputs must give the same outpu
 
 The [Lean theorem](lean/S4Lean/Final.lean) uses `native_decide` for the large finite calculation and trusts the Lean compiler. The formal statement covers existence. The numerical multiplicity bound is proved in [Sections 2–4 of the paper](paper/sigma4-en.pdf).
 
-[Paper sources](paper/README.md) · [Data format](data/README.md) · [Regeneration](generation/README.md) · [References](references/README.md) · [Contributions and AI use](ACKNOWLEDGEMENTS.md) · [Citation](CITATION.cff)
+[Paper sources](paper/README.md) · [Data format](data/README.md) · [Regeneration](generation/README.md) · [References](references/README.md) · [Contributions and AI use](ACKNOWLEDGEMENTS.md#contributions-and-use-of-ai) · [Citation](CITATION.cff)
