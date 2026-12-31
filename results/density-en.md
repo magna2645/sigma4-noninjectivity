@@ -56,7 +56,7 @@ The following outline gives a route through the [formal proof](../lean/S4Lean/Gl
 - The [interval estimate](../lean/S4Lean/EndpointBound.lean) and the [choice of parameters](../lean/S4Lean/Parameters.lean) give a polynomial $P$ such that for every sufficiently large $j$,
 
 ```math
-\sum_{a\in E,\;2^{P(j)}<a\le 2^{P(j+1)}}\frac{1}{a}\le\frac{10}{2^j}.
+\sum_{a\in E,\;2^{P(j)} \lt a \le 2^{P(j+1)}}\frac{1}{a}\le\frac{10}{2^j}.
 ```
 
 The upper bounds [sum to a finite number](../lean/S4Lean/Shells.lean), proving the desired convergence.

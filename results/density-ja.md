@@ -56,7 +56,7 @@ F(ak)=F(a)F(k)=F(b)F(k)=F(bk).
 - [区間ごとの評価](../lean/S4Lean/EndpointBound.lean) と [パラメータの選択](../lean/S4Lean/Parameters.lean) を合わせると、ある多項式 $P$ に対し、十分大きな $j$ で次が成り立つ。
 
 ```math
-\sum_{a\in E,\;2^{P(j)}<a\le 2^{P(j+1)}}\frac{1}{a}\le\frac{10}{2^j}.
+\sum_{a\in E,\;2^{P(j)} \lt a \le 2^{P(j+1)}}\frac{1}{a}\le\frac{10}{2^j}.
 ```
 
 右辺は [区間を通じて足し合わせられる](../lean/S4Lean/Shells.lean) ので、求める収束を得る。
