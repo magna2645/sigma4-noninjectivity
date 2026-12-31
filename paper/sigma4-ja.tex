@@ -1,58 +1,119 @@
 \def\japanese{1}
-\def\papername{約数の四乗和関数の非単射性と原像の個数}
+\def\papername{約数の四乗和関数の非単射性と整除問題}
 \input{layout.tex}
 \title{\papername}
 \date{2026年12月31日}
-\keywords{約数関数，乗法的関数，エントロピー，計算機援用証明}
 \begin{document}
-\begin{abstract}
-正整数 $n$ の正の約数の四乗和を $\sigma_4(n)$ とする．ある平方自由な奇数 $N$ に対し，$2^{700\,127}$ 個を超える相異なる正整数 $m$ のそれぞれについて，$\sigma_4(n)=m$ を満たす $N$ の約数 $n$ が $2^{93\,098}$ 個を超えることを示す．素数 $p\mid N$ と $p^4+1$ の素因子との関係から二部グラフを作り，その一部が森をなすことを利用して，許される約数の個数と出力のエントロピーを評価する．有限計算では $3\,515\,085$ 個の素数を用い，評価に必要な不等式をすべて整数演算で検証する．
-\end{abstract}
 \maketitle
+\begin{abstract}
+正整数の約数を四乗して足した値から，もとの整数は一意には決まらない．本稿では，平方自由な奇数に限っても，$2^{93\,098}$ 個を超える整数が同じ値をとり，そのような値が $2^{700\,127}$ 種類を超えることを示す．証明には，二部グラフ上の数え上げとエントロピーの評価を用いる．さらに，四乗和がオイラー関数の倍数となる正整数の第 $7$ 項を決定し，約数のべき和の整除性に関する二つの予想に反例を与える．
+\end{abstract}
 
 \section{序論}
-非負整数 $k$ と正整数 $n$ に対し $\sigma_k(n)=\sum_{d\mid n}d^k$ とおく．Noe \cite{noe} は
+正整数 $n$ の約数の $k$ 乗和を $\sigma_k(n)$ と書く．すなわち，
 \[
- a(k)=\min\{u\in\mathbb Z_{>0}:\ \exists\,v\in\mathbb Z_{>0},\ v>u,\ \sigma_k(u)=\sigma_k(v)\}
+  \sigma_k(n)=\sum_{d\mid n}d^k\qquad(k=0,1,2,\ldots).
 \]
-がすべての $k$ に対して存在するかを問うた．例えば $\sigma_2(6)=\sigma_2(7)=50$ であり，$k=3$ では $184926$ と $194315$ が同じ値を与える．本稿では $k=4$ の場合を扱う．
+例えば $\sigma_2(6)=\sigma_2(7)=50$ である．三乗和についても $184\,926$ と $194\,315$ が同じ値をとる．では，四乗和が一致する相異なる正整数は存在するか．さらに，そのような整数を一つの値に対して何個までとれるか．
 
-平方自由な正整数 $N$ を固定し，その約数に制限したときの原像の個数を
+平方自由な奇数 $N$ を一つ固定し，その正の約数のうち四乗和が $m$ であるものの個数を
 \[
- R_N(m)=\#\{n\mid N:\ \sigma_4(n)=m\}
+ R_N(m)=\#\{n\in\mathbb Z_{>0}:n\mid N,\ \sigma_4(n)=m\}
 \]
-と書く．相異なる二整数が同じ値をとれば，両者を割らない素数を両者に掛けるだけで，等しい値を与える組が無限に得られる．そこで，素因子の集合をあらかじめ固定したまま，原像の個数と，その個数が大きい値の種類を同時に評価する．
+とおく．このとき，次の定理が成り立つ．
 
-\begin{theorem}\label{thm:main}
-区間 $[11,39\,999\,865\,705\,853]$ 内の相異なる $3\,515\,085$ 個の素数の積 $N$ を適切に選ぶと，次の不等式が成り立つ．
+\begin{theorem}[四乗和の重複度]\label{thm:main}
+$11$ 以上 $39\,999\,865\,705\,853$ 以下の相異なる $3\,515\,085$ 個の素数を適切に選び，その積を $N$ とすると，
 \begin{equation}\label{eq:main}
- \#\{m\ge 1:R_N(m)>2^{93\,098}\}>2^{700\,127}.
+ \#\bigl\{m\ge 1 : R_N(m)>2^{93\,098}\bigr\}>2^{700\,127}.
 \end{equation}
 さらに，$\sigma_4(N)$ の素因子はすべて $2\cdot10^8$ 以下である．
 \end{theorem}
 
-特に $\sigma_4$ は平方自由な奇数の集合上でさえ単射でなく，$a(4)$ は存在する．具体的な一組を求める問題と，$a(4)$ を決定する問題は残る．
+従って $\sigma_4$ は平方自由な奇数に制限しても単射でない．Noe \cite{noe} の数列 \oeis{158915} で，指数 $k=4$ に対応する項
+\[
+ a(4)=\min\{u\ge1:\text{ある整数 }v>u\text{ に対し }\sigma_4(u)=\sigma_4(v)\}
+\]
+は存在する．本証明は個数を評価するものであり，具体的な一組や $a(4)$ の値はまだ得られていない．
 
-乗法性から，$n\mid N$ のとき $\sigma_4(n)=\prod_{p\mid n}(p^4+1)$ は $\sigma_4(N)$ を割る．ゆえに $\tau=\sigma_0$ として
+\newpage
+\subsection{四乗和の重複と自然密度}
+四乗和からもとの整数が一意に決まるのは，どのくらいの割合か．第\ref{sec:density}節では，そのような正整数の自然密度 $d$ が存在し，$0<d<1$ であることを示す．また，同じ四乗和をもつ整数が $2^{93\,098}$ 個を超える場合も，正の割合で現れる．
+
+四乗和に加えて約数の個数，十進表示の桁数，先頭と末尾の各 $14\,000$ 桁がすべて一致する整数を $2^{100}$ 個より多くとれる（系~\ref{cor:digits}）．
+
+さらに，通常の約数和と素因数の集合がともに一致する三数 $a<b<c$ を考えると，中央の $b$ としてとれる整数は無限にある（命題~\ref{prop:rad}）．その最小値，すなわち \oeis{255334} と \oeis{255335} の最小の共通項は，別の計算により $309\,777\,000$ と決定した．
+
+\subsection{整除性に関する結果}
+各素数 $p$ について $p^4+1$ を素因数分解する操作は，四乗和を他の乗法的関数と比較する際にも使える．$\varphi$ をオイラー関数とする．第\ref{sec:phi}節と第\ref{sec:other}節では，定理~\ref{thm:main} とは独立に次の結果を示す．括弧内は対応する OEIS の数列番号である．
+
+\heading{第7項の決定（\oeis{015762}）}
+$\varphi(n)\mid\sigma_4(n)$ を満たす正整数を小さい順に並べると，初めの七項は
+\[
+ 1,\quad 2,\quad 3,\quad 6,\quad 249,\quad 498,\quad
+ 18\,998\,774\,935\,414\,523
+\]
+である．最後の数が条件を満たすことは三つの素数の積を用いて示せる．その直前までに他の解がないことは，候補を絞った有限計算により示す．
+
+\heading{不等式の全解（\oeis{064377}）}
+$\sigma_4(n)>\varphi(n)^5$ の解はちょうど $111$ 個で，最大の解は $2\,310$ である．素因数の種類数を用いて上限を与えると，残る計算は $2\,310$ 以下の整数の検査だけで済む．
+
+\heading{二つの整除予想（\oeis{015762}，\oeis{015770}）}
+$k=4,12$ のそれぞれについて，$\varphi(n)$ が $\sigma_k(n)$ を割るにもかかわらず $\sigma_{3k}(n)$ を割らない例を与える．
+
+\heading{素数となる商（\oeis{066109}）}
+素数の偶数乗を除くと，$\sigma_4(n)/\sigma_2(n)$ が素数となる例として $20$ が知られている．これとは異なる例
+\[
+ n=2^4\cdot3^2\cdot173^7=667\,859\,663\,009\,001\,168
+\]
+を与え，その商の素数性を証明する．$10^{18}$ 以下ではこの二つに限る．
+
+数列の定義，掲載項およびコメントは，2026 年 12 月 30 日の OEIS データ \cite{oeis} による．本稿では発見の先後について主張しない．
+\newpage
+\subsection{先行研究と証明の方針}
+Miwa のプレプリント \cite[定理~1]{miwa} にも $\sigma_4$ の非単射性の証明がある．そこでは立方体の切断に関する Vaaler の定理を用い，$4.2\cdot10^{12}$ 以下の素数から一つの値に対する $2^{49\,959}$ 個を超える原像を得ている．本稿では，より広い範囲から素数を選び，原像の大きさの分布を評価する．
+
+まず，乗法性を使った数え上げを考える．通常の約数和については，$p+1$ の素因子が小さいような素数 $p$ を選んで部分積を数える議論が Pollack と Pomerance \cite[pp.~23--24]{pp} にある．ここでは $N$ が平方自由なので，$n\mid N$ ならば
+\[
+ \sigma_4(n)=\prod_{p\mid n}(p^4+1)\ \mid\ \prod_{p\mid N}(p^4+1)=\sigma_4(N).
+\]
+$\tau=\sigma_0$ を約数の個数とする．$\tau(N)$ 個の入力から得られる値は高々 $\tau(\sigma_4(N))$ 種類であり，鳩の巣原理から
 \begin{equation}\label{eq:basic}
- \max_m R_N(m)\ \ge\ \frac{\tau(N)}{\tau(\sigma_4(N))}.
+ \max_{m\ge1} R_N(m)\ \ge\ \frac{\tau(N)}{\tau(\sigma_4(N))}.
 \end{equation}
-ところが，第\ref{sec:calculation}節の $N$ では $\tau(\sigma_4(N))$ のビット長は $4\,786\,790$ であり，$\tau(N)=2^{3\,515\,085}$ よりも分母の方が大きい．従ってこのままでは非単射性すら従わない．
+ところが，第\ref{sec:calculation}節で用いる $N$ では，分子は $2^{3\,515\,085}$ であるのに対し，分母を二進表示すると $4\,786\,790$ 桁に達する．このままでは右辺が $1$ に届かない．
 
-通常の約数和について，$p+1$ の素因子が小さいような素数 $p$ の部分積を数える議論が Pollack と Pomerance \cite[pp.~23--24]{pp} にある．本稿で必要なのは，$p^4+1$ に共通する素因子が各部分積に何回現れるかである．\eqref{eq:basic} は可能な指数の全範囲を一様に数えており，中央の指数が両端よりはるかに多く現れるという情報を捨てている．
+式 \eqref{eq:basic} は，各素因子の指数がとり得る値をすべて同じ重みで数えている．例えば $N$ の素因数が $r$ 個ならば，$\sigma_4(n)$ における $2$ の指数は $0$ から $r$ まで動く．各奇素数 $p$ に対し $p^4+1\equiv2\pmod{16}$ なので，
+\[
+ \#\{n\mid N:v_2(\sigma_4(n))=j\}=\binom rj.
+\]
+例えば $r=8$ とすると，この分布は次のようになる．
+\[
+ \begin{array}{c|rrrrrrrrr}
+ j &0&1&2&3&4&5&6&7&8\\ \hline
+ \binom{8}{j} &1&8&28&56&70&56&28&8&1
+ \end{array}
+\]
+両端の指数を与える入力はそれぞれ一つしかないが，中央の指数を与える入力は $70$ 個ある．
 
-Miwa によるプレプリント \cite[定理~1]{miwa} でも，立方体の切断に関する Vaaler の定理を用いて $\sigma_4$ の非単射性が示されている．そこでは $4.2\cdot10^{12}$ 以下の素数を使い，一つの値に対して $2^{49\,959}$ 個を超える原像を得ている．本稿では素数の範囲を広げ，指数の分布を直接評価する．特に，原像の個数の対数を入力について平均した量に下界を与え，個々の原像の大きさに対する上界と組み合わせて \eqref{eq:main} を得る．
+この偏りを二段階で利用する．まず一部の素因子について指数を中央に制限し，その条件を満たす入力を二部グラフにより数える（第\ref{sec:forest}節）．次いで残りの指数のエントロピーを抑え，原像の大きさの対数を入力にわたって平均した量に下界を与える．
 
+平均が大きいだけでは，大きな原像がいくつあるかは分からない．そこで一つの値が占め得る割合にも上界を与える（第\ref{sec:bounds}節）．これらを合わせて第\ref{sec:calculation}節で定理~\ref{thm:main} を導く．
+
+\heading{記法}
+以下，$\log$ は底を $2$ とする対数，$v_p(n)$ は $n$ の素因数分解での $p$ の指数，$\omega(n)$ は相異なる素因数の個数とする．$p^e\parallel n$ は $v_p(n)=e$ を表す．
+
+\newpage
 \section{指数の制限と二部グラフ}\label{sec:forest}
-以下，対数はすべて底を $2$ とする．相異なる奇素数 $p_1<\cdots<p_r$ の積を $N$ とし，$\sigma_4(N)$ の素因子全体を $\Qset$ とする．$q\in\Qset$ について
+相異なる奇素数 $p_1<\cdots<p_r$ の積を $N$ とし，$\sigma_4(N)$ の素因子全体を $\Qset$ とする．$q\in\Qset$ について
 \[
  a_{iq}=v_q(p_i^4+1),\qquad d_q=\sum_{i=1}^r a_{iq},\qquad
  X_q(x)=\sum_{i=1}^r a_{iq}x_i
 \]
-とおく．ここで $v_q$ は $q$ 進付値である．$x\in\{0,1\}^r$ に対して
+とおく．$x\in\{0,1\}^r$ に対して
 \begin{equation}\label{eq:encode}
  n(x)=\prod_{i=1}^r p_i^{x_i},\qquad
- Y(x)=\sigma_4(n(x))=\prod_{q\in\Qset}q^{X_q(x)}.
+ Y(x)=\sigma_4(n(x))=\prod_{q\in\Qset}q^{X_q(x)}
 \end{equation}
 と定めると，$x\mapsto n(x)$ は $N$ の正の約数全体への全単射である．また $p_i^4\equiv1\pmod{16}$ より $a_{i2}=1$ である．
 
@@ -62,8 +123,37 @@ $\Qset\setminus\{2\}$ の部分集合 $J$ を次のように選ぶ．$q\in J$ �
 \[
  \A=\{x\in\{0,1\}^r:X_q(x)\in I_{d_q}\ \quad(q\in J)\}.
 \]
-例えば素数 $3,331,19$ に対応する三行をこの順に並べ，$J=\{41,17\}$ とすれば，対応する二列は $(1,1,0)^{\mathsf T}$ と $(0,1,1)^{\mathsf T}$ である．条件は $x_1+x_2=x_2+x_3=1$ となり，中央の行の選択だけで両端が決まる．
+\heading{三つの素数の例}
+行を並べ替えて $3$，$331$，$19$ の順にとり，$J=\{41,17\}$ とする．
+\[
+\begin{aligned}
+  3^4+1&=2\cdot41,\\
+ 331^4+1&=2\cdot41\cdot17\cdot8\,610\,913,\\
+  19^4+1&=2\cdot17\cdot3\,833.
+\end{aligned}
+\]
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,thick]
+ \foreach \x/\p/\i in {0/3/1,2.2/331/2,4.4/19/3}{
+   \node[draw,circle,inner sep=0pt,minimum size=21pt] (p\i) at (\x,0) {$\p$};
+   \node[above=10pt] at (p\i.center) {$x_{\i}$};
+ }
+ \foreach \x/\q/\i in {1.1/41/1,3.3/17/2}{
+   \node[draw,rectangle,inner sep=0pt,minimum size=18pt] (q\i) at (\x,-1.12) {$\q$};
+ }
+ \draw (p1)--(q1)--(p2)--(q2)--(p3);
+ \node[anchor=west] at (5.4,-.58)
+ {$\begin{aligned}X_{41}&=x_1+x_2=1,\\ X_{17}&=x_2+x_3=1.\end{aligned}$};
+\end{tikzpicture}
+\caption{素数 $p$（丸）と $p^4+1$ の素因子 $q\in J$（四角）の関係}\label{fig:path}
+\end{figure}
 
+図~\ref{fig:path} の二つの条件を満たす選択は $(1,0,1)$ と $(0,1,0)$ の二通りである．中央の行を選ぶかどうかで両端の選択が決まる．この段階でそろえたのは $41$ と $17$ の指数だけであり，四乗和そのものは異なる．
+
+\newpage
+\subsection{森の上での数え上げ}
+図~\ref{fig:path} では一つの行を決めると残りの行がすべて決まった．一般には，各素数頂点で許される選択の個数が親のビットに依存しないことを使う．
 \begin{lemma}\label{lem:count}
 許容される選択の総数は次式で与えられる．
 \begin{equation}\label{eq:choices}
@@ -94,10 +184,18 @@ $\A$ 上の一様分布のもとで，異なる連結成分に属するビット
  \E\log M(x)=\log|\A|-H(Y)=\log|\A|-H(X)
  \ \ge\ \log|\A|-\sum_{q\in\Qset}H(X_q).
 \]
-最後の不等式は，$X$ の同時分布を $P$，周辺分布の積を $W$ とすれば，対数の凹性より $\E\log(W(X)/P(X))\le\log\sum_{P(z)>0}W(z)\le0$ となることによる．$q\in J$ では $H(X_q)\le\log b_{d_q}$ であり，\eqref{eq:choices} の $b_{d_q}$ の寄与と相殺する．
+最後の不等式は，$X$ の同時分布を $P$，周辺分布の積を $W$ とするとき，対数の凹性から
+\[
+ \E\log\frac{W(X)}{P(X)}\le\log\sum_{P(z)>0}W(z)\le0
+\]
+となることによる．$q\in J$ では $H(X_q)\le\log b_{d_q}$ であり，\eqref{eq:choices} の $b_{d_q}$ の寄与と相殺する．
 \end{proof}
 
+\newpage
 \section{指数のエントロピーと各原像の上界}\label{sec:bounds}
+\subsection{各成分の寄与と分散}
+式 \eqref{eq:mean} に残ったエントロピーを評価する．一つの成分内では各行を選ぶ確率が $1/2$ でも，選択が互いに独立とは限らない．そこで成分ごとに行をまとめる．
+
 $q\notin J$ とする．$G$ の各成分 $C$ について，その行に現れる $q$ の個数を重複を込めて数え，
 \[
  u_{qC}=\sum_{i\in C}a_{iq},\qquad Q_q=\sum_C u_{qC}^2
@@ -116,16 +214,31 @@ $d=d_q$，$Q=Q_q$ とおけば，次の不等式が成り立つ．
 \end{equation}
 \end{lemma}
 \begin{proof}
-$X_q$ は $0,\ldots,d$ のいずれかをとる．また，成分 $C$ からの寄与は区間 $[0,u_{qC}]$ に属し，その分散は区間の中点からの平均二乗偏差以下である．補題~\ref{lem:count} より異なる成分からの寄与は独立だから $\Var X_q\le Q/4$ を得る．
+$X_q$ は $0,\ldots,d$ のいずれかをとる．また，成分 $C$ からの寄与は区間 $[0,u_{qC}]$ に属し，その分散は区間の中点からの平均二乗偏差以下である．成分 $C$ の寄与を $Z_C=\sum_{i\in C}a_{iq}x_i$ と書く．補題~\ref{lem:count} より異なる成分からの寄与は独立だから，
+\[
+ \Var X_q=\sum_C\Var Z_C
+ \le\sum_C\E\left(Z_C-\frac{u_{qC}}2\right)^2
+ \le \frac{Q}{4}.
+\]
 
 ここで Massey \cite[(7)]{massey} の評価を用いる．実際，独立に $[-1/2,1/2]$ 上の一様変数 $U$ をとると，$X_q+U$ の密度 $f$ は長さ $1$ の各区間で対応する確率に等しい．平均と分散が $f$ に等しい正規密度を $g$ とすれば，$\int f\log(g/f)\le0$ であるから
 \[
  H(X_q)=-\int f\log f\le-\int f\log g
  =\frac12\log\bigl(2\pi\mathrm e\,(\Var X_q+1/12)\bigr).
 \]
-$2\pi\mathrm e<17.1$ を代入すれば \eqref{eq:variance} を得る．最後に，$Q-d=\sum_C u_{qC}(u_{qC}-1)$ が $0$ ならば全出現は相異なる成分に属する．従って $X_q$ は二項分布 $\mathrm{Bin}(d,1/2)$ に従い，\eqref{eq:bin} が従う．
+ここで $2\pi\mathrm e<17.1$ であるから
+\[
+ 2\pi\mathrm e\left(\Var X_q+\frac1{12}\right)
+ < \frac{171}{10}\cdot\frac{3Q+1}{12}
+ = \frac{57(3Q+1)}{40}.
+\]
+これと $H(X_q)\le\log(d+1)$ を合わせると \eqref{eq:variance} を得る．
+
+最後に，$Q-d=\sum_C u_{qC}(u_{qC}-1)$ が $0$ ならば全出現は相異なる成分に属する．従って $X_q$ は二項分布 $\mathrm{Bin}(d,1/2)$ に従い，\eqref{eq:bin} が従う．
 \end{proof}
 
+
+\newpage
 \subsection{一つの値が占め得る割合}
 指定した出力に対して，奇数次数の頂点と孤立行の二種類から制約を得る．孤立行を行番号の昇順に走査する．その行の奇素因子のうち，それ以前のどの孤立行にも現れなかったものが少なくとも一つあれば，その行を数える．このような行の総数を $t$ とし，$J$ のうち次数 $d$ の頂点数を $N_d$ とする．
 
@@ -147,6 +260,8 @@ $2\pi\mathrm e<17.1$ を代入すれば \eqref{eq:variance} を得る．最後�
 次に，数えた $t$ 行を除く孤立行をすべて固定する．数えた行を逆順にたどり，行 $i$ を数える根拠となった素数を一つ $q_i$ とする．式 $X_{q_i}=\sum_j a_{jq_i}x_j$ において，未定の行のうち係数が正のものは $i$ だけである．従って $x_i$ は高々一通りである．孤立行のビットは $\A$ では自由であったから，さらに $2^{-t}$ の因子を得る．
 \end{proof}
 
+\subsection{重複度の大きい値の個数}
+次の系で，命題~\ref{prop:mean} の平均値の下界を，所定の個数を超える原像をもつ値の数に関する下界に変換する．
 \begin{corollary}\label{cor:tail}
 $\delta>0$ とする．$\E\log M\ge h+\delta$ かつ全ての $x\in\A$ について $M(x)\le 2^L$，$M(x)/|\A|\le 2^{-D}$ ならば，次の不等式が成り立つ．
 \begin{equation}\label{eq:tail}
@@ -154,9 +269,16 @@ $\delta>0$ とする．$\E\log M\ge h+\delta$ かつ全ての $x\in\A$ につい
 \end{equation}
 \end{corollary}
 \begin{proof}
-$\rho=\Pr(M>2^h)$ とすれば $h+\delta\le(1-\rho)h+\rho L$ である．一つの値が占める確率は高々 $2^{-D}$ であり，$R_N(Y(x))\ge M(x)$ である．
+$\rho=\Pr(M>2^h)$ とおく．$\log M$ の平均を二つに分けると
+\[
+ h+\delta\le\E\log M\le(1-\rho)h+\rho L,\qquad
+ \rho\ge\frac{\delta}{L-h}.
+\]
+各値の確率は高々 $2^{-D}$ だから，事象 $M>2^h$ だけで少なくとも $2^D\rho$ 種類の値を要する．これらの値では $R_N(Y(x))\ge M(x)>2^h$ である．
 \end{proof}
 
+
+\newpage
 \section{有限計算と主定理の証明}\label{sec:calculation}
 \subsection{整数による評価}
 式 \eqref{eq:mean} の右辺を $s=256$ 倍し，差し引く各項を整数で上から評価する．$d=d_q$，$Q=Q_q$，$a_j=\binom dj$ とおいて次の整数を定める．
@@ -175,16 +297,21 @@ $q\in J$ には $C_J$ を用いる．残りを $2\le d\le192$ かつ $Q=d$ の�
 
 \begin{proposition}\label{prop:data}
 表の $r=3\,515\,085$ 個の底は定理~\ref{thm:main} の範囲にある相異なる素数であり，$\max\Qset\le 2\cdot10^8$ である．指定された $J$ は第\ref{sec:forest}節の条件を満たす．\eqref{eq:integer} による上界の合計は表~\ref{tab:cost} のとおりである．以下の数値を得る．
-\begin{align}
- 2^{2\,575\,433}\le|\A|&<2^{2\,575\,434},\qquad t=474\,561,\label{eq:extra}\\
- (N_3,N_5,N_7,N_9,N_{11})&=(320\,750,44\,582,5\,190,894,184).\notag
-\end{align}
-また，$d>12$ ならば $N_d=0$ である．
+\begin{equation}\label{eq:extra}
+ 2^{2\,575\,433}\le|\A|<2^{2\,575\,434},\qquad t=474\,561.
+\end{equation}
+\[
+\begin{array}{c|rrrrr}
+ d &3&5&7&9&11\\ \hline
+ N_d &320\,750&44\,582&5\,190&894&184
+\end{array}
+\]
+また，$d>12$ ならば $N_d=0$ である．表~\ref{tab:cost} の「分散評価なし」の列では，最後の群に $C_U$ のみを用いた．
 \end{proposition}
-\begin{table}[htb]
-\caption{式 \eqref{eq:mean} で差し引く各項の $256$ 倍の上界．「分散評価なし」の列では最後の群に $C_U$ のみを用いた．}\label{tab:cost}
+\begin{table}[t]
+\caption{式 \eqref{eq:mean} で差し引く各項の $256$ 倍の上界}\label{tab:cost}
 \centering\small
-\begin{tabular}{@{}lrrr@{}}
+\begin{tabular*}{.95\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
 \toprule
 使用する評価 & 素数の個数 & 分散評価なし & 分散評価あり\\
 \midrule
@@ -194,9 +321,10 @@ $C_U$ または $\min(C_U,C_V)$ & $15\,689$ & $33\,572\,924$ & $21\,046\,423$\\
 \midrule
 合計 & $1\,754\,380$ & $888\,555\,154$ & $876\,028\,653$\\
 \bottomrule
-\end{tabular}
+\end{tabular*}
 \end{table}
 
+\newpage
 \begin{proof}[計算機による検証]
 まず \texttt{bases.p64} の狭義単調性，両端の値，各項の素数性を検査する．各行で $(p_i^4+1)/2$ を $2\cdot10^8$ 以下の奇素数に分解する．奇素因子 $q$ に対して $p_i$ の法 $q$ における位数は $8$ なので $q\equiv1\pmod8$ である．この合同条件を満たす素数を篩で列挙し，行ごとに積を検査し，指数の列和を \texttt{exponents.e32} と照合する．奇素因子の出現は重複込みで $32\,382\,669$ 回である．各行に因子 $2$ を一つ加える．
 
@@ -225,9 +353,10 @@ $C_U$ または $\min(C_U,C_V)$ & $15\,689$ & $33\,572\,924$ & $21\,046\,423$\\
 以上で定理が従う．
 \end{proof}
 
-\section{互いに素な解と入力の間隔}\label{sec:consequences}
+\newpage
+\section{同じ四乗和をもつ整数の性質}\label{sec:consequences}
 以下 $N$ を定理~\ref{thm:main} の整数とする．互いに素な対の個数については Miwa \cite[第6節]{miwa} と同じく差集合を用いる．
-\begin{corollary}\label{cor:pairs}
+\begin{corollary}[互いに素な対と相対差]\label{cor:pairs}
 次の条件を満たす整数の組 $(a,b)$ は $2^{147\,555}$ 組を超える．
 \[
  1<a<b,\qquad ab\mid N,\qquad (a,b)=1,\qquad \sigma_4(a)=\sigma_4(b).
@@ -239,7 +368,13 @@ $K=R_N(m)>2^{93\,098}$ となる $m$ を一つ固定し，対応する約数全�
 \[
  |S-S|=|S+(\boldsymbol{1}-S)|\ge K^{\log 3}>3^{93\,098}.
 \]
-二つの約数から最大公約数を除くと，平方自由性と乗法性により等式は保たれる．得られる順序対は差ベクトルの正と負の成分から一意に定まり，逆にその対から差ベクトルが復元できる．非零の差で一方が $1$ となることはない．従って符号を同一視すると $(|S-S|-1)/2>2^{147\,555}$ 組を得る．約分後の共通値は組ごとに異なってよい．
+実際，$S+(\boldsymbol{1}-S)$ は $S-S$ を $\boldsymbol{1}$ だけ平行移動した集合である．
+
+二つの約数 $u,v$ から最大公約数 $g$ を除き，$u=ga$，$v=gb$ とする．平方自由性から $(g,ab)=1$ であるため，乗法性より
+\[
+ \sigma_4(g)\sigma_4(a)=\sigma_4(u)=\sigma_4(v)=\sigma_4(g)\sigma_4(b).
+\]
+得られる順序対は差ベクトルの正と負の成分から一意に定まり，逆にその対から差ベクトルが復元できる．非零の差で一方が $1$ となることはない．従って符号を同一視すると $(|S-S|-1)/2>2^{147\,555}$ 組を得る．約分後の共通値は組ごとに異なってよい．
 
 $A=\min\F$，$B=\max\F$ とおく．$N$ の素因子はすべて $11$ 以上であり，$23$ より大きい約数の寄与は奇数上の和で押さえられる．従って
 \begin{align}
@@ -254,7 +389,9 @@ $A=\min\F$，$B=\max\F$ とおく．$N$ の素因子はすべて $11$ 以上で�
 \]
 \end{proof}
 
-\begin{corollary}\label{cor:digits}
+
+\newpage
+\begin{corollary}[十進表示の両端]\label{cor:digits}
 $\sigma_4(n)$，$\tau(n)$，十進表示の桁数，先頭および末尾の各 $14\,000$ 桁がすべて一致する $N$ の約数が $2^{100}$ 個を超えて存在する．
 \end{corollary}
 \begin{proof}
@@ -262,13 +399,464 @@ $\sigma_4(n)$，$\tau(n)$，十進表示の桁数，先頭および末尾の各 
 \[
  j(u)=\floor{u/10^{\ell-h}}
 \]
-とおく．$j(u)<10^h$ なら $u$ は $\ell$ 桁で先頭 $h$ 桁は $j(u)$，そうでなければ $\ell+1$ 桁で先頭は $\lfloor j(u)/10\rfloor$ である．$B-A<A/28\,000$ より $j(u)$ は高々 $\lfloor10^h/28\,000\rfloor+2$ 通りである．また $(u,10)=1$ なので末尾は高々 $4\cdot10^{h-1}$ 通りである．従って
+とおく．桁数と先頭 $h$ 桁の組は
+\[
+ \begin{cases}
+   (\ell,\,j(u)) & (j(u)<10^h),\\[2pt]
+   (\ell+1,\,\lfloor j(u)/10\rfloor) & (j(u)\ge10^h)
+ \end{cases}
+\]
+のように $j(u)$ だけで決まる．$B-A<A/28\,000$ より $j(u)$ は高々 $\lfloor10^h/28\,000\rfloor+2$ 通りである．また $(u,10)=1$ なので末尾は高々 $4\cdot10^{h-1}$ 通りである．従って
 \[
  2^{100}\bigl(\floor{10^h/28\,000}+2\bigr)\cdot 4\cdot10^{h-1}<2^{93\,098}<K,
 \]
 であり，鳩の巣原理を適用すればよい．
 \end{proof}
 
+\begin{corollary}[最大公約数の指定]
+$\omega(g)\le93\,098$ を満たす任意の正整数 $g$ について，四乗和が等しく最大公約数がちょうど $g$ となる相異なる二整数が存在する．特に $40$ 万桁以下の正整数はすべて指定できる．
+\end{corollary}
+\begin{proof}
+$\F$ の元を $\gcd(u,g)$ によって分類する．$u$ は平方自由であるから，高々 $2^{\omega(g)}$ 通りに分かれる．$K>2^{93\,098}$ より同じ類に二数がある．この二数から最大公約数を除いたものを $a,b$ とすれば，前と同様に $\sigma_4(a)=\sigma_4(b)$ であり，$ab$ は $g$ と互いに素である．従って $ga,gb$ が条件を満たす．最後の主張は $93\,099!>10^{400\,000}$ から従う．
+\end{proof}
+
+\heading{等差数列への制限}
+$1\le M\le10^{25\,000}$ とし，剰余類 $b\bmod M$ を一つ指定する．上と同じ分類を $g=M$ として行い，最大の類の各元から共通の $\gcd(u,M)$ を除く．残った整数をさらに法 $M$ で分類する．最大の類を $H$ とすると，
+\[
+ |H|\ge\frac{K}{2^{\omega(M)}\varphi(M)}>2^{93\,098-8\,000-83\,334}=2^{1\,764}
+\]
+となる．ここで $8\,000!>10^{25\,000}$，$10^{25\,000}<2^{83\,334}$ を用いた．
+
+これらの整数の共通の剰余を $c$，積を $S$ とすると，$(S,M)=1$ である．$tc\equiv b\pmod M$，$t\equiv1\pmod S$ を満たす正整数 $t$ が無限に存在する．各整数を $t$ 倍すると，指定した剰余類に属し，四乗和は再び一致する．$t$ を大きくすれば共通値も限りなく大きくなる．
+
+\newpage
+\section{約数和と素因数の集合がともに一致する整数}\label{sec:rad}
+$\sigma=\sigma_1$ とし，$\operatorname{rad}(n)=\prod_{p\mid n}p$ と書く．$\sigma(n)=\sigma(m)$ と $\operatorname{rad}(n)=\operatorname{rad}(m)$ を同時に満たす $m>n$ が存在するとき，$n$ は \oeis{255334} に属する．小さい相手が存在する場合の列が \oeis{255335} である．両列に共通項はあるか，という問いは，同じ二つの値をもつ相異なる三整数があるか，と言い換えられる．
+
+\begin{proposition}\label{prop:rad}
+二列は無限に多くの共通項をもつ．さらに相異なる $2^{700\,127}$ 種類を超える約数和のそれぞれについて，素因数の集合も約数の個数も等しい整数を $2^{93\,098}$ 個より多くとれる．
+\end{proposition}
+\begin{proof}
+定理~\ref{thm:main} の $N$ に対し，約数 $u\mid N$ を $x_u=N^3u^4$ に移す．各素因数の指数は $3$ または $7$ である．等比和の分解
+\[
+ 1+p+\cdots+p^7=(1+p+p^2+p^3)(1+p^4)
+\]
+より，$m=\sigma_4(u)$ とすると
+\begin{equation}\label{eq:transfer}
+ \sigma(x_u)=\sigma(N^3)m,\qquad
+ \operatorname{rad}(x_u)=N,\qquad
+ \tau(x_u)=2^{2r+v_2(m)} .
+\end{equation}
+最後の等式では $v_2(m)=\omega(u)$ を用いた．$m$ を固定すれば，右辺はすべて $u$ によらない．しかも異なる $m$ は異なる約数和を与える．
+
+各組を昇順に並べれば両端以外はすべて共通項である．組の全員に $N$ を割らない同一の素数を掛けても大小関係と三つの一致は保たれるから，共通項は無限にある．
+\end{proof}
+
+\heading{関連する列}
+式 \eqref{eq:transfer} の約数和は \oeis{254035} に属する．最大の元を除けばすべて \oeis{255334} に属するので，同じ添字で \oeis{255412} と \oeis{255424} を読んだ組 $(\sigma(N^3)m,N)$ は少なくとも $2^{93\,098}$ 回現れる．いずれも式 \eqref{eq:transfer} の一つの構成から従う．
+
+\heading{平方自由性から従う二つの例}
+ユニタリ約数（相補約数と互いに素な約数）の四乗和 \oeis{034678} と，$\sigma_4$ のディリクレ逆関数 \oeis{053826} を考える．前者は平方自由な $u$ で $\sigma_4(u)$ に一致する．後者を $g$ と書くと，$g(p)=-(1+p^4)$ と乗法性から
+\[
+ g(u)=(-1)^{\omega(u)}\sigma_4(u)=(-1)^{v_2(m)}m
+ \qquad(u\mid N,\ \sigma_4(u)=m).
+\]
+従って両列にも定理~\ref{thm:main} と同じ個数の下界が成り立つ．
+
+\heading{四乗和と入力が互いに素な場合}
+\oeis{046687} は $(n,\sigma_4(n))=1$ となる整数の列である．$N$ の素因数のうち $2\cdot10^8$ 以下のものは $44\,935$ 個ある．$\F$ の元を，これらの素因数を含むか否かで分類し，最大の類からその共通部分を除く．残った $2^{48\,163}$ 個を超える整数は四乗和が等しく，素因数はすべて $2\cdot10^8$ より大きい．四乗和の素因数はすべてこの上限以下だから，これらの整数はすべて \oeis{046687} に属する．
+
+\newpage
+\subsection{二列の最小の共通項}
+共通項の存在自体は \oeis{254791} の F.~Schneider の例からも従う．そこにある二組のうち，一組の素因数の集合は $\{2,17,157\}$，もう一組は $\{5,7,31,43\}$ である．両者は交わらないから，各組から一つずつ選んで積をとると，同じ約数和と同じ素因数の集合をもつ四数が得られる．一方，その最小値を知るには，定理~\ref{thm:main} で使った形に入力を限定せずに調べる必要がある．
+
+\begin{theorem}
+\oeis{255334} と \oeis{255335} の最小の共通項は
+\[
+ \mathrm{A255334}(60\,830)=\mathrm{A255335}(44\,939)=309\,777\,000
+\]
+である．
+\end{theorem}
+
+\begin{proof}
+次の三数は $\sigma$ と $\operatorname{rad}$ の値を共有する．
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$n$ & $n/18\,330$ & $\sigma(n)$ & $\operatorname{rad}(n)$\\
+\midrule
+$263\,952\,000$ & $120^2$ & $1\,069\,286\,400$ & $18\,330$\\
+$309\,777\,000$ & $130^2$ & $1\,069\,286\,400$ & $18\,330$\\
+$364\,418\,730$ & $141^2$ & $1\,069\,286\,400$ & $18\,330$\\
+\bottomrule
+\end{tabular}
+\end{center}
+これは \oeis{271442} にある G.~Resta の例 $\sigma_2(120)=\sigma_2(130)=\sigma_2(141)=22\,100$ に由来する．実際，$R=18\,330$ は $120\cdot130\cdot141$ の相異なる素因数の積である．$\operatorname{rad}(t)\mid R$ ならば
+\[
+ \sigma(Rt^2)=\sigma(R)\sigma_2(t)
+\]
+となる．各素数 $p\mid R$ について，$e=v_p(t)$ とおけば $1+p+\cdots+p^{2e+1}=(1+p)(1+p^2+\cdots+p^{2e})$ だからである．表の中央の数を $Y$ とする．
+
+$n=Ra$，$R=\operatorname{rad}(n)$ と書くと，$\operatorname{rad}(a)\mid R$ であり，
+\[
+ T(a):=\frac{\sigma(Ra)}{\sigma(R)}
+   =a\prod_{p^e\parallel a}\frac{1-p^{-e-2}}{1-p^{-2}},
+ \qquad a\le T(a)\le\zeta(2)a<2a.
+\]
+よって $Ra\le Y$ と同じ二値をもつ $Rb$ は，たとえ $Y$ を超えても $T(b)=T(a)$ より $Rb<2Y$ を満たす．
+
+そこで $w=a\operatorname{rad}(a)\le2Y$ をすべて列挙する．各素因数の指数は $2$ 以上なので，$w=u^2v^3$（$v$ は平方自由）と一意に書ける．$1$ を含む $52\,827$ 個から $a=w/\operatorname{rad}(w)$ を復元し，$T$ の既約分数を比較すると $T(a)=T(b)$ となる対 $a<b$ は $635$ 組ある．
+
+各対について $\operatorname{rad}(ab)$ の平方自由な倍数 $R\le Y/a$ を走らせる．小さい側には $Ra$ を，大きい側には $Rb\le Y$ のときだけ $Rb$ を記録する．重複を除いた両集合の大きさは $60\,830$ と $44\,939$，共通部分は $\{Y\}$ である．計算は \filelink{results/radical/first.cpp}{first.cpp} による．
+\end{proof}
+
+\newpage
+\section{四乗和から入力が一意に決まる割合}\label{sec:density}
+ここからは入力を $N$ の約数に限定しない．$F(n)=\sigma_4(n)$ とし，
+\[
+ r(n)=\#\{m\ge1:F(m)=F(n)\}
+\]
+と定める．$F(m)\ge m^4$ より，この値は有限である．$r(n)$ は $n$ 自身も数える．例えば $n\le X$ について $r(n)=1$ と判定するには，$X$ より大きい相手も考える必要がある．
+
+\begin{theorem}
+任意の正整数 $j$ について $r(n)=j$ となる整数の自然密度が存在し，この集合が空でなければ密度は正である．特に
+\[
+ 0<\lim_{X\to\infty}\frac{\#\{n\le X:r(n)=1\}}{X}<1.
+\]
+また $r(n)>2^{93\,098}$ となる整数も正の自然密度をもつ．
+\end{theorem}
+
+\begin{proof}
+$F(u)=F(v)$，$u\ne v$ となる順序対から，両方に等しい正の指数で現れる素数冪をすべて除いた対を $(a,b)$ とする．共通の素因数でも指数が異なれば残す．このような対を原始対と呼び，その第一成分全体を $E$ とする．以下の収束定理を用いる．
+\begin{equation}\label{eq:series}
+ \sum_{a\in E}\frac1a<\infty .
+\end{equation}
+この補助定理の証明は別添の Lean~4 原稿 \filelink{lean/S4Lean/GlobalDensity.lean}{GlobalDensity.lean} の \texttt{summable\_endpoints} による．ここでは \eqref{eq:series} からの推論を与える．
+
+$F(n)$ と同じ値をとる $n$ 以外の整数は，原始対 $(a,b)$ のうち
+\[
+ a\mid n,\qquad \gcd(n/a,ab)=1
+\]
+を満たすものと一対一に対応する．実際，その相手は $bn/a$ であり，除く素数冪は一意に決まる．各条件は $n$ について周期 $a^2b$ をもつ．
+
+$a\le Y$ に限って得られる個数に $1$ を加えたものを $r_Y(n)$ とする．$b^4\le F(a)<2a^4$ より $b<2a$ なので，$r_Y$ は有限個の条件からなる周期関数である．一方，
+\[
+ \frac1X\#\{n\le X:r(n)\ne r_Y(n)\}
+ \le \sum_{\substack{a\in E\\a>Y}}\frac1a\longrightarrow0 .
+\]
+右辺を $\varepsilon_Y$，周期関数 $r_Y$ が値 $j$ をとる割合を $d_Y(j)$ とおく．$r(n)=j$ となる整数の下密度と上密度をそれぞれ $\underline d(j)$，$\overline d(j)$ とすれば
+\[
+ d_Y(j)-\varepsilon_Y\le\underline d(j)\le\overline d(j)\le d_Y(j)+\varepsilon_Y.
+\]
+従って $Y\to\infty$ とすれば上密度と下密度が一致する．
+
+\newpage
+次に $r(n_0)=j$ とする．$Y\ge n_0$ を十分大きくとり，
+\[
+ n_0\sum_{\substack{a\in E\\a>Y}}\frac1a<\frac12
+\]
+とする．$r_Y$ を定める全周期の公倍数を $L$ とすれば，$n=n_0+Lt$ 上で $r_Y(n)=r_Y(n_0)=j$ が成り立つ．
+
+$a\in E$，$Y<a\le Z$ に対し，$a\mid n_0+Lt$ が起こるには $\gcd(a,L)\mid n_0$ が必要である．そのとき，この条件を満たす $t$ の割合は極限で
+\[
+ \frac{\gcd(a,L)}{a}\le\frac{n_0}{a}
+\]
+となる．従って有限範囲 $Y<a\le Z$ の例外をすべて合わせても，この等差数列内での割合は $1/2$ 未満である．残る $a>Z$ の例外の相対上密度は，全体での評価から $L\sum_{a\in E,\,a>Z}1/a$ 以下である．$L$ を固定して $Z\to\infty$ とすれば，$r(n)=j$ の自然密度は $1/(2L)$ 以上となる．
+
+$r(1)=1$ であり，定理~\ref{thm:main} より $R_N(m)>2^{93\,098}$ となる $m$ を選び，四乗和が $m$ となる $N$ の約数を一つ $u$ とすれば $r(u)>2^{93\,098}$ が成り立つ．両者の重複度はそれぞれ正の割合で現れる．最後の集合の密度の存在は，$r(n)\le2^{93\,098}$ が有限個の条件 $r(n)=j$ の排反和であることから従う．
+\end{proof}
+
+\subsection{一組の一致から分かること}
+上の密度の上界だけなら，一組の一致から直接に得られる．$F(a)=F(b)$，$a<b$ とすると，$k=1+abt$ に対し
+\[
+ F(ak)=F(a)F(k)=F(b)F(k)=F(bk).
+\]
+従って等差数列 $a+a^2bt$ の項はすべて相手をもつ．一意に決まる入力の密度を $d$ とすれば $d\le1-1/(a^2b)$ である．
+
+一方，極限そのものの存在や $d>0$ の結論には，ここでは \eqref{eq:series} を用いた．
+\subsection{連続する整数への拡張}
+例えば $(r(n),r(n+1))$ について，周期近似が少なくとも一か所で外れる割合は，上極限で $2\varepsilon_Y$ 以下である．また $n=n_0+Lt$ 上の二か所で，$Y<a\le Z$ による例外の割合は，合わせて $(2n_0+1)\varepsilon_Y$ 以下である．従って一度でも現れる隣り合う重複度の組は，正の自然密度で現れる．
+
+任意の固定した長さ $h$ でも同様に，それぞれ $h\varepsilon_Y$ と $\sum_{i=0}^{h-1}(n_0+i)\varepsilon_Y$ を用いればよい．さらに相手との比も指定する場合は \filelink{results/patterns-ja.md}{patterns-ja.md} を参照されたい．
+
+\newpage
+\section{四乗和がオイラー関数の倍数となる整数}\label{sec:phi}
+\oeis{015762} は $\varphi(n)\mid\sigma_4(n)$ となる正整数の列である．参照版には $498$ までの六項が掲載され，G.~Resta は第 $7$ 項が存在すれば $3\cdot10^{11}$ を超えると述べている．ここでは，この下限を仮定せずに第 $7$ 項を決定する．
+
+\begin{theorem}\label{thm:phi}
+$X=18\,998\,774\,935\,414\,523$ とする．$1\le n\le X$ において
+\[
+ \varphi(n)\mid\sigma_4(n)
+ \quad\Longleftrightarrow\quad n\in\{1,2,3,6,249,498,X\}.
+\]
+\end{theorem}
+
+\subsection{三つの素数による構成}
+奇素数 $p$ に対して
+\[
+ d_p=\frac{p-1}{2},\qquad R_p=\frac{p^4+1}{2}
+\]
+と書く．本節では $R_p$ はこの整数を指す．奇数で平方自由な $n$ に対して，整除条件は任意の素数 $\ell$ に対する
+\[
+ \sum_{p\mid n}\bigl(v_\ell(R_p)-v_\ell(d_p)\bigr)\ge0
+\]
+と同値である．第\ref{sec:forest}節で考えた付値の列から，今度は $p-1$ に由来する付値を差し引いて，この条件を満たす組を探した．
+
+実際，$X=563\cdot1\,907\cdot17\,695\,649\,603$ である．各因子の素数性は平方根までの試し割りで確認できる．次の表で，右列に示す整数は各行の $R_p$ を割る．
+
+\begin{center}
+\begin{tabular*}{.86\linewidth}{@{\extracolsep{\fill}}rrr@{}}
+\toprule
+$p$ & $d_p$ & $R_p$ の約数\\
+\midrule
+$563$& $281$ & $233\cdot337$\\
+$1\,907$& $953$ & $281^2\cdot401$\\
+$17\,695\,649\,603$& $233\cdot281\cdot337\cdot401$ & $953$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+右列の積は中央列の積と等しい．これだけで $\varphi(X)\mid\sigma_4(X)$ が従う．
+
+\subsection{奇素数の平方で割れる場合}
+以下，$F=\sigma_4$ とする．$n=cu$ と分解し，$a=v_2(n)$ とおき，$c$ に $2^a$ と指数が $2$ 以上の奇素数冪をすべて入れる．残りの $u$ は平方自由な奇数で $(c,u)=1$ である．
+
+\newpage
+奇素数 $p$ について $e+1=2^s b$（$b$ は奇数）と書くと，
+\[
+ F(p^e)=F(p^{b-1})\prod_{i=0}^{s-1}(1+p^{4b2^i}).
+\]
+最初の因子は奇数で，各括弧は法 $4$ で $2$ に等しい．従って $v_2(F(p^e))=v_2(e+1)$ である．$F(2^a)$ は奇数で，$v_2(\varphi(2^a))=\max(a-1,0)$ である．奇素数 $p\mid u$ の寄与は $1-v_2(p-1)\le0$ なので必要条件は
+\begin{equation}\label{eq:twocore}
+ \sum_{\substack{p^e\parallel c\\p>2}}
+ \bigl(v_2(e+1)-v_2(p-1)\bigr)\ \ge\ \max(a-1,0).
+\end{equation}
+また $p^4+1$ の奇素因子 $q$ に対し $p$ の法 $q$ での位数は $8$ である．従って $F(u)$ の奇素因子はすべて $1\bmod 8$ であり，
+\begin{equation}\label{eq:dcore}
+ D(c):=\prod_{\substack{p^e\parallel c,\,p>2\\p\not\equiv1\pmod8}}p^{e-1}
+ \quad\text{は}\quad F(c)\ \text{を割る}.
+\end{equation}
+実際，$D(c)\mid\varphi(c)$ かつ $\gcd(D(c),F(u))=1$ である．
+
+$c$ が奇素因数をもてば，\eqref{eq:twocore} より少なくとも一つの指数は $3$ 以上の奇数である．まずこのような奇素数冪を底の昇順に，積が $X$ 以下となる範囲ですべて列挙する．次に \eqref{eq:twocore} の許す $a$ を選び，残りの偶数指数の奇素数冪を底の昇順に追加する．偶数指数の追加は \eqref{eq:twocore} の左辺を必ず減らす．
+
+ここで $c$ の探索が短くなるのは，正の寄与をもつ $p^e$ の底が $p\le\sqrt[3]{X}$ に限られるためである．偶数指数の冪を選ぶたびに左辺が減るので，一度不等式が破れた枝には解がない．
+
+この列挙で \eqref{eq:twocore} を満たす $c$ は $6\,454\,850$ 個あり，\eqref{eq:dcore} も満たすものは
+\[
+ c=p^7\ \text{または}\ 2p^7,\qquad p\in\{41,73,89,137\}
+\]
+の八つであった．各 $c$ で $u\le X/c\le97\,552$ である．条件を満たす $u$ をすべて試し，$F(cu)$ を法 $\varphi(cu)$ で調べると解はない．
+
+\subsection{平方自由な場合}
+残るのは \eqref{eq:twocore} により $c=1,2$ の場合である．$p\mid u$ ごとに $v_2(p-1)=1$ が必要で，$d_p$ の素因子はすべて $1\bmod8$ である．実際，$d_p$ は $F(c)F(u)$ を割り，$F(c)$ は $1$ または $17$ である．従って $p\equiv3\pmod{16}$．また $p>3$ なら $3$ は $d_p$ も $2d_p+1$ も割らないので，$d_p\equiv2\pmod3$，すなわち $p\equiv35\pmod{48}$ である．
+
+\newpage
+\subsection{最後の二素数の決定}
+$u=1$ は自明である．$u=p$ が素数ならば $\gcd(d_p,R_p)=1$ より $d_p\mid F(c)$ であり，$F(c)=1,17$ の二通りを直接調べられる．
+
+奇素因数が二つ以上あれば，大きい方から二つを $P>q$ とし，$n=mqP$ と書く．$m$ の奇素因数はすべて $q$ 未満である．
+\[
+ A=F(c)\!\prod_{\substack{p\mid m\\ p>2}}R_p,\qquad
+ B=\prod_{\substack{p\mid m\\ p>2}}d_p
+\]
+とすれば，判定すべき条件は
+\begin{equation}\label{eq:lasttwo}
+ B d_q d_P\mid A R_q R_P
+\end{equation}
+となる．$q^2<X/m$ より，$P$ 以外の素因数には $\lfloor\sqrt X\rfloor=137\,836\,043$ までの篩で足りる．この範囲で $p\equiv3\pmod{16}$ かつ $d_p$ の素因数がすべて $1\bmod8$ となる素数は $106\,790$ 個である．
+
+$m=c$ から始めて $q$ の候補を昇順に調べる．各 $q$ について下記の方法で $P$ を調べ，さらに $mq^3\le X$ ならば，$mq$ を新たな $m$ として $q$ より大きい素数から再帰する．この不等式が破れると，その先に二つの素数は置けない．
+
+\heading{$q\le12\,000$ の場合}
+$\gcd(d_P,R_P)=1$ より $d_P\mid AR_q$ が必要である．$AR_q$ の各因子を試し割りで分解し，その約数 $d$ から $P=2d+1$ を作る．
+
+\heading{$q>12\,000$ の場合}
+$\gcd(d_q,R_q)=1$ より
+\[
+ P^4\equiv-1\pmod{D},\qquad D=\frac{d_q}{\gcd(d_q,A)}
+\]
+が必要である．各素数冪 $\ell^e\parallel D$ について相異なる四根を求め，直接代入して確かめる．法 $\ell$ で根は高々四つであり，導関数 $4P^3$ が単元なので各根の持ち上げは一意である．中国剰余定理でこれらの条件を合わせる．
+
+特に，合同式は必要条件に過ぎない．例えば $d_q$ に由来する素因数を他の $d_p$ も必要とすることがあるため，最後に積全体で \eqref{eq:lasttwo} を検査する．
+
+いずれも $P\equiv35\pmod{48}$，$q<P\le X/(mq)$ の範囲で，\eqref{eq:lasttwo} と素数性を検査する．\filelink{results/phi7/phi7.cpp}{phi7.cpp} により $(m,q)$ は $1\,344\,154$ 組，前者の候補は $144\,199$ 個，後者は $2\,646\,775\,950$ 個であった．得られた解は定理~\ref{thm:phi} の七つで尽きる．\hfill$\square$
+
+\newpage
+\section{整除予想と四乗和の商}\label{sec:other}
+\subsection{不等式を満たす整数の完全な列挙}
+\oeis{064377} には，$\sigma_4(n)>\varphi(n)^5$ の解として $111$ 個の数が掲載され，これですべてかが問われている．C.~R.~Greathouse IV は解の有限性を指摘した．
+
+\begin{theorem}
+$\sigma_4(n)>\varphi(n)^5$ を満たす正整数はちょうど $111$ 個あり，その最大値は $2\,310$ である．
+\end{theorem}
+\begin{proof}
+$f(n)=n/\varphi(n)=\prod_{p\mid n}p/(p-1)$ とおく．
+\[
+ \frac{\sigma_4(n)}{n^4}=\sum_{d\mid n}d^{-4}
+ \le\zeta(4)\le 1+\frac1{16}+\frac1{81}+\int_3^\infty x^{-4}\,dx
+ <\frac{11}{10}
+\]
+より，解は必ず
+\begin{equation}\label{eq:necessary}
+ n<\frac{11}{10}f(n)^5
+\end{equation}
+を満たす．$\omega(n)$ を固定すると，最小の素数から順に一度ずつ掛けたとき $f(n)^5/n$ は最大となる．
+
+\heading{$\omega(n)\le4$}
+$f(n)\le f(210)=35/8$ であり，\eqref{eq:necessary} の右辺は $2\,310$ 未満である．
+
+\heading{$\omega(n)=5$}
+素因数が $2,3,5,7,11$ ならば $n$ は $2\,310$ の倍数で，$f(n)=77/16<5$ である．従って $n<4\,620$ であり，$n=2\,310$ だけが残る．それ以外では $n\ge2\,730$ かつ $f(n)\le455/96<19/4$ なので，
+\[
+ n<\frac{11}{10}\left(\frac{19}{4}\right)^5<2\,730
+\]
+となり矛盾する．
+
+\heading{$\omega(n)\ge6$}
+最初の六素数の積は $30\,030$ である．$f(30\,030)<6$ かつ $(11/10)6^5<30\,030$ だから \eqref{eq:necessary} に反する．新たな素数 $q\ge17$ を掛けると $f(n)^5/n$ は $q^4/(q-1)^5<1$ 倍になるので，以後も解はない．
+
+最後に $(77/16)^5>2\,310$ だから $\sigma_4(2\,310)\ge2\,310^4>\varphi(2\,310)^5$ である．$1\le n\le2\,310$ を \filelink{results/extremal.py}{extremal.py} で直接調べると，解は掲載された $111$ 個と一致する．
+\end{proof}
+
+\heading{低い指数との比較}
+$k=1,2,3$ で $\sigma_k(n)>\varphi(n)^{k+1}$ を調べると，\oeis{064374}，\oeis{064375}，\oeis{064376} の解数は順に $7,15,38$ で，最大値は $30,60,420$ である．実際，$\sigma_1(n)/n\le f(n)$，$\zeta(2)<2$，$\zeta(3)<5/4$ より必要条件はそれぞれ
+\[
+ n<f(n)^3,\qquad n<2f(n)^3,\qquad n<(5/4)f(n)^4.
+\]
+最初の二つでは $2f(210)^3<210$，最後では $(5/4)f(2\,310)^4<2\,310$ である．残りは $f(30)=15/4$，$f(210)=35/8$ より，順に $60,110,500$ まで調べれば足りる．
+
+\newpage
+\subsection{指数を奇数倍したときの整除性}
+Labos Elemer は，\oeis{015762} と \oeis{015770} のコメントで，それぞれ $k=4$ と $k=12$ について，次の含意がすべての整数 $t\ge0$ に対して成立すると予想した．
+\begin{equation}\label{eq:labos}
+ \varphi(n)\mid\sigma_k(n)
+ \quad\Longrightarrow\quad
+ \varphi(n)\mid\sigma_{k(2t+1)}(n).
+\end{equation}
+平方自由な $n$ ならば，各素因数 $p$ に対し $p^k+1$ は $p^{k(2t+1)}+1$ を割るので正しい．特に第\ref{sec:phi}節で求めた第 $7$ 項もこの含意を満たす．
+
+\begin{proposition}
+$k=4,12$ のどちらでも \eqref{eq:labos} は $t=1$ で破れる．
+\end{proposition}
+\begin{proof}
+$P_4,P_{12}$ を付録の素数集合とし，
+\[
+ N_4=2^2\cdot17^{31}\prod_{p\in P_4}p,\qquad
+ N_{12}=2^2\cdot137^{15}\prod_{p\in P_{12}}p
+\]
+とおく．$L_k(j)$ を $\sigma_j(N_k)/\varphi(N_k)$ の既約分母とする．各素数冪に対し
+\[
+ \sigma_j(p^e)=\sum_{i=0}^e p^{ij},\qquad
+ \varphi(p^e)=p^{e-1}(p-1)
+\]
+を用いて積を取り，最大公約数で割ると次の結果となる．
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$k$ & $|P_k|$ & $N_k$ の桁数 & $L_k(k)$ & $L_k(3k)$\\
+\midrule
+$4$ & $64$ & $663$ & $1$ & $7$\\
+$12$ & $22$ & $217$ & $1$ & $37$\\
+\bottomrule
+\end{tabular}
+\end{center}
+どちらも左の分母は $1$，右の分母は $1$ より大きい．
+\end{proof}
+
+\heading{反例の構造}
+$43\mid N_4$ なので $7\mid\varphi(N_4)$ である．$2^2$ から来る因子 $1+2^4+2^8=273$ は $7$ の倍数だが，指数を $12$ に変えると法 $7$ で $3$ になる．同様に $223\mid N_{12}$ なので $37\mid\varphi(N_{12})$ である．法 $37$ で $2^{12}$ の位数は $3$ であり，指数を $36$ に変えるとこの因子は再び $3$ になる．他の因子も含めた検算は \filelink{results/labos.py}{labos.py} に収録した．
+
+\heading{反例となる指数の全体}
+この二数については，任意の正整数 $j$ に対して
+\[
+ \varphi(N_k)\mid\sigma_j(N_k)
+ \quad\Longleftrightarrow\quad j=ku,\ \gcd(u,6)=1
+\]
+まで分かる．従って \eqref{eq:labos} の結論が破れるのはちょうど $t\equiv1\pmod3$ のときである．十分性には，$\gcd(b,u)=1$ ならば $1+X+\cdots+X^{b-1}$ が $1+X^u+\cdots+X^{(b-1)u}$ を割ることを使う．必要性も含めた証明は \filelink{results/examples-ja.md}{examples-ja.md} 第 2 節に記した．
+
+\newpage
+\subsection{四乗和を二乗和で割った商が素数となるとき}
+$R(n)=\sigma_4(n)/\sigma_2(n)$ とする．\oeis{066109} のコメントでは，$R(n)$ が素数で，かつ $n$ が素数の偶数乗でない例が $20$ のほかに存在するかを問うている．ここで $R(20)=313$ である．
+
+\begin{theorem}\label{thm:ratio}
+$1\le n\le10^{18}$ で，素数の偶数乗を除くと，$R(n)$ が素数となるものは次の二つに限る．
+\[
+ 20,\qquad 667\,859\,663\,009\,001\,168 .
+\]
+\end{theorem}
+\begin{proof}
+まず二つ目の例が条件を満たすことを示す．乗法性と等比和の公式から
+\[
+ R(p^e)=\frac{p^{2e+2}+1}{p^2+1},\qquad
+ R(2^4)R(3^2)=205\cdot73=\frac{173^2+1}{2}.
+\]
+従って $n=2^4\cdot3^2\cdot173^7$ では分母が消えて
+\[
+ P=R(n)=\frac{173^{16}+1}{2}
+ =321\,890\,125\,642\,414\,371\,933\,129\,862\,358\,702\,881 .
+\]
+$P-1$ の完全な素因数分解は次のとおりである．
+\[
+\begin{aligned}
+ P-1={}&2^5\cdot3\cdot5\cdot17\cdot29\cdot41\cdot43\cdot73\cdot769\\
+       &{}\cdot164\,513\cdot582\,409\cdot143\,446\,410\,721 .
+\end{aligned}
+\]
+各因子の素数性を試し割りで確認し，各素因数 $q\mid P-1$ について
+\[
+ 7^{P-1}\equiv 1\pmod P,\qquad
+ \gcd(7^{(P-1)/q}-1,P)=1
+\]
+を確認する（\filelink{results/prime_ratio.py}{prime\_ratio.py}）．従って法 $P$ における $7$ の位数は $P-1$ であり，$P$ は素数である．この $n$ は \oeis{046871} にも属し，$P$ は商を並べた \oeis{066110} の項である．
+
+\heading{素数の冪での約分}
+次に，ここで現れた分母の消去が，ほかの解を探す際にどのような制約を与えるかを調べる．奇素数 $p$ なら $c=2$，$p=2$ なら $c=1$ として
+\[
+ U=\frac{p^{2e+2}+1}{c},\qquad D=\frac{p^2+1}{c}
+\]
+とおく．$e$ が偶数なら $D\mid U$，奇数なら $\gcd(U,D)=1$ である．実際，$p^2\equiv-1\pmod D$ であり，$c=2$ の場合にも $D$ は奇数であるから，
+\[
+ cU\equiv(-1)^{e+1}+1\pmod D,\qquad \gcd(D,2)=1 .
+\]
+$R(1)=1$ であり，素数の奇数乗では $R(n)$ は整数にならない．
+
+\newpage
+$R(n)=\ell$ が素数で，$n$ が二つ以上の相異なる素因数をもつとする．乗法性から，ある $p^e\parallel n$ に対する $U$ は $\ell$ の倍数である．$U=\ell b$，$m=n/p^e$ とすれば
+\[
+ R(m)=D/b>1,\qquad b<D.
+\]
+$e$ が偶数なら $R(p^e)\ge p^4-p^2+1>D$ より $\ell>D$．従って $D\mid U$ から $D\mid b$ となり矛盾する．ゆえに $e$ は奇数で $D/b$ は既約である．
+
+各素数冪について $R(p^e)/p^{2e}>1/(1+p^{-2})$ なので $R(m)>m^2/\zeta(2)$．$p=2$ なら $m\ge3$ より $R(m)>5=D$ となり不可能である．$p\ge3$ では
+\[
+ m^2<\zeta(2)D<\frac9{10}(p^2+1)\le p^2 .
+\]
+従って $m^2<n$ となる．$m\le10^9$ の範囲で $R(m)=a/b$ を既約表示し，$2a-1=p^2$ が素数の平方となる場合を調べればよい．
+
+さらに $e+1=2^t u$（$u$ は奇数，$t\ge1$）と書き，$Z=p^{2^{t+1}}$ とおくと
+\[
+ \ell b=\frac{Z+1}{2}\frac{Z^u+1}{Z+1}.
+\]
+$u\ge3$ ならば第二因子は $Z^2-Z+1$ 以上であり，両因子が $D$ を超える．一方は $\ell$ の倍数で，他方は $b$ を割るので矛盾する．よって $e=2^t-1$ であり，$Z$ は法 $5$ で $0$ または $1$ だから $5\nmid b$ となる．
+
+\heading{候補の列挙と最終判定}
+区間篩で各 $m$ を素因数分解し，$\sigma_4(m)$ と $\sigma_2(m)$ を整数で計算する．$m\le10^9$ より $2\sigma_4(m)<4\cdot10^{36}$ であり，$2a-1$ は符号なし $128$ ビットの範囲に収まる．平方根の判定にも整数演算だけを用いる．
+
+\filelink{results/ratio/search.cpp}{search.cpp} による区間篩で $2a-1$ が平方数になるものは $57\,900\,551$ 件，その平方根が平方数でないものは $11$ 件であった．素数性と上の必要条件を課すと $(m,p,b)=(4,5,1),(144,173,1)$ が残る．以下の表は，各 $t$ に対し，商が合成数ならば真の約数を，素数ならば商そのものを示す．
+\begin{center}
+\begin{tabular}{@{}crrrr@{}}
+\toprule
+$(m,p)$ & $t=1$ & $t=2$ & $t=3$ & $t=4$\\
+\midrule
+$(4,5)$ & $313$（素数）& $17$ & $2\,593$ & $641$\\
+$(144,173)$ & $769$ & $17$ & $P$（素数）& 範囲外\\
+\bottomrule
+\end{tabular}
+\end{center}
+例えば $(m,p)=(144,173)$ で $t=2$ のとき，$(173^8+1)/2$ は $17$ の倍数である．表より大きい $t$ では $n>10^{18}$ となる．この最終判定は \filelink{results/ratio/finish.py}{finish.py} で確認できる．
+\end{proof}
+
+\newpage
 \section{計算の再現と形式化の範囲}\label{sec:audit}
 第\ref{sec:calculation}節の入力データと検証プログラムは次のリポジトリに収録した．
 \begin{center}\small
@@ -285,8 +873,92 @@ python3 results/check.py
 
 表~\ref{tab:cost} で分散評価を省いても $256r-888\,555\,154=11\,306\,606>0$ となり，非単射性を得る．この弱い不等式に対応する重み付きの数え上げを Lean~4 で形式化した．最終定理は \texttt{Sigma4.not\_injective} であり，有限計算に \texttt{native\_decide} を使うため Lean コンパイラを信頼する．定理~\ref{thm:main} の二つの個数の下界は本稿の計算機援用証明による．
 
-\subsection*{研究分担と生成 AI の利用}
+\subsection{数列に関する有限計算}
+次表に，後半で用いた計算とその入力を示す．ファイル名はすべて \texttt{results/} からの相対パスである．各行のリンクから実行手順またはプログラムを参照できる．
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular*}{.99\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+数列 & プログラム & 検査の範囲または対象\\
+\midrule
+\oeis{255334}，\oeis{255335} & \filelink{results/radical/README.md}{radical/first.cpp} & 最小共通項と両列での順位\\
+\oeis{015762} & \filelink{results/phi7/README.md}{phi7/phi7.cpp} & 第 $7$ 項までの全解\\
+\oeis{064377} & \filelink{results/extremal.py}{extremal.py} & $1\le n\le 2\,310$\\
+\oeis{015762}，\oeis{015770} & \filelink{results/labos.py}{labos.py} & 二つの反例の既約分母\\
+\oeis{066109}，\oeis{066110} & \filelink{results/prime_ratio.py}{prime\_ratio.py} & 素数 $P$ の証明書\\
+\oeis{066109} & \filelink{results/ratio/README.md}{ratio/search.cpp} & $1\le m\le 10^9$\\
+ & \filelink{results/ratio/finish.py}{finish.py} & 残った候補の判定\\
+\bottomrule
+\end{tabular*}
+\end{center}
+これらの計算には主定理の素数表を必要としない．第\ref{sec:density}節で用いた収束定理の形式化と，これらの有限計算の検証は別々に行える．
+
+\newpage
+\section*{付録\quad 整除予想の反例に用いた素数}
+\addcontentsline{toc}{section}{付録　整除予想の反例に用いた素数}
+第\ref{sec:other}節で用いた二つの整数を
+\[
+ N_4=4\cdot17^{31}\prod_{p\in P_4}p,\qquad
+ N_{12}=4\cdot137^{15}\prod_{p\in P_{12}}p
+\]
+とする．以下に各集合の元を行ごとに左から昇順に示す．
+\subsection*{集合 $P_{4}$（64 個）}
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.07}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}rrrr@{}}
+\toprule
+$3$ & $43$ & $563$ & $1283$\\
+$1619$ & $1907$ & $34019$ & $371843$\\
+$1368083$ & $1893779$ & $2018483$ & $4745603$\\
+$8868323$ & $9094403$ & $16430339$ & $25064147$\\
+$36030227$ & $181016723$ & $229613459$ & $352858547$\\
+$448394483$ & $706549667$ & $746178899$ & $965559923$\\
+$3411024083$ & $5252298803$ & $6104858003$ & $12061376147$\\
+$12098344547$ & $14125515347$ & $18035563523$ & $21014573123$\\
+$24319442627$ & $38317311203$ & $61463641619$ & $66157980947$\\
+$140381445539$ & $212476424099$ & $237402969443$ & $329181971939$\\
+$392897354099$ & $488613071747$ & $873032464883$ & $1012124874323$\\
+$1084792075427$ & $1099493779667$ & $2508252460067$ & $3069998826227$\\
+$3409191418307$ & $4445828069843$ & $6322051499747$ & $6567681902099$\\
+$7188731796899$ & $8219936043443$ & $15422012473619$ & $20055369979187$\\
+$20181385672307$ & $24838234576643$ & $44426801376899$ & $47883151781747$\\
+$74537897843699$ & $84444644819027$ & $95403048074339$ & $96508603661363$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\subsection*{集合 $P_{12}$（22 個）}
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.07}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}rrrr@{}}
+\toprule
+$223$ & $227$ & $563$ & $1907$\\
+$6563$ & $160163$ & $1777859$ & $34376723$\\
+$43956323$ & $96235523$ & $965559923$ & $2228546627$\\
+$13964122259$ & $22056071267$ & $34102838387$ & $75118308467$\\
+$120098456243$ & $1525436176163$ & $1954366777283$ & $3368652463523$\\
+$11500469555123$ & $14196008800979$ &  & \\
+\bottomrule
+\end{tabular*}
+\end{center}
+各数の素数性は試し割りで確かめられる．反例の検算では，大きな整数 $N_k$ 自身を改めて素因数分解する必要はない．
+
+\newpage
+\section*{残された問題}
+\addcontentsline{toc}{section}{残された問題}
+定理~\ref{thm:main} は，多数の原像をもつ値の存在を保証する．それでも，四乗和の一致する相異なる二数を実際に一組求めること，さらに \oeis{158915} の $a(4)$ を決めることは残されている．また，本稿の下界は固定した一つの $N$ から得たもので，四乗和の原像の大きさが上に有界かどうかも分からない．
+
+\section*{研究分担と生成 AI の利用}
+\addcontentsline{toc}{section}{研究分担と生成 AI の利用}
 magna が研究方針を定めた．本稿における $\sigma_4$ の非単射性の証明は，\mbox{GPT-6.3 Astra} を \mbox{Persistent モード} で用いた探索により得られた．計算，検算プログラムの実装とテスト，Lean~4 による形式化および本稿の執筆にも生成 AI を使用した．
 
+\begingroup
+\small
+\raggedright
+\phantomsection
+\addcontentsline{toc}{section}{参考文献}
 \input{references.tex}
+\endgroup
 \end{document}

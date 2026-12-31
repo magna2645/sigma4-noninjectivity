@@ -1,0 +1,20 @@
+eligible q = 106790
+core 194754273881, max u = 97552
+core 389508547762, max u = 48776
+core 11047398519097, max u = 1719
+core 22094797038194, max u = 859
+core 44231334895529, max u = 429
+core 88462669791058, max u = 214
+core 905824306333433, max u = 20
+core 1811648612666866, max u = 10
+cores passing two-adic and D tests = 6454850, 8
+prefix pairs = 1344154
+divisor candidates = 144199
+residue candidates = 2646775950
+1
+2
+3
+6
+249
+498
+18998774935414523

@@ -1,0 +1,71 @@
+% Japanese edition. The measure is 40 full-width characters.
+\documentclass[11pt,a4paper]{article}
+\usepackage[textwidth=420pt,textheight=658pt,top=32mm,headheight=16pt,
+            headsep=13pt,footskip=25pt,hcentering]{geometry}
+\usepackage{mathtools,amssymb,amsthm,booktabs}
+\usepackage[no-math]{fontspec}
+\usepackage[CJKmath=false]{xeCJK}
+\usepackage{tikz,fancyhdr}
+\setCJKmainfont[Scale=.959,BoldFont={Noto Serif CJK JP Bold},
+  ItalicFont={Noto Serif CJK JP}]{Noto Serif CJK JP}
+\setCJKsansfont[Scale=.959,BoldFont={Noto Sans CJK JP Bold}]{Noto Sans CJK JP}
+\setCJKmonofont[Scale=.959]{Noto Sans Mono CJK JP}
+\xeCJKsetup{PunctStyle=quanjiao,CJKecglue={\hskip .21em plus .07em minus .09em}}
+\setlength{\parindent}{10.5pt}
+\setlength{\parskip}{0pt plus .2pt}
+\renewcommand{\baselinestretch}{1.325}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{4pt plus 2pt minus 1pt}%
+  \setlength{\belowdisplayshortskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\jot}{5pt}}
+\setlength{\arraycolsep}{5pt}
+\setlength{\intextsep}{14pt plus 2pt minus 2pt}
+\clubpenalty=9000 \widowpenalty=9000 \displaywidowpenalty=9000
+\renewcommand{\proofname}{証明}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\tablename}{表}
+\renewcommand{\figurename}{図}
+\newtheoremstyle{jplain}{11pt plus 2pt minus 2pt}{7pt plus 2pt minus 1pt}
+  {\normalfont}{}{\sffamily\bfseries}{}{.85em}
+  {\thmname{#1}\thmnumber{\,#2}\thmnote{\mdseries\rmfamily\upshape（#3）}}
+\theoremstyle{jplain}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{corollary}[theorem]{系}
+\renewenvironment{proof}[1][\proofname]
+  {\par\pushQED{\qed}\normalfont\topsep=4pt plus 2pt minus 1pt
+   \trivlist\item[\hskip\labelsep{\bfseries #1}]\hskip .45em\ignorespaces}
+  {\popQED\endtrivlist}
+\renewcommand{\qedsymbol}{\ensuremath{\square}}
+\makeatletter
+\renewcommand{\@seccntformat}[1]{\csname the#1\endcsname\hskip .83em}
+\renewcommand\section{\@startsection{section}{1}{0pt}
+  {18pt plus 3pt minus 2pt}{9pt plus 1pt}{\normalfont\fontsize{14.8}{18}\selectfont\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}
+  {13pt plus 2pt minus 1pt}{4pt plus 1pt}{\normalfont\fontsize{11.6}{14}\selectfont\bfseries}}
+\renewcommand\@makecaption[2]{\vskip 5pt
+  \hbox to \linewidth{\hfil\small{\bfseries #1}\hskip .85em#2\hfil}\vskip 6pt}
+\renewcommand{\maketitle}{%
+  \thispagestyle{plain}%
+  \begingroup\centering
+    {\fontsize{18.5}{22}\selectfont\bfseries\@title\par}%
+    \vspace{9pt}{\fontsize{13.5}{15}\selectfont\@author\par}%
+    \vspace{3pt}{\small\@date\par}%
+  \endgroup\vspace{14pt}}
+\renewenvironment{abstract}
+  {\begingroup\small\leftskip=18pt\rightskip=18pt\parindent=0pt
+   \noindent{\bfseries 要\hspace{.45em}旨}\quad\ignorespaces}
+  {\par\endgroup}
+\makeatother
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\papername}
+\fancyhead[R]{\normalsize\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\newcommand{\heading}[1]{\par\addvspace{8pt}\noindent\textbf{#1}\quad\ignorespaces}
+\newcommand{\oeis}[1]{\href{https://oeis.org/A#1}{\textup{A#1}}}
+\newcommand{\filelink}[2]{\href{https://github.com/magna2645/sigma4-noninjectivity/blob/main/#1}{\texttt{#2}}}
+\author{magna}

@@ -1,28 +1,10 @@
-% Compile both manuscripts with XeLaTeX or Tectonic.
+% Shared notation. The two editions use separate class settings.
+\ifdefined\japanese
+  \input{layout-ja.tex}
+\else
 \documentclass[a4paper,11pt,reqno]{amsart}
 \usepackage[textwidth=148mm,textheight=231mm,headheight=15pt,headsep=16pt,footskip=25pt,centering]{geometry}
 \usepackage{mathtools,amssymb,booktabs}
-\ifdefined\japanese
-  \usepackage[no-math]{fontspec}
-  \usepackage[CJKmath=false]{xeCJK}
-  \setCJKmainfont[Scale=0.92,BoldFont={Noto Serif CJK JP Bold},ItalicFont={Noto Serif CJK JP},SmallCapsFont={Noto Serif CJK JP}]{Noto Serif CJK JP}
-  \setCJKmonofont[Scale=0.92]{Noto Sans Mono CJK JP}
-  \setCJKsansfont[Scale=0.92]{Noto Sans CJK JP}
-  \renewcommand{\abstractname}{要旨}
-  \renewcommand{\refname}{参考文献}
-  \renewcommand{\proofname}{証明}
-  \renewcommand{\tablename}{表}
-  \renewcommand{\keywordsname}{キーワード}
-  \renewcommand{\datename}{改訂}
-  \newtheoremstyle{jplain}{6pt plus 2pt minus 2pt}{6pt plus 2pt minus 2pt}{}{}{\bfseries}{.}{.65em}{}
-  \theoremstyle{jplain}
-  \newtheorem{theorem}{定理}[section]
-  \newtheorem{lemma}[theorem]{補題}
-  \newtheorem{proposition}[theorem]{命題}
-  \newtheorem{corollary}[theorem]{系}
-  \linespread{1.16}
-  \setlength{\parindent}{1em}
-\else
   \newtheorem{theorem}{Theorem}[section]
   \newtheorem{lemma}[theorem]{Lemma}
   \newtheorem{proposition}[theorem]{Proposition}
@@ -44,11 +26,13 @@
 \emergencystretch=1.25em
 \raggedbottom
 \allowdisplaybreaks[1]
+\ifdefined\japanese\else
 \author[magna]{magna}
 \subjclass[2020]{11A25}
 
 \makeatletter
 \renewcommand{\@settitle}{\begin{center}
-  \ifdefined\japanese\Large\else\large\fi
+  \large
   \bfseries\@title\par\end{center}}
 \makeatother
+\fi

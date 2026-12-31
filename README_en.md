@@ -1,6 +1,8 @@
 # The sum of fourth powers of divisors is not injective
 
-[日本語](README.md) · [研究成果一覧](results/overview-ja.md) · [All results](results/overview-en.md) · [Paper in English](paper/sigma4-en.pdf) · [日本語の論文](paper/sigma4-ja.pdf) · [Proof](proof/forest.md) · [Lean 4](lean/README.md)
+[日本語](README.md) · [研究成果一覧](results/overview-ja.md) · [Results in English](results/overview-en.md) · [Paper in English](paper/sigma4-en.pdf) · [日本語の論文](paper/sigma4-ja.pdf) · [Proof](proof/forest.md) · [Lean 4](lean/README.md)
+
+The [expanded Japanese paper](paper/sigma4-ja.pdf) also treats natural density and [related OEIS questions](results/oeis-ja.md), including the seventh term of A015762. The seven-page English paper covers the main theorem and its immediate consequences.
 
 **Can you recover a positive integer from the sum of the fourth powers of all its positive divisors?** Even if the input is odd and squarefree, the answer is no.
 
