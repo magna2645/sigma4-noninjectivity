@@ -1,0 +1,58 @@
+name: Lean 4 density and axiom audit
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/lean-density.yml'
+      - 'lean/lean-toolchain'
+      - 'lean/lakefile.toml'
+      - 'lean/lake-manifest.json'
+      - 'lean/S4Lean/*.lean'
+      - 'lean/DensityAudit.lean'
+      - 'lean/verify-density.sh'
+
+permissions:
+  contents: read
+
+jobs:
+  positive-density:
+    name: Prove convergence and 0 < d ≤ 1 without the finite certificate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+        working-directory: lean
+    steps:
+      - name: Check out the proof
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: lean
+      - name: Install elan 4.5.0
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl --fail --location --retry 3 --output elan.tar.gz \
+            https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz
+          echo '797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4  elan.tar.gz' | sha256sum --check
+          tar -xzf elan.tar.gz
+          ./elan-init -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Prepare Lean and the imported Mathlib modules
+        env:
+          MATHLIB_NO_CACHE_ON_UPDATE: "1"
+        run: |
+          git rev-parse HEAD
+          elan toolchain install "$(cat lean-toolchain)"
+          lean --version
+          lake update
+          mathlib=$(git -C .lake/packages/mathlib rev-parse HEAD)
+          echo "Mathlib $mathlib"
+          test "$mathlib" = f897ebcf72cd16f89ab4577d0c826cd14afaafc7 # v4.24.0
+          mapfile -t roots < <(awk '$1 == "import" && $2 ~ /^Mathlib[.]/ {print $2}' S4Lean/*.lean | sort -u)
+          test "${#roots[@]}" -gt 0
+          lake exe cache get "${roots[@]}"
+      - name: Compile the density proof and audit the three assertions
+        run: lake env bash verify-density.sh

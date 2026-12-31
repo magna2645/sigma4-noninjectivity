@@ -14,6 +14,8 @@ theorem not_injective :
 
 ## Density theorem
 
+[自然密度の検証記録と依存公理](../records/lean-density.md) · [Audit script](verify-density.sh)
+
 [GlobalDensity](S4Lean/GlobalDensity.lean) proves convergence and a positive limit for the proportion of inputs unique among all positive integers. [StrictDensity](S4Lean/StrictDensity.lean) uses non-injectivity to make the upper bound strict. See the [proof guide and build commands](../results/density-en.md) and [日本語の手順](../results/density-ja.md). The numerical density estimates in the research overview are separate.
 
 ## What is trusted

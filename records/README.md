@@ -2,6 +2,8 @@
 
 The [paper](../paper/sigma4-en.pdf) and [proof](../proof/forest.md) give the mathematics. These records separate the full verification using the supplied data, the earlier Lean execution and the earlier calculation for a different set of primes. Timings are incidental.
 
+[自然密度の検証記録と公理検査](lean-density.md) · [Lean 4 verification of non-injectivity](lean-final.txt) · [Density build instructions](../results/density-en.md)
+
 ## Theorem 1.1, revised manuscript of 31 December 2026
 
 The reruns of both main checkers agreed with the original integer results. The Python JSON differed only in CPU time. After running `bash verify.sh full`, run `python3 verification/many_values.py`. This [additional program](../verification/many_values.py) uses the full forest verification. It separately checks the prime labels by a sieve, then counts the degree classes and the isolated rows that introduce an odd prime for the first time among isolated rows. See the [recorded output](many-values.txt). The new count requires distinct exponent vectors to give distinct values, so primality of the labels matters here.
