@@ -1,6 +1,6 @@
 # The proof with 3,515,085 primes
 
-[日本語の証明（第2・3節）](../paper/sigma4-ja.pdf) · [English paper](../paper/sigma4-en.pdf) · [Data](../data/README.md) · [Verification](../records/README.md)
+[日本語の証明（第2〜4節）](../paper/sigma4-ja.pdf) · [English paper](../paper/sigma4-en.pdf) · [Data](../data/README.md) · [Verification](../records/README.md)
 
 The aim is to choose many different integers while giving their images under $\sigma_4$ few ways to vary. We give a proof here, including the exact rounding rules for the checkers.
 
@@ -79,3 +79,29 @@ $$
 $$
 
 Without the variance estimate the margin is still $11\,306\,606>0$. The [formal proof](../lean/README.md) uses this last positivity test for existence.
+
+## 5. Counting distinct values of high multiplicity
+
+[日本語の証明（命題2.2、命題3.2、系3.3、定理1.1の証明）](../paper/sigma4-ja.pdf) · [Additional verifier](../verification/many_values.py) · [Output](../records/many-values.txt)
+
+For the next argument the factors must be prime. The additional verifier checks every odd factor against a sieve. Run it with `python3 verification/many_values.py` after `bash verify.sh full`.
+
+For $x$ uniform on $\mathcal A$, let $M(x)$ count the members of $\mathcal A$ giving the same value as $x$. Since the probability of this value is $M(x)/|\mathcal A|$, we have
+
+$$
+\mathbb E\log_2 M=\log_2|\mathcal A|-H(X)\ge\log_2|\mathcal A|-\sum_q H(X_q)\ge93\,098+\frac{19}{256}.
+$$
+
+Here entropy is in bits. The estimates in Sections 3 and 4 bound the marginal entropies from above, since the expected negative log of any probability weight is at least the entropy.
+
+Fix one output. At each selected prime of odd degree $d=2k+1$, the $m_d$ possible choices of child bits given the parent are reduced to at most $\binom{2k}{k}$. Their sum is fixed by the exponent of that prime. The fraction remaining is at most $(d+1)/(2d)$, uniformly in the parent. For degrees $3,5,7,9,11$ the respective counts are $320\,750,44\,582,5\,190,894,184$. Multiplying the bounds leaves a fraction less than $2^{-225\,591}$.
+
+Now scan only the isolated rows, in order. In $474\,561$ rows some odd prime occurs for the first time in this scan. Assign all other bits. In reverse order the exponent of such a prime fixes the bit in its first row, since it does not occur in any earlier isolated row. This reduces the fraction by a further factor of $2^{-474\,561}$.
+
+Thus one output has probability below $2^{-700\,152}$. Since $|\mathcal A|<2^{2\,575\,434}$ we have $\log_2 M<1\,875\,282$. If $\rho$ is the probability that $M>2^{93\,098}$, then
+
+$$
+93\,098+\frac{19}{256}\le\mathbb E\log_2 M\le93\,098+(1\,875\,282-93\,098)\rho.
+$$
+
+Consequently $\rho>2^{-25}$, requiring more than $2^{700\,127}$ distinct outputs within this one set of divisors.

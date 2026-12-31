@@ -9,17 +9,24 @@ $$
 \exists\,a,b\in\mathbb Z_{>0},\quad a<b,\quad \sigma_4(a)=\sigma_4(b).
 $$
 
-The supplied data give a stronger computer-assisted result. **For some single value, there are more than $2^{93\,098}$ distinct odd squarefree inputs.** The proof counts possibilities. It does not exhibit a pair or determine the smallest input in [OEIS A158915](https://oeis.org/A158915).
+[Theorem 1.1](paper/sigma4-en.pdf) gives a quantitative result. Among the divisors of a single odd squarefree integer $N$, **more than $2^{700\,127}$ distinct values each have more than $2^{93\,098}$ preimages.**
+
+$$
+R_N(m)=\#\{n\mid N:\ \sigma_4(n)=m\},\qquad
+\#\{m\ge1:R_N(m)>2^{93\,098}\}>2^{700\,127}.
+$$
+
+The proof counts possibilities. It does not exhibit a pair or determine the smallest input in [OEIS A158915](https://oeis.org/A158915).
 
 To see the small examples before running the full check, try [examples.py](proof/examples.py) with `python3 proof/examples.py`. It uses only the Python standard library.
 
 ## How much extra information would identify the input?
 
-**Even the first and last 14,000 decimal digits, the total length, the divisor count and the sum of fourth powers together can leave more than $2^{84}$ possibilities.** The [short counting proof](results/consequences-en.md) starts from the theorem above.
+**Even the first and last 14,000 decimal digits, the total length, the divisor count and the sum of fourth powers together can leave more than $2^{100}$ possibilities.** The [short counting proof](results/consequences-en.md) starts from the theorem above.
 
 | Topic | Result |
 |---|---|
-| [Coprime pairs](results/consequences-en.md) | Over $2^{147\,555}$ pairs, including a pair with relative gap below $10^{-28\,025}$. |
+| [Coprime pairs](results/consequences-en.md) | Over $2^{147\,555}$ pairs, including a pair with relative gap below $10^{-28\,029}$. |
 | [Information preserved](results/recovery-en.md) | For squarefree inputs the output determines divisibility by 2, 3 and 5. |
 | [Globally unique inputs](results/density-en.md) | Their natural density $d$ exists and $0<d<1$. |
 | [Patterns](results/patterns-en.md) | Every observed finite pattern of multiplicities and ratios occurs with positive density. |
@@ -31,18 +38,21 @@ The [results overview](results/overview-en.md) separates the included proofs fro
 
 ## Verify the main result
 
-Start in the directory containing this README. Use 64-bit Linux on x86-64 with Bash, GNU coreutils, xz, a C++20 compiler (`g++`) and the GMP development headers and libraries. For the controls and the second implementation use Python 3.11 or newer. The first full run reconstructs the factors locally and can take several minutes. No account, remote data or search is needed.
+Start in the directory containing this README. Use 64-bit Linux on x86-64 with Bash, GNU coreutils, xz, a C++20 compiler (`g++`) and the GMP development headers and libraries. Use Python 3.11 or newer for the controls, the additional count and the second implementation. The first full run reconstructs the factors locally and can take several minutes. No account, remote data or search is needed.
 
 ```sh
 bash verify.sh smoke
 bash verify.sh full
+python3 verification/many_values.py
 ```
 
-The small controls test the checker. Only the full run proves the claim. Require exit status zero and the final line
+The first command runs small controls. The second proves the bound on a single multiplicity. It should end with
 
 ```text
 PROVED one value has more than 2^93098 preimages
 ```
+
+The last command uses the full check and verifies the additional counts and inequalities for the $2^{700\,127}$ bound on the number of distinct values. All three commands should exit with status zero.
 
 The [verification record](records/README.md) explains the intermediate integers. For a second calculation, run `bash verify.sh python`. The two implementations share the data and the row reconstruction. They check the row identities and count the allowed choices separately.
 
@@ -70,6 +80,6 @@ If $N$ has more divisors than $\sigma_4(N)$, two inputs must give the same outpu
 | [Lean 4](lean/README.md) | 3,515,085 | Non-injectivity using the bound without the variance estimate | Same input, formal proof and build instructions |
 | [Counting divisors](proof/divisors.md) | 8,060,573 | More than $2^{6902}$ preimages in a separate computation | Generator, checkers and earlier results. The second table must be regenerated |
 
-The [Lean theorem](lean/S4Lean/Final.lean) uses `native_decide` for the large finite calculation and trusts the Lean compiler. The formal statement covers existence. The numerical multiplicity bound is proved in [Sections 2–3 of the paper](paper/sigma4-en.pdf).
+The [Lean theorem](lean/S4Lean/Final.lean) uses `native_decide` for the large finite calculation and trusts the Lean compiler. The formal statement covers existence. The numerical multiplicity bound is proved in [Sections 2–4 of the paper](paper/sigma4-en.pdf).
 
 [Paper sources](paper/README.md) · [Data format](data/README.md) · [Regeneration](generation/README.md) · [References](references/README.md) · [Contributions and AI use](ACKNOWLEDGEMENTS.md) · [Citation](CITATION.cff)

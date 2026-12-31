@@ -4,7 +4,7 @@
 
 Suppose we know the decimal length of an integer, its first and last 14,000 digits, and its number of divisors. Does the sum of the fourth powers of its divisors then identify the integer?
 
-**More than $2^{84}$ integers can agree on all of this information.** They can all be odd and squarefree. We prove this first, then explore what else follows from the same finite table. The shared digits and a specific pair of inputs with equal values remain unknown.
+**More than $2^{100}$ integers can agree on all of this information.** They can all be odd and squarefree. We prove this first, then explore what else follows from the same finite table. The shared digits and a specific pair of inputs with equal values remain unknown.
 
 ## 1. Matching both ends of the decimal expansion
 
@@ -19,22 +19,37 @@ $$
 
 Here $v_2$ denotes the exponent of 2. All members therefore have the same number of prime factors and the same number of divisors.
 
-For every positive integer $n$ we have
+**A short interval for all the inputs.** Put $A=\min U$ and $B=\max U$. All the primes in the table are at least 11. The only possible divisors of $u\in U$ between 2 and 23 are therefore $11,13,17,19,23$. The remaining divisors above 23 are odd. Since $x^{-4}$ decreases,
 
 $$
-1\le\frac{\sigma_4(n)}{n^4}=\sum_{d\mid n}\frac1{d^4}
-\le 1+\sum_{d=2}^{\infty}\frac1{d^4}<2,
+\sum_{j\ge1}(23+2j)^{-4}\le\frac12\int_{23}^{\infty}x^{-4}\,dx=\frac1{6\cdot23^3}.
 $$
 
-where the last bound follows from $1/d^4<1/(d(d-1))$. In particular $\max U<2\min U$. Since $\max U\ge K$, every member has more than 28,000 digits and at most two decimal lengths occur.
-
-There are at most $10^{14\,000}$ possible prefixes of length 14,000. Oddness leaves at most $10^{14\,000}/2$ possible suffixes of that length. Including the total length gives at most $10^{28\,000}$ classes. Since
+Pairing each divisor with its complement gives
 
 $$
-K>2^{93\,098}>2^{84}\cdot10^{28\,000},
+\frac{\sigma_4(u)}{u^4}=\sum_{d\mid u}d^{-4}
+\le 1+\sum_{d\in\{11,13,17,19,23\}}d^{-4}+\frac1{6\cdot23^3}
+<1+\frac1{7000}<\left(1+\frac1{28\,000}\right)^4.
 $$
 
-one class has more than $2^{84}$ members.
+Since $B^4\le\sigma_4(B)=\sigma_4(A)$, this gives $B-A<A/28\,000$.
+
+**Counting the possible digits.** Let $h=14\,000$ and let $\ell$ be the number of decimal digits of $A$. We have $2A>B\ge K>2\cdot10^{2h}$, so the two blocks of $h$ digits are disjoint. For each $u\in U$ record
+
+$$
+\left\lfloor \frac{u}{10^{\ell-h}}\right\rfloor.
+$$
+
+This one integer determines both the length and the first $h$ digits of $u$. If it has $h$ digits, then $u$ has $\ell$ digits and the record is the prefix. If it has $h+1$ digits, then $u$ has $\ell+1$ digits and dropping the last digit of the record gives the prefix. These are the only possibilities since $B<2A$.
+
+Before rounding, the interval has length $(B-A)/10^{\ell-h}<10^h/28\,000$. Thus there are at most $\lfloor10^h/28\,000\rfloor+2$ records. Since $\gcd(u,10)=1$, the last digit is one of $1,3,7,9$, leaving at most $4\cdot10^{h-1}$ suffixes of length $h$. Now
+
+$$
+K>2^{93\,098}>2^{100}\left(\left\lfloor\frac{10^h}{28\,000}\right\rfloor+2\right)4\cdot10^{h-1}.
+$$
+
+By the pigeonhole principle, more than $2^{100}$ inputs have the same length, prefix and suffix. They already have the same divisor count and the same fourth-power divisor sum.
 
 **Infinitely many common values have this property.** Let $R$ be the product of all the primes in the table. They are all at least 11. For a sufficiently large multiple $L$ of Euler's totient $\varphi(R)$, we have $t=10^L+1\equiv 2\pmod R$. Thus $t$ is coprime to every member of the class. Multiplication by $t$ scales the values of $\sigma_4$ and $\tau$ by the same factors $\sigma_4(t)$ and $\tau(t)$ for every member. When $L$ exceeds the original decimal length, the decimal expansion of $tu$ consists of two copies of $u$ separated by zeros. The lengths and both ends still agree. The common values grow without bound as $L$ increases. The multiplied inputs need not be squarefree.
 
@@ -48,10 +63,10 @@ $$
 
 Both inputs exceed 1. Subtracting the contribution of the divisor 1 on each side gives two representations of one integer as sums of the same number of distinct fourth powers. The two sets of bases are disjoint.
 
-**Relative gap.** List $U$ in ascending order. The $K-1$ consecutive gaps sum to $\max U-\min U<\min U$. Choose the smallest gap and cancel the common factor of its endpoints. The ratio stays the same, so the resulting coprime pair satisfies
+**Relative gap.** List $U$ in ascending order. By Section 1, the $K-1$ consecutive gaps sum to less than $\min U/28\,000$. Choose the smallest gap and cancel the common factor of its endpoints. The ratio stays the same, so the resulting coprime pair satisfies
 
 $$
-0<\frac{b-a}{a}<\frac1{K-1}\le 2^{-93\,098}<10^{-28\,025}.
+0<\frac{b-a}{a}<\frac1{28\,000(K-1)}\le \frac1{28\,000\cdot 2^{93\,098}}<10^{-28\,029}.
 $$
 
 The absolute difference $b-a$ can still be large.
@@ -158,4 +173,4 @@ Applying this to $P$ and removing the empty product gives at least $2^{r-2s}-1=2
 
 ## Verification scope
 
-From the repository root, `python3 results/check.py` reads the two compressed tables of bases and exponents using only the standard library. It checks the hashes of the uncompressed files, row counts, number of small bases, number of distinct labels and integer inequalities above. Run `bash verify.sh full` separately to check primality, the row products and the main multiplicity bound. The deductions here are mathematical arguments beyond the [Lean 4 verification](../lean/README.md).
+From the repository root, `python3 results/check.py` reads the two compressed tables of bases and exponents using only the standard library. It checks the hashes of the uncompressed files, row counts, number of small bases, number of distinct labels and the exact rational and integer inequalities above. Run `bash verify.sh full` separately to check primality, the row products and the main multiplicity bound. The deductions here are mathematical arguments beyond the [Lean 4 verification](../lean/README.md).

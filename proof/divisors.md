@@ -1,6 +1,6 @@
 # A separate proof by counting divisors
 
-[日本語の解説（第1・4節）](../paper/sigma4-ja.pdf) · [Recipe](../generation/README.md) · [Previous results](../records/README.md)
+[日本語の論文（第1節の基本不等式）](../paper/sigma4-ja.pdf) · [Recipe](../generation/README.md) · [Previous results](../records/README.md)
 
 **Scope.** The two files of this larger example must be regenerated. The [main proof](forest.md) has its own complete data. Neither proof depends on the other.
 

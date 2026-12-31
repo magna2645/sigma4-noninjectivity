@@ -2,6 +2,14 @@
 
 The [paper](../paper/sigma4-en.pdf) and [proof](../proof/forest.md) give the mathematics. These records separate the full verification using the supplied data, the earlier Lean execution and the earlier calculation for a different set of primes. Timings are incidental.
 
+## Theorem 1.1, revised manuscript of 31 December 2026
+
+The reruns of both main checkers agreed with the original integer results. The Python JSON differed only in CPU time. After running `bash verify.sh full`, run `python3 verification/many_values.py`. This [additional program](../verification/many_values.py) uses the full forest verification. It separately checks the prime labels by a sieve, then counts the degree classes and the isolated rows that introduce an odd prime for the first time among isolated rows. See the [recorded output](many-values.txt). The new count requires distinct exponent vectors to give distinct values, so primality of the labels matters here.
+
+[Propositions 2.2 and 3.2](../paper/sigma4-en.pdf) bound the mean logarithmic multiplicity from below and the mass of a single value from above. The integer comparison $19\cdot 2^{25}>256(1\,875\,282-93\,098)$ puts more than $2^{-25}$ of the admissible inputs in fibers larger than $2^{93\,098}$. Each value has mass below $2^{-700\,152}$, giving more than $2^{700\,127}$ such values. The [checks for Section 5](../results/check.py) use exact integer and rational arithmetic.
+
+改訂稿では C++・Python の全件検算を改めて実施した。新しい[追加検算](many-values.txt)では、異なる指数ベクトルが異なる値を与えることを保証するため、全因子の素数性を確認する。さらに次数別の頂点数と、孤立行の中で新しい奇素因子が現れる行の数を調べる。第4節の計算により、固定した $N$ の約数の範囲で、$2^{93\,098}$ 個超の原像を持つ値が $2^{700\,127}$ 種類を超える。追加検算だけでは定理の検証は完結しない。Lean 4 の検証範囲は従来どおり非単射性である。
+
 ## Release checks on 31 December 2026
 
 The C++ and Python implementations both confirmed the integer margins 11,306,606 and 23,833,107. The Python result matches the earlier JSON after excluding CPU time. To distribute the selection table, we split its text into two equal line counts and compressed them separately. We compared the joined text byte for byte with the original and repeated the C++ check from the four distributed files. Both explicit divisibility examples, the prime quotient and the numerical comparisons for the corollaries passed. This release check did not rebuild Lean, repeat the one-sided search up to $10^{17}$ or regenerate the separate large tables in the [research overview](../results/overview-en.md).

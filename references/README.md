@@ -8,6 +8,9 @@
 5. Y. Miwa. [Equal sums of fourth powers of divisors](https://hexagonmath.org/pdf/2612.11545v1), Hexagon 2612.11545v1 (2026), Theorem 1. A related proof by cube sections for primes at most $4.2\cdot10^{12}$, giving over $2^{49\,959}$ odd squarefree preimages. The forest computation uses primes up to $39\,999\,865\,705\,853$.
 6. L. Becker, P. Ivanisvili, D. Krachun and J. Madrid. [Discrete Brunn–Minkowski Inequality for subsets of the cube](https://arxiv.org/abs/2404.04486v2), Theorem 1.4, equation (1.13). The two-set case gives the [coprime-pair count](../results/consequences-en.md). The paper credits Landau, Logan and Shepp and, independently, Brown, Keane, Moran and Pierce for the inequality.
 
+7. J. L. Massey. [On the entropy of integer-valued random variables](https://www.isiweb.ee.ethz.ch/archive/massey_pub/pdf/BI527.pdf). *Beijing International Workshop on Information Theory* (1988), C-1.1–C-1.4, equation (7). Used for the variance bound in Lemma 3.1.
+8. D. Hajela and P. Seymour. [Counting points in hypercubes and convolution measure algebras](https://doi.org/10.1007/BF02579363). *Combinatorica* **5** (1985), 205–214. The two-set inequality used in Corollary 5.1.
+
 [Related examples](../results/examples-en.md) address [A015762](https://oeis.org/A015762), [A015770](https://oeis.org/A015770) and [A066109](https://oeis.org/A066109).
 
 For the mathematical question, see also the [discussion on Mathematics Stack Exchange](https://math.stackexchange.com/questions/3781258). None of these links is needed to download the main input data.

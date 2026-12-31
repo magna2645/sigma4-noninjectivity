@@ -15,8 +15,9 @@ The count includes $n$ itself and places no upper limit on $m$.
 | Question | Result | Argument |
 |---|---|---|
 | How large can a single fiber be? | More than $2^{93\,098}$ distinct odd squarefree inputs give one value. | [Weighted counting](../proof/forest.md) |
-| Does knowing some digits help? | Over $2^{84}$ inputs can also share their first and last 14,000 digits, total length and number of divisors. | [Decimal classes](consequences-en.md) |
-| How many coprime pairs exist? | More than $2^{147\,555}$ unordered pairs. At least one has relative gap less than $10^{-28\,025}$. | [Differences and gaps](consequences-en.md) |
+| How many such values are there? | More than $2^{700\,127}$ distinct values even with inputs restricted to products of subsets of the same prime table. | [Theorem 1.1](../paper/sigma4-en.pdf) and [additional counts](../verification/many_values.py) |
+| Does knowing some digits help? | Over $2^{100}$ inputs can also share their first and last 14,000 digits, total length and number of divisors. | [Decimal classes](consequences-en.md) |
+| How many coprime pairs exist? | More than $2^{147\,555}$ unordered pairs. At least one has relative gap less than $10^{-28\,029}$. | [Differences and gaps](consequences-en.md) |
 | Can we prescribe the gcd? | Yes for any positive integer with at most 400,000 decimal digits. | [Cancellation](consequences-en.md) |
 | How about arithmetic progressions? | In every residue class for every modulus at most $10^{25\,000}$, infinitely many values have over $2^{1764}$ preimages in that class. | [Chinese remainder theorem](consequences-en.md) |
 | What information survives? | For squarefree $n$, the squarefree part of the output determines $\gcd(n,30)$. | [Three signs](recovery-en.md) |

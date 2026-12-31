@@ -1,0 +1,3 @@
+degrees [(2, 334413), (3, 320750), (4, 247785), (5, 44582), (6, 47203), (7, 5190), (8, 2831), (9, 894), (10, 436), (11, 184), (12, 106)]
+choice bits 2575434 isolated 1114875 first appearances 474561
+Given the main estimate: more than 2^700127 distinct values, each with more than 2^93098 preimages among divisors of N.

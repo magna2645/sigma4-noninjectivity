@@ -1,47 +1,54 @@
-\documentclass[11pt,a4paper]{article}
-\usepackage[margin=24mm,top=24mm,bottom=24mm,headheight=15pt,headsep=9mm,footskip=12mm]{geometry}
-\usepackage{fontspec}
-\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr}
-\setmainfont{Liberation Serif}
-\setsansfont{Noto Sans}
-\setmonofont[Scale=0.86]{DejaVu Sans Mono}
+% Compile both manuscripts with XeLaTeX or Tectonic.
+\documentclass[a4paper,11pt,reqno]{amsart}
+\usepackage[textwidth=148mm,textheight=231mm,headheight=15pt,headsep=16pt,footskip=25pt,centering]{geometry}
+\usepackage{mathtools,amssymb,booktabs}
 \ifdefined\japanese
-  \usepackage{xeCJK}
-  \setCJKmainfont[Scale=0.915]{Noto Serif CJK JP}
-  \setCJKsansfont[Scale=0.915]{Noto Sans CJK JP}
+  \usepackage[no-math]{fontspec}
+  \usepackage[CJKmath=false]{xeCJK}
+  \setCJKmainfont[Scale=0.92,BoldFont={Noto Serif CJK JP Bold},ItalicFont={Noto Serif CJK JP},SmallCapsFont={Noto Serif CJK JP}]{Noto Serif CJK JP}
+  \setCJKmonofont[Scale=0.92]{Noto Sans Mono CJK JP}
+  \setCJKsansfont[Scale=0.92]{Noto Sans CJK JP}
+  \renewcommand{\abstractname}{要旨}
+  \renewcommand{\refname}{参考文献}
+  \renewcommand{\proofname}{証明}
+  \renewcommand{\tablename}{表}
+  \renewcommand{\keywordsname}{キーワード}
+  \renewcommand{\datename}{改訂}
+  \newtheoremstyle{jplain}{6pt plus 2pt minus 2pt}{6pt plus 2pt minus 2pt}{}{}{\bfseries}{.}{.65em}{}
+  \theoremstyle{jplain}
+  \newtheorem{theorem}{定理}[section]
+  \newtheorem{lemma}[theorem]{補題}
+  \newtheorem{proposition}[theorem]{命題}
+  \newtheorem{corollary}[theorem]{系}
+  \linespread{1.16}
+  \setlength{\parindent}{1em}
+\else
+  \newtheorem{theorem}{Theorem}[section]
+  \newtheorem{lemma}[theorem]{Lemma}
+  \newtheorem{proposition}[theorem]{Proposition}
+  \newtheorem{corollary}[theorem]{Corollary}
 \fi
-\definecolor{ink}{HTML}{152839}
-\definecolor{ocean}{HTML}{075E60}
-\definecolor{slate}{HTML}{435869}
-\usepackage[unicode,colorlinks=true,urlcolor=ocean,linkcolor=ocean,citecolor=ocean]{hyperref}
-\hypersetup{pdfauthor={magna},pdftitle={\papername},pdfsubject={Number theory. A computer-assisted proof.}}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{4.2pt}
-\setlength{\tabcolsep}{6pt}
-\setlength{\abovedisplayskip}{6pt}
-\setlength{\belowdisplayskip}{6pt}
-\setlength{\abovedisplayshortskip}{3pt}
-\setlength{\belowdisplayshortskip}{5pt}
-\newcommand{\meta}[1]{{\sffamily\fontsize{8.6}{11}\selectfont\color{slate}#1}}
-\pagestyle{fancy}\fancyhf{}
-\fancyhead[L]{\meta{magna\hspace{8pt}/\hspace{8pt}NUMBER THEORY}}
-\fancyhead[R]{\meta{\shortname}}
-\fancyfoot[L]{\meta{RESEARCH NOTE\hspace{8pt}/\hspace{8pt}2026.12.31}}
-\fancyfoot[R]{\meta{\thepage\hspace{4pt}/\hspace{4pt}4}}
-\renewcommand{\headrulewidth}{0.4pt}
-\renewcommand{\headrule}{\hbox to\headwidth{\color{slate}\leaders\hrule height 0.4pt\hfill}}
-\newcommand{\heading}[2]{\par\vspace{3pt}{\sffamily\bfseries\fontsize{15}{20}\selectfont\textcolor{ocean}{#1}\hspace{10pt}#2\par}\vspace{1pt}}
-\newcommand{\lead}[1]{\par\vspace{3pt}{\sffamily\bfseries\color{ocean}#1}\hspace{0.55em}\ignorespaces}
-\newcommand{\starttitle}[1]{{\sffamily\bfseries\fontsize{21}{26}\selectfont #1\par}\vspace{2pt}
-{\sffamily\color{ocean}\normalsize magna\hspace{12pt}\meta{\dateline}\par}\vspace{5pt}}
-\newcommand{\bbN}{\mathbb{N}}
-\newcommand{\bits}{\operatorname{bits}}
-\newcommand{\E}{\mathbb{E}}
-\newcommand{\Var}{\operatorname{Var}}
-\newcommand{\lgx}{\log_2}
-\newcommand{\src}[2]{\par\hangindent=1.65em\hangafter=1\noindent\makebox[1.65em][l]{\textcolor{ocean}{[#1]}}#2\par}
-\emergencystretch=1.4em
+\usepackage[unicode,hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{pdfauthor={magna},pdftitle={\papername},pdfsubject={MSC 2020: 11A25}}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\Var}{Var}
+\newcommand{\A}{\mathcal A}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Qset}{\mathcal Q}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\repo}{\href{https://github.com/magna2645/sigma4-noninjectivity/tree/e212be009f8a6072a1358c83c54732273df45a6a}{\texttt{e212be0}}}
+\emergencystretch=1.25em
 \raggedbottom
-\begin{document}
-\color{ink}
-\ifdefined\japanese\fontsize{11.15}{18.3}\selectfont\else\fontsize{11.55}{15.3}\selectfont\fi
+\allowdisplaybreaks[1]
+\author[magna]{magna}
+\subjclass[2020]{11A25}
+
+\makeatletter
+\renewcommand{\@settitle}{\begin{center}
+  \ifdefined\japanese\Large\else\large\fi
+  \bfseries\@title\par\end{center}}
+\makeatother

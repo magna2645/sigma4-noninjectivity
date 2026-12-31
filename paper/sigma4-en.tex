@@ -1,119 +1,291 @@
-\def\papername{On the Non-injectivity of the Sum of Fourth Powers of Divisors}
-\def\shortname{The sum of fourth powers of divisors}
-\def\dateline{Revised 31 December 2026}
+\def\papername{On the non-injectivity of the sum of fourth powers of divisors}
 \input{layout.tex}
-\starttitle{On the Non-injectivity of the Sum\\of Fourth Powers of Divisors}
-Can one recover a positive integer from the sum of the fourth powers of its divisors? Write
-\[
- \sigma_k(n)=\sum_{d\mid n}d^k,\qquad \tau(n)=\sum_{d\mid n}1,
-\]
-where the sums run over the positive divisors of $n$, including $n$ itself. For squares,
-$\sigma_2(6)=1+4+9+36=50=\sigma_2(7)$. For cubes, $\sigma_3(184926)=\sigma_3(194315)$ [1]. For fourth powers we prove the following result without identifying a single pair of inputs.
+\title[The sum of fourth powers of divisors]{\papername}
+\date{December 31, 2026}
+\keywords{Divisor sums, multiplicative functions, entropy, computer-assisted proof}
+\begin{document}
+\begin{abstract}
+Let $\sigma_4(n)$ be the sum of the fourth powers of the positive divisors of $n$. We exhibit an odd squarefree integer $N$ for which more than $2^{700\,127}$ distinct integers $m$ each have more than $2^{93\,098}$ representations as $\sigma_4(n)$ with $n\mid N$. We restrict the prime divisors of $n$ by imposing central counts on a forest in the incidence graph of the factorizations of $p^4+1$, $p\mid N$. Bounds for the mean and the maximum of the logarithmic multiplicity then give the result. The finite part of the proof uses $3\,515\,085$ primes and integer arithmetic.
+\end{abstract}
+\maketitle
 
-\lead{Theorem}For some positive integer $M$, more than $2^{93\,098}$ odd squarefree positive integers $n$ satisfy $\sigma_4(n)=M$. In particular, $\sigma_4$ is not injective on the positive integers.
-
-\lead{Corollary}There are coprime, distinct, odd squarefree integers $a,b>1$ with $\sigma_4(a)=\sigma_4(b)$. Indeed, divide two of the inputs by their greatest common divisor. Squarefreeness and multiplicativity allow the common factor in the outputs to be cancelled. Neither remaining input can be 1 since $\sigma_4(n)>1$ for $n>1$. Taking $t=1+kab$ for $k=0,1,\ldots$ now gives infinitely many pairs $(at,bt)$ with equal outputs.
-
-\heading{1}{Counting divisors}
-Let $N$ be the product of $r$ distinct odd primes $p_1,\ldots,p_r$. For every divisor $n$ of $N$, squarefreeness gives
+\section{Introduction}
+For $k\ge 0$ an integer and $n\ge 1$, put $\sigma_k(n)=\sum_{d\mid n}d^k$. Noe \cite{noe} asks whether
 \[
- \sigma_4(n)=\prod_{p_i\mid n}(p_i^4+1)\quad\Bigm|\quad
- \prod_{i=1}^{r}(p_i^4+1)=\sigma_4(N).
+ a(k)=\min\{u\in\mathbb Z_{>0}:\ \exists\,v\in\mathbb Z_{>0},\ v>u,\ \sigma_k(u)=\sigma_k(v)\}
 \]
-There are $2^r$ inputs, and every output is a divisor of $\sigma_4(N)$. If $K$ denotes the largest number of these inputs sharing a single output, the pigeonhole principle gives
-\[
- K\ge\frac{\tau(N)}{\tau(\sigma_4(N))}=\frac{2^r}{\tau(\sigma_4(N))}.
-\]
-\lead{A small example for the ordinary divisor sum}Take $N=3\cdot7\cdot31\cdot127\cdot8191$. Each prime is one less than a power of 2. The 32 divisors of $N$ have ordinary divisor sums among the 31 powers $2^0,\ldots,2^{30}$, since $\sigma_1(N)=2^{2+3+5+7+13}$. A repetition is forced. In fact $\sigma_1(3\cdot7)=\sigma_1(31)=32$.
+exists for every $k$. For example, $\sigma_2(6)=\sigma_2(7)=50$, and for $k=3$ the integers $184926$ and $194315$ have the same image. We consider $k=4$.
 
-For fourth powers a single $N$ satisfying $\tau(\sigma_4(N))<2^r$ suffices. A separate computation with $r=8\,060\,573$ gave $\tau(\sigma_4(N))<2^{8\,053\,671}$, hence $K>2^{6\,902}$. Reproducing that computation requires generating a second table of primes (Section 4).
+For squarefree $N$, write
+\[
+ R_N(m)=\#\{n\mid N:\ \sigma_4(n)=m\}.
+\]
+A single pair of equal values yields infinitely many pairs by adjoining a common prime factor. We ask how many values can have high multiplicity when all the prime factors available to the inputs are fixed in advance.
 
-We prove the theorem using the supplied table of $3\,515\,085$ primes. We restrict the inputs so that certain factors occur in the chosen rows close to half as often as they occur in the entire table. We then exploit the unequal frequencies of the remaining counts.
+\begin{theorem}\label{thm:main}
+There is a product $N$ of $3\,515\,085$ distinct primes in the interval $[11,39\,999\,865\,705\,853]$ such that
+\begin{equation}\label{eq:main}
+ \#\{m\ge 1:R_N(m)>2^{93\,098}\}>2^{700\,127}.
+\end{equation}
+Every prime divisor of $\sigma_4(N)$ is at most $2\cdot10^8$.
+\end{theorem}
 
-\newpage
-\heading{2}{Counting inputs and weighting outputs}
-Write $p_i^4+1$ as a product of integers greater than 1 and list the factors in row $i$, with repetitions. Set $x_i=1$ if row $i$ is chosen and $x_i=0$ otherwise. Write $d_q$ for the total number of occurrences of a label $q$ and $X_q$ for its count in the chosen rows. Then
-\[
- n=\prod_i p_i^{x_i},\qquad \sigma_4(n)=\prod_q q^{X_q}.
-\]
-Distinct bit strings give distinct inputs. Equal count vectors give equal outputs. This implication holds even if some labels are composite.
+In particular $\sigma_4$ fails to be injective even on odd squarefree integers, and $a(4)$ exists. The argument neither identifies a pair nor determines $a(4)$.
 
-\lead{Restricting the choices}Fix a set $J$ of labels. For every $q\in J$ require that its $d=d_q$ occurrences lie in distinct rows. Form a bipartite graph on the rows and the labels in $J$, with an edge for each such occurrence. Choose $J$ so that the graph is a forest. For each $q\in J$ impose the restriction on the left and use the notation on the right.
-\[
- X_q\in\{\lfloor d/2\rfloor,\lceil d/2\rceil\},\qquad
- b_d=1+(d\bmod 2),\qquad m_d=\binom d{\lfloor d/2\rfloor}.
-\]
-\lead{Example}Consider just three rows, with $J=\{17,41\}$.
-\[
- 3^4+1=2\cdot41,\qquad 331^4+1=2\cdot17\cdot41\cdot8\,610\,913,\qquad
- 19^4+1=2\cdot17\cdot3\,833.
-\]
-Each selected label must occur once. Choosing the middle row excludes both outer rows. Omitting it forces both of them. Thus only $(0,1,0)$ and $(1,0,1)$ are allowed. Other labels still distinguish these two outputs.
+By multiplicativity, $\sigma_4(n)=\prod_{p\mid n}(p^4+1)$ divides $\sigma_4(N)$ whenever $n\mid N$. Writing $\tau=\sigma_0$, we thus have
+\begin{equation}\label{eq:basic}
+ \max_m R_N(m)\ \ge\ \frac{\tau(N)}{\tau(\sigma_4(N))}.
+\end{equation}
+For the integer $N$ of Section~\ref{sec:calculation}, $\tau(\sigma_4(N))$ has bit length $4\,786\,790$. Thus the denominator exceeds $\tau(N)=2^{3\,515\,085}$ and the estimate alone gives no collision.
 
-\lead{Counting}Root each tree at a row. When a label is reached from its parent row, exactly one incident bit has been fixed. Complementation pairs the $b_dm_d$ patterns, leaving half of them compatible with the parent bit. The forest has $r-\sum_{q\in J}(d_q-1)$ roots, including isolated rows. Thus the set $\mathcal A$ of admissible inputs has size
-\[
- |\mathcal A|=2^r\prod_{q\in J}\frac{b_{d_q}m_{d_q}}{2^{d_q}}.
-\]
+For the ordinary divisor sum, Pollack and Pomerance \cite[pp.~23--24]{pp} count products of subsets of primes $p$ for which $p+1$ is smooth. In the present problem a prime dividing many of the $p^4+1$ typically occurs in a subproduct with an exponent near the middle of its range. The denominator in \eqref{eq:basic} counts the extreme exponents on the same footing as the central ones.
 
-\lead{A weighted pigeonhole argument}Choose uniformly from $\mathcal A$. For each label let $w_q$ be a probability distribution giving positive weight to every count that occurs. The weights $W(X)=\prod_q w_q(X_q)$ sum to one over the product space of counts. At most $K$ inputs yield any one vector. The arithmetic--geometric mean inequality gives
-\[
- K\ge\sum_{x\in\mathcal A} W(X(x))
- \ge |\mathcal A|\,2^{-\sum_q L_q},\qquad L_q=\E[-\lgx w_q(X_q)].
-\]
-No independence between different labels is assumed. For $q\in J$ use uniform weights on the $b_d$ allowed counts. The factors $b_d$ cancel, giving
-\[
- \lgx K\ge r-\sum_{q\in J}(d_q-\lgx m_{d_q})-\sum_{q\notin J}L_q. \tag{1}
-\]
+A preprint contributed by Miwa \cite[Theorem~1]{miwa} also establishes non-injectivity. It uses Vaaler's theorem on sections of the cube and primes up to $4.2\cdot10^{12}$ to obtain more than $2^{49\,959}$ preimages of one value. We use a larger prime range and estimate the distribution of the exponents directly. The key to \eqref{eq:main} is to bound the logarithm of the multiplicity from below on average over inputs and from above for each individual value.
 
-\newpage
-\heading{3}{Upper bounds and integer arithmetic}
-For $q\notin J$ write $d=d_q$. Uniform weights on $0,\ldots,d$ give $L_q=\lgx(d+1)$. Under the uniform distribution on $\mathcal A$ the choices on distinct trees are independent. Complementing all the bits of any tree shows that each row is chosen with probability $1/2$. If the $d$ occurrences lie in distinct trees, $X_q$ is binomial. Taking its law for $w_q$ and writing $a_j=\binom dj$ gives
+\section{Restricting exponents on a forest}\label{sec:forest}
+All logarithms have base $2$. Let $N$ be the product of distinct odd primes $p_1<\cdots<p_r$, and let $\Qset$ consist of the prime divisors of $\sigma_4(N)$. For $q\in\Qset$ put
 \[
- L_q=d-2^{-d}\sum_{j=0}^d a_j\lgx a_j.
+ a_{iq}=v_q(p_i^4+1),\qquad d_q=\sum_{i=1}^r a_{iq},\qquad
+ X_q(x)=\sum_{i=1}^r a_{iq}x_i .
 \]
-\lead{Repeated occurrences in a tree}Let $u_c$ count occurrences in tree $c$ and put $Q=\sum_c u_c^2$. The contribution of tree $c$ lies in $[0,u_c]$. Bounding its variance by the mean squared deviation from the midpoint and summing gives $\Var(X_q)\le Q/4$. With the law of $X_q$ as the weight, $L_q$ is its entropy. If $U$ is independent uniform noise on $[-1/2,1/2]$, the density of $X_q+U$ equals the corresponding point probability on each unit interval. Its differential entropy thus equals $L_q$, so
-\[
- L_q\le \tfrac12\lgx\!\left(2\pi\mathrm e\,(\Var(X_q)+1/12)\right)
- \le \tfrac12\lgx\frac{57(3Q+1)}{40}.
-\]
-Indeed, let $f$ be this density and $g$ the Gaussian density with the same mean and variance. Concavity gives $\int f\lgx(g/f)\le0$. Evaluating $-\int f\lgx g$ gives the first bound, and $2\pi\mathrm e<17.1$ gives the second.
+Here $v_q$ denotes the $q$-adic valuation. For $x\in\{0,1\}^r$ we have
+\begin{equation}\label{eq:encode}
+ n(x)=\prod_{i=1}^r p_i^{x_i},\qquad
+ Y(x)=\sigma_4(n(x))=\prod_{q\in\Qset}q^{X_q(x)}.
+\end{equation}
+The map $x\mapsto n(x)$ is a bijection onto the divisors of $N$. Since $p_i^4\equiv1\pmod{16}$, we have $a_{i2}=1$.
 
-\lead{Integer upper bounds}Set $s=256$. Multiply each subtracted term in (1) by $s$. For $q\in J$ bound it above by $sd-\lfloor\lgx(m_d^s)\rfloor$. For the other labels put
-\begin{gather*}
- C_U=\lceil\lgx (d+1)^s\rceil,\quad
- C_B=sd-\left\lfloor 2^{-d}\sum_{j=0}^d a_j\lfloor\lgx(a_j^s)\rfloor\right\rfloor,\\[-1pt]
- C_V=\min\{k\ge0:2^{2k}40^s\ge[57(3Q+1)]^s,\ k\in\mathbb Z\}.
-\end{gather*}
-Use $\min(C_U,C_B)$ if $2\le d\le192$ and $Q=d$, and $\min(C_U,C_V)$ otherwise. Integer bit lengths suffice for the floors and ceilings. The basic column uses $C_U$ in place of $\min(C_U,C_V)$.
-\begin{center}\small
-\begin{tabular}{@{}lrrr@{}}\toprule
-Class & Labels & Basic & With variance\\\midrule
-Central counts & 1,004,374 & 336,145,982 & 336,145,982\\
-Binomial & 734,317 & 518,836,248 & 518,836,248\\
-Other (including 2) & 15,689 & 33,572,924 & 21,046,423\\\midrule
-Total & 1,754,380 & 888,555,154 & 876,028,653\\\bottomrule
+Choose $J\subseteq\Qset\setminus\{2\}$ so that $d_q\ge 2$ and $a_{iq}\in\{0,1\}$ for all $q\in J$ and all $i$. Form the bipartite graph $G$ on the rows $i$ and the primes $q\in J$ by joining $i$ to $q$ precisely when $a_{iq}=1$. We require that $G$ be a forest and count each isolated row as a component.
+
+Write $I_d=\{\lfloor d/2\rfloor,\lceil d/2\rceil\}$, $b_d=|I_d|$ and $m_d=\binom{d}{\lfloor d/2\rfloor}$. We restrict attention to the divisors indexed by
+\[
+ \A=\{x\in\{0,1\}^r:X_q(x)\in I_{d_q}\ \quad(q\in J)\}.
+\]
+For example, take the three rows for $3,331,19$ in that order and $J=\{41,17\}$. The two columns are $(1,1,0)^{\mathsf T}$ and $(0,1,1)^{\mathsf T}$. The conditions reduce to $x_1+x_2=x_2+x_3=1$, so the middle bit determines both endpoints.
+
+\begin{lemma}\label{lem:count}
+The number of admissible choices is
+\begin{equation}\label{eq:choices}
+ |\A|=2^r\prod_{q\in J}\frac{b_{d_q}m_{d_q}}{2^{d_q}}.
+\end{equation}
+Under the uniform law on $\A$ the vectors of bits in different components are independent, and every bit has probability $1/2$ of being set.
+\end{lemma}
+\begin{proof}
+Root each tree at a row. Assign the root bits and traverse the trees outwards. At a prime vertex of degree $d$ only the parent bit has been assigned. Of the $b_dm_d$ assignments with sum in $I_d$, exactly half have either prescribed parent bit, by complementation. Hence there are $b_dm_d/2$ choices for the children, irrespective of the parent. The number of roots is $r-\sum_{q\in J}(d_q-1)$. Two choices per root now give \eqref{eq:choices}. The admissible set is a Cartesian product over the components, and complementation within any component preserves it.
+\end{proof}
+
+\subsection{Mean logarithmic multiplicity}
+Take $x$ uniformly from $\A$. Write $X=(X_q)_{q\in\Qset}$ and put
+\[
+ M(x)=\#\{z\in\A:Y(z)=Y(x)\}.
+\]
+For a discrete variable $Z$ let $H(Z)=-\sum_z\Pr(Z=z)\log\Pr(Z=z)$, summing over its support.
+\begin{proposition}\label{prop:mean}
+The mean logarithmic multiplicity satisfies
+\begin{equation}\label{eq:mean}
+ \E\log M(x)\ \ge\
+ r-\sum_{q\in J}(d_q-\log m_{d_q})-\sum_{q\notin J}H(X_q).
+\end{equation}
+\end{proposition}
+\begin{proof}
+The probability mass of $Y$ at $Y(x)$ is $M(x)/|\A|$. By unique factorization and subadditivity of entropy,
+\[
+ \E\log M(x)=\log|\A|-H(Y)=\log|\A|-H(X)
+ \ \ge\ \log|\A|-\sum_{q\in\Qset}H(X_q).
+\]
+Indeed, if $P$ is the joint law of $X$ and $W$ the product of its marginals, concavity gives $\E\log(W(X)/P(X))\le\log\sum_{P(z)>0}W(z)\le0$. For $q\in J$, the bound $H(X_q)\le\log b_{d_q}$ cancels the corresponding term in \eqref{eq:choices}.
+\end{proof}
+
+\section{Entropy of the exponents and a bound for each fiber}\label{sec:bounds}
+Fix $q\notin J$. For each component $C$ of $G$ count occurrences of $q$ in its rows with multiplicity, setting
+\[
+ u_{qC}=\sum_{i\in C}a_{iq},\qquad Q_q=\sum_C u_{qC}^2 .
+\]
+In particular, $Q_2$ is the sum of the squared component sizes, counting row vertices only.
+
+\begin{lemma}\label{lem:variance}
+With $d=d_q$ and $Q=Q_q$ we have
+\begin{equation}\label{eq:variance}
+ H(X_q)\le\min\left\{\log(d+1),\
+ \frac12\log\frac{57(3Q+1)}{40}\right\}.
+\end{equation}
+If $Q=d$, then, with $a_j=\binom dj$,
+\begin{equation}\label{eq:bin}
+ H(X_q)=d-2^{-d}\sum_{j=0}^d a_j\log a_j .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The range of $X_q$ lies in $\{0,\ldots,d\}$. Its contribution from $C$ lies in $[0,u_{qC}]$, so its variance is at most the mean square deviation from the midpoint of that interval. Independence across components in Lemma~\ref{lem:count} gives $\Var X_q\le Q/4$.
+
+We apply the estimate of Massey \cite[(7)]{massey}. To see it directly, add an independent uniform variable $U$ on $[-1/2,1/2]$. The density $f$ of $X_q+U$ equals the corresponding probability on each unit interval. If $g$ is the Gaussian density with the same mean and variance, then $\int f\log(g/f)\le0$, whence
+\[
+ H(X_q)=-\int f\log f\le-\int f\log g
+ =\frac12\log\bigl(2\pi\mathrm e\,(\Var X_q+1/12)\bigr).
+\]
+The inequality $2\pi\mathrm e<17.1$ gives \eqref{eq:variance}. Finally, if $Q-d=\sum_C u_{qC}(u_{qC}-1)=0$, all occurrences lie in distinct components. Thus $X_q$ has law $\mathrm{Bin}(d,1/2)$, which gives \eqref{eq:bin}.
+\end{proof}
+
+\subsection{The fraction of choices giving one value}
+Scan the isolated rows in increasing order of their indices. Count a row if some odd prime divisor of $p_i^4+1$ has not occurred in any earlier isolated row. Let $t$ be the number of rows counted, and let $N_d$ be the number of vertices of $J$ of degree $d$.
+
+\begin{proposition}\label{prop:upper}
+For every $x\in\A$,
+\begin{equation}\label{eq:upper}
+ \frac{M(x)}{|\A|}\ \le\ 2^{-t}
+ \prod_{\substack{d\ge3\\ d\ {\rm odd}}}
+       \left(\frac{d+1}{2d}\right)^{N_d}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Fix $Y$. By \eqref{eq:encode} every exponent $X_q=v_q(Y)$ is prescribed. First assign the nonisolated rows in the order used in Lemma~\ref{lem:count}. At a vertex of degree $d=2k+1$ there were $m_d$ choices for the children given the parent. Prescribing $X_q$ fixes the sum of the child bits, leaving at most $\binom{2k}{k}$ choices. The ratio is
+\[
+ \binom{2k}{k}\bigg/\binom{2k+1}{k}=\frac{k+1}{2k+1}=\frac{d+1}{2d}.
+\]
+This bound is uniform in the parent bit, so the bounds on the numbers of extensions multiply.
+
+Now fix all isolated rows except the $t$ counted ones. Visit the counted rows in reverse order. For row $i$ choose a prime $q_i$ that justified counting it. In $X_{q_i}=\sum_j a_{jq_i}x_j$, the only unassigned bit with a positive coefficient is $x_i$. It has at most one possible value. All isolated bits were free in $\A$, giving the additional factor $2^{-t}$.
+\end{proof}
+
+\begin{corollary}\label{cor:tail}
+If $\E\log M\ge h+\delta$, $M(x)\le 2^L$ and $M(x)/|\A|\le 2^{-D}$, where $\delta>0$, then
+\begin{equation}\label{eq:tail}
+ \#\{m:R_N(m)>2^h\}\ \ge\ 2^D\frac{\delta}{L-h}.
+\end{equation}
+\end{corollary}
+\begin{proof}
+With $\rho=\Pr(M>2^h)$ we have $h+\delta\le(1-\rho)h+\rho L$. Each value accounts for probability at most $2^{-D}$ and $R_N(Y(x))\ge M(x)$.
+\end{proof}
+
+\section{The finite calculation and proof of the theorem}\label{sec:calculation}
+\subsection{Integer bounds}
+Multiply the right side of \eqref{eq:mean} by $s=256$ and round each subtracted term upwards. For $d=d_q$, $Q=Q_q$ and $a_j=\binom dj$ define
+\begin{equation}\label{eq:integer}
+\begin{aligned}
+ C_J(d)&=sd-\floor{\log(m_d^s)},\\
+ C_U(d)&=\ceil{\log((d+1)^s)},\\
+ C_B(d)&=sd-\floor{2^{-d}\sum_{j=0}^d a_j\floor{\log(a_j^s)}},\\
+ C_V(Q)&=\min\{k\in\Z_{\ge0}:2^{2k}40^s\ge [57(3Q+1)]^s\}.
+\end{aligned}
+\end{equation}
+Use $C_J$ for $q\in J$. For $q\notin J$ use $\min(C_U,C_B)$ if $2\le d\le192$ and $Q=d$, and $\min(C_U,C_V)$ otherwise. Lemma~\ref{lem:variance} justifies both choices. The minus sign before the sum in $C_B$ makes the inner rounding conservative. The cutoff $192$ limits the cost of the binomial calculation. For an integer $z>0$, $\lfloor\log z\rfloor$ is the bit length of $z$ minus one, and $\lceil\log z\rceil$ is the bit length of $z-1$, with zero assigned bit length zero.
+
+\subsection{Verification of the finite data}
+The primes and $J$ are specified by four compressed files in \texttt{data/} at revision \repo. We selected the bases from candidates $p$ for which every prime divisor of $p^4+1$ is at most $2\cdot10^8$. Verification depends only on the supplied rows and supports. The search need not be exhaustive.
+
+\begin{proposition}\label{prop:data}
+The $r=3\,515\,085$ bases are distinct primes in the interval of Theorem~\ref{thm:main}, and $\max\Qset\le 2\cdot10^8$. The specified set $J$ satisfies the hypotheses of Section~\ref{sec:forest}. The sums of the bounds in \eqref{eq:integer} are given in Table~\ref{tab:cost}. In addition,
+\begin{align}
+ 2^{2\,575\,433}\le|\A|&<2^{2\,575\,434},\qquad t=474\,561,\label{eq:extra}\\
+ (N_3,N_5,N_7,N_9,N_{11})&=(320\,750,44\,582,5\,190,894,184).\notag
+\end{align}
+For $d>12$ we have $N_d=0$.
+\end{proposition}
+\begin{table}[htb]
+\caption{Upper bounds for the subtracted terms in \eqref{eq:mean}, scaled by $256$. The first bound uses only $C_U$ in the last group.}\label{tab:cost}
+\centering\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Bound & Primes & Without variance & With variance\\
+\midrule
+$C_J$ & $1\,004\,374$ & $336\,145\,982$ & $336\,145\,982$\\
+$\min(C_U,C_B)$ & $734\,317$ & $518\,836\,248$ & $518\,836\,248$\\
+$C_U$ or $\min(C_U,C_V)$ & $15\,689$ & $33\,572\,924$ & $21\,046\,423$\\
+\midrule
+Total & $1\,754\,380$ & $888\,555\,154$ & $876\,028\,653$\\
+\bottomrule
 \end{tabular}
+\end{table}
+
+\begin{proof}[Computational verification]
+Check that \texttt{bases.p64} is strictly increasing, verify the endpoints and test each entry for primality. Factor $(p_i^4+1)/2$ over the odd primes up to $2\cdot10^8$. Each such factor $q$ satisfies $q\equiv1\pmod8$, since $p_i$ has order eight modulo $q$. Sieve this residue class, check every row product and compare the column sums with \texttt{exponents.e32}. There are $32\,382\,669$ occurrences of odd primes, with multiplicity. Include one factor $2$ per row.
+
+Concatenate the two parts of \texttt{selection.groups}. Check that each listed $q$ occurs on one line only and that the row indices on that line give its complete support, with multiplicity one at every occurrence. Start with singleton row components. For each $q$, verify that all neighboring rows belong to different components and merge them. Two edges to the same component would close a cycle, so this tests precisely the forest condition. There are $3\,203\,024$ edges and $1\,316\,435$ components.
+
+Counting the occurrences of each $q\notin J$ in each component gives $d_q,Q_q$. For instance $d_2=r$, $Q_2=202\,589\,049$, $C_U=5\,567$ and $C_V=3\,801$. Summation of \eqref{eq:integer} gives Table~\ref{tab:cost}. Finally, evaluate \eqref{eq:choices} from the degree counts and scan the $1\,114\,875$ isolated rows alone in increasing order to obtain \eqref{eq:extra}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Proposition~\ref{prop:mean} and Table~\ref{tab:cost} give
+\begin{align*}
+ 256\,\E\log M &\ge 256\cdot3\,515\,085-876\,028\,653\\
+               &=23\,833\,107=256\cdot93\,098+19 .
+\end{align*}
+We retain the remainder $19$. Using the odd degree counts in Proposition~\ref{prop:data}, an integer comparison gives
+\[
+ 2^{225\,591}\!\prod_{d\in\{3,5,7,9,11\}}
+ \left(\frac{d+1}{2}\right)^{N_d}
+ <\prod_{d\in\{3,5,7,9,11\}}d^{N_d}.
+\]
+Proposition~\ref{prop:upper} now yields $M(x)/|\A|<2^{-700\,152}$, so \eqref{eq:extra} implies $M(x)<2^{1\,875\,282}$. The right side of \eqref{eq:tail} with these bounds is
+\[
+ 2^{700\,152}\frac{19}{256(1\,875\,282-93\,098)}
+ > 2^{700\,152-25}=2^{700\,127}.
+\]
+This proves \eqref{eq:main}.
+\end{proof}
+
+\section{Coprime pairs and the spacing of preimages}\label{sec:consequences}
+Let $N$ be as in Theorem~\ref{thm:main}. For the count of coprime pairs we use the difference-set argument also used in \cite[\S6]{miwa}.
+\begin{corollary}\label{cor:pairs}
+There are more than $2^{147\,555}$ pairs $(a,b)$ satisfying
+\[
+ 1<a<b,\qquad ab\mid N,\qquad (a,b)=1,\qquad \sigma_4(a)=\sigma_4(b).
+\]
+At least one such pair satisfies $(b-a)/a<10^{-28\,029}$.
+\end{corollary}
+\begin{proof}
+Fix $m$ with $K=R_N(m)>2^{93\,098}$. Let $\F$ consist of the corresponding divisors and let $S\subseteq\{0,1\}^r$ be their incidence vectors. Apply the two-set sumset inequality of \cite{hs}, also stated in \cite[Theorem~1.4, (1.13)]{becker}, to $S$ and $\boldsymbol{1}-S$ in $\Z^r$. This gives
+\[
+ |S-S|=|S+(\boldsymbol{1}-S)|\ge K^{\log 3}>3^{93\,098}.
+\]
+Cancel the greatest common divisor of two members of $\F$. Squarefreeness and multiplicativity preserve equality of the images. The positive and negative coordinates of their difference vector determine the resulting ordered pair and can be recovered from it. For a nonzero difference neither member can be $1$. Identifying opposite signs gives $(|S-S|-1)/2>2^{147\,555}$ pairs. The common value after cancellation may vary with the pair.
+
+Put $A=\min\F$ and $B=\max\F$. Every prime dividing $N$ is at least $11$. Bounding the contribution of divisors greater than $23$ by a sum over odd integers, we get
+\begin{align}
+ (B/A)^4 &\le \sigma_4(A)/A^4=\sum_{d\mid A}d^{-4}\notag\\
+ &\le 1+\sum_{p\in\{11,13,17,19,23\}}p^{-4}
+    +\tfrac12\int_{23}^{\infty}x^{-4}\,dx
+ <1+\frac{1}{7000}.\label{eq:width}
+\end{align}
+Hence $B-A<A/28\,000$. The smallest gap between successive members is at most $(B-A)/(K-1)$. Cancelling their common divisor leaves their ratio unchanged, so
+\[
+ \frac{b-a}{a}<\frac{1}{28\,000(K-1)}\le\frac{1}{28\,000\cdot2^{93\,098}}<10^{-28\,029}.\qedhere
+\]
+\end{proof}
+
+\begin{corollary}\label{cor:digits}
+More than $2^{100}$ divisors $n$ of $N$ can agree in $\sigma_4(n)$, $\tau(n)$, decimal length and both the first and the last $14\,000$ decimal digits.
+\end{corollary}
+\begin{proof}
+Retain the notation of the preceding proof. Every member of $\F$ has $v_2(m)$ prime divisors, so $\tau$ is constant. Let $h=14\,000$ and let $\ell$ be the decimal length of $A$. We have $2A>B\ge K>2\cdot10^{2h}$, hence $\ell>2h$. For $u\in\F$ put
+\[
+ j(u)=\floor{u/10^{\ell-h}} .
+\]
+If $j(u)<10^h$, then $u$ has length $\ell$ and prefix $j(u)$. Otherwise it has length $\ell+1$ and prefix $\lfloor j(u)/10\rfloor$. Since $B-A<A/28\,000$, the number of possible $j(u)$ is at most $\lfloor10^h/28\,000\rfloor+2$. Coprimality to $10$ leaves at most $4\cdot10^{h-1}$ suffixes. Now
+\[
+ 2^{100}\bigl(\floor{10^h/28\,000}+2\bigr)\cdot 4\cdot10^{h-1}<2^{93\,098}<K,
+\]
+so the assertion follows by the pigeonhole principle.
+\end{proof}
+
+\section{Reproducibility and scope of the formal proof}\label{sec:audit}
+The data of Section~\ref{sec:calculation} and the verification programs are available at
+\begin{center}\small
+\url{https://github.com/magna2645/sigma4-noninjectivity}
 \end{center}
-Hence $256\lgx K\ge256\cdot3\,515\,085-876\,028\,653=23\,833\,107>256\cdot93\,098$. The basic column alone leaves a margin of $11\,306\,606>0$, already proving non-injectivity.\hfill$\square$
-
-\newpage
-\heading{4}{Verification and scope}
-\lead{Data}The supplied bases are distinct odd primes ranging from $11$ to $39\,999\,865\,705\,853$. The data consist of the bases, an exponent table for odd factors and the row indices for each selected label. After reconstruction we check the product of each row against $p_i^4+1$. There are $32\,382\,669$ occurrences of odd factors and one additional factor of 2 in every row.
-
-\lead{Reproduction}Run the following commands from the root of the accompanying repository. The first command verifies both columns of the table in Section 3. The second provides a separate implementation.
-\begin{quote}\ttfamily
+Run the following commands from the root of the revision containing this paper.
+\begin{quote}\small\ttfamily
 bash verify.sh full\\
-bash verify.sh python
+bash verify.sh python\\
+python3 verification/many\_values.py\\
+python3 results/check.py
 \end{quote}
-The C++ implementation checks all row products, the entire support of each selected label, acyclicity, and the counts in each connected component. It then certifies the primality of all bases by the Lucas criterion. The Python implementation aggregates rows by component and uses a twelve-base test deterministic in the required range [4]. The proof does not require the search to find every eligible prime.
+The first two programs share the reconstruction of the factor table and perform separate counts. The C++ program uses Lucas's criterion to certify the input primes. The Python program uses the first twelve prime bases within the range proved by Sorenson and Webster \cite[Theorem~1.1]{sw}. The third program checks all factor labels against a prime sieve, verifies the counts in Proposition~\ref{prop:upper} and tests the integer inequalities for \eqref{eq:tail}. The fourth checks the numerical inequalities in Section~\ref{sec:consequences}.
 
-\lead{Formal proof}The Lean 4.24.0 formalization with mathlib v4.24.0 establishes non-injectivity using the basic column. The final statement is \texttt{Sigma4.not\_injective}. Acceptance of the data uses \texttt{native\_decide}, which requires trust in the Lean compiler. The numerical multiplicity bound $2^{93\,098}$ follows from the computer-assisted argument of Section 3.
+Even without the variance estimate, Table~\ref{tab:cost} gives $256r-888\,555\,154=11\,306\,606>0$, sufficient for non-injectivity. The Lean~4 formalization uses a weighted counting argument corresponding to this weaker inequality. Its conclusion is \texttt{Sigma4.not\_injective}. The finite calculation uses \texttt{native\_decide} and trusts the Lean compiler. Both quantitative bounds in Theorem~\ref{thm:main} rely on the computer-assisted proof above.
 
-\lead{Separate computation for Section 1}The directory \texttt{generation/} gives a recipe to regenerate the second table. After checking primality and the exact identity $\prod_i(p_i^4+1)=2^r\prod_q q^{e_q}$, the computation found that $\tau(\sigma_4(N))=(r+1)\prod_q(e_q+1)$ has bit length $8\,053\,671$. Here $q$ ranges over primes congruent to $1\bmod8$ up to $2\cdot10^8$. This second table is not bundled. Sections 2 and 3 are independent of it.
+\subsection*{Contributions}
+The author directed the project. Generative AI contributed to finding the proofs, performing the computations, writing and testing the code, formalizing the argument and preparing the manuscript.
 
-\lead{Context}Pollack and Pomerance [2] count products of subsets of primes for the ordinary divisor sum. Fu [3] studies non-injectivity for Jordan's totient functions. Miwa [5] also proves existence of $a(4)$ in [1] via cube sections, with more than $2^{49\,959}$ preimages. Our forest argument leaves the pair and the minimum unspecified. Generative AI assisted the research and writing.
-
-\vspace{4pt}
-\par{\sffamily\bfseries\color{ocean}References}
 \input{references.tex}
 \end{document}
